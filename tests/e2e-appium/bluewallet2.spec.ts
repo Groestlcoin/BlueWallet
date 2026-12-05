@@ -1,5 +1,5 @@
 import assert from 'assert';
-import { Transaction, address as bitcoinAddress } from 'bitcoinjs-lib';
+import { Transaction, address as bitcoinAddress } from 'groestlcoinjs-lib';
 import { catalystSuite, step } from './suite';
 import { BUNDLE_ID, secret } from './config';
 import {

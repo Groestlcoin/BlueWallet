@@ -7,7 +7,7 @@
  * and the swap-check that guards against a stale client clobbering newer state.
  */
 
-import { Transaction } from 'bitcoinjs-lib';
+import { Transaction } from 'groestlcoinjs-lib';
 import * as BlueElectrum from '../../blue_modules/BlueElectrum';
 import { Alert } from 'react-native';
 import { runAfterAlertDismissed } from '../../components/Alert';
