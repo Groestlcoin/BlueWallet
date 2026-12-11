@@ -1,4 +1,4 @@
-import bolt11 from 'bolt11';
+import bolt11 from 'bolt11grs';
 import { ripemd160 } from '@noble/hashes/legacy';
 import { ArkAddress, CreateContractParams, IContractManager, RelativeTimelock, VHTLCContractHandler, Wallet } from '@arkade-os/sdk';
 import type Realm from 'realm';

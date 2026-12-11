@@ -1200,7 +1200,7 @@ describe('LightningArkWallet — addInvoice + payInvoice (mocked SDK runtime)', 
 
     assert.strictEqual(fakeArkadeSwaps.sendLightningPayment.mock.calls.length, 1);
     assert.strictEqual(fakeArkadeSwaps.sendLightningPayment.mock.calls[0][0].invoice, invoice);
-    assert.strictEqual(fakeWallet.sendBitcoin.mock.calls.length, 0, 'Ark sendBitcoin must not run for BOLT11');
+    assert.strictEqual(fakeWallet.sendBitcoin.mock.calls.length, 0, 'Ark sendBitcoin must not run for BOLT11GRS');
     assert.deepStrictEqual(w.last_paid_invoice_result, {
       payment_preimage: 'pre',
       payment_hash: expectedPaymentHash,
