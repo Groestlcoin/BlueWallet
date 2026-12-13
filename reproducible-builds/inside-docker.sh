@@ -17,13 +17,21 @@ APK_UNSIGNED="app/build/outputs/apk/release/app-release-unsigned.apk"
 APK_SIGNED="/tmp/app-release-signed.apk"
 KEYSTORE="/tmp/keystore.jks"
 
-if [ -n "${KEYSTORE_FILE_HEX:-}" ] && [ -n "${KEYSTORE_PASSWORD:-}" ]; then
-  printf "%s" "$KEYSTORE_FILE_HEX" | xxd -r -p > "$KEYSTORE"
+if [ -n "${KEYSTORE_FILE_BASE64:-}" ] || [ -n "${KEYSTORE_FILE_HEX:-}" ]; then
+  : "${KEYSTORE_PASSWORD:?KEYSTORE_PASSWORD must be set when signing with a keystore}"
+  KEY_PASSWORD="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+  export KEY_PASSWORD
+
+  if [ -n "${KEYSTORE_FILE_BASE64:-}" ]; then
+    printf "%s" "$KEYSTORE_FILE_BASE64" | base64 --decode > "$KEYSTORE"
+  else
+    printf "%s" "$KEYSTORE_FILE_HEX" | xxd -r -p > "$KEYSTORE"
+  fi
 
   apksigner sign \
     --ks "$KEYSTORE" \
     --ks-pass env:KEYSTORE_PASSWORD \
-    --key-pass env:KEYSTORE_PASSWORD \
+    --key-pass env:KEY_PASSWORD \
     --deterministic-dsa-signing \
     --out "$APK_SIGNED" \
     "$APK_UNSIGNED"
