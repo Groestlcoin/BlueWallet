@@ -17,7 +17,7 @@ export interface TinySecp256k1InterfaceExtended {
 
   pointAdd(pA: Uint8Array, pB: Uint8Array, compressed?: boolean): Uint8Array | null;
 
-  // fix-groestlcoinjs-lib isXOnlyPoint(p: Uint8Array): boolean;
+  isXOnlyPoint(p: Uint8Array): boolean;
 
   xOnlyPointAddTweak(p: Uint8Array, tweak: Uint8Array): XOnlyPointAddTweakResult | null;
 
@@ -130,12 +130,12 @@ const ecc: TinySecp256k1InterfaceExtended & TinySecp256k1Interface & TinySecp256
   isPrivate: (d: Uint8Array): boolean => necc.utils.isValidSecretKey(d),
   isXOnlyPoint: (p: Uint8Array): boolean => isPoint(p, true),
 
-  /*  fix-groestlcoinjs-lib xOnlyPointAddTweak: (p: Uint8Array, tweak: Uint8Array): { parity: 0 | 1; xOnlyPubkey: Uint8Array } | null =>
+  xOnlyPointAddTweak: (p: Uint8Array, tweak: Uint8Array): { parity: 0 | 1; xOnlyPubkey: Uint8Array } | null =>
     throwToNull(() => {
       const P = tweakUtils.pointAddScalar(p, tweak, true);
       const parity = P[0] % 2 === 1 ? 1 : 0;
       return { parity, xOnlyPubkey: P.slice(1) };
-    }), */
+    }),
 
   pointFromScalar: (sk: Uint8Array, compressed?: boolean): Uint8Array | null =>
     throwToNull(() => necc.getPublicKey(sk, defaultTrue(compressed))),
