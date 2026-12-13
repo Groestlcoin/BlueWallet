@@ -15,7 +15,7 @@ import SafeArea from '../../components/SafeArea';
 import SafeAreaScrollView from '../../components/SafeAreaScrollView';
 import loc from '../../loc';
 import ReplaceFeeSuggestions from '../../components/ReplaceFeeSuggestions';
-import { majorTomToGroundControl } from '../../blue_modules/notifications';
+// import { majorTomToGroundControl } from '../../blue_modules/notifications';
 import { BlueSpacing, BlueSpacing20 } from '../../components/BlueSpacing';
 import { useKeyboard } from '../../hooks/useKeyboard';
 import { useStorage } from '../../hooks/context/useStorage';
@@ -278,7 +278,7 @@ const CPFP = () => {
       createTx={(tx, feeRate) => tx.createCPFPbumpFee(feeRate)}
       onBroadcasted={newTxid => {
         txMetadata[newTxid] = { memo: 'Child pays for parent (CPFP)' };
-        majorTomToGroundControl([], [], [newTxid]);
+        // majorTomToGroundControl([], [], [newTxid]);
       }}
     />
   );

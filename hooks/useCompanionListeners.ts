@@ -5,14 +5,14 @@ import { reconcileArkBackgroundTaskResults } from '../blue_modules/arkade-backgr
 import { updateExchangeRate } from '../blue_modules/currency';
 import { readQRCodeFromImageFile, showFilePickerAndReadFile } from '../blue_modules/fs';
 import triggerHapticFeedback, { HapticFeedbackTypes } from '../blue_modules/hapticFeedback';
-// import {
-//  clearStoredNotifications,
-//  getDeliveredNotifications,
-//  getStoredNotifications,
-//  initializeNotifications,
-//  removeAllDeliveredNotifications,
-//  setApplicationIconBadgeNumber,
-//} from '../blue_modules/notifications';
+import {
+  clearStoredNotifications,
+  getDeliveredNotifications,
+  getStoredNotifications,
+  initializeNotifications,
+  removeAllDeliveredNotifications,
+  setApplicationIconBadgeNumber,
+} from '../blue_modules/notifications';
 import { LightningArkWallet } from '../class/wallets/lightning-ark-wallet';
 import DeeplinkSchemaMatch from '../class/deeplink-schema-match';
 import loc from '../loc';
