@@ -30,6 +30,7 @@ jobs:
           fi
 
           mkdir -p reproducible-builds/build
+          chmod 777 reproducible-builds/build
 
           docker build \
             --platform linux/amd64 \
