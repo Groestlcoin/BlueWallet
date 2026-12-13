@@ -57,11 +57,12 @@ jobs:
           sha256sum reproducible-builds/build/Bluewallet-latest.apk \
             > reproducible-builds/build/Bluewallet-latest.apk.sha256
 
-      - name: Upload signed APK and checksum
+      - name: Upload APK, checksum, and Hermes source map
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: BlueWallet-reproducible-${{ github.sha }}
           path: |
             reproducible-builds/build/Bluewallet-latest.apk
             reproducible-builds/build/Bluewallet-latest.apk.sha256
+            reproducible-builds/build/index.android.bundle.map
           if-no-files-found: error
