@@ -29,6 +29,14 @@ jobs:
             : "${KEY_PASSWORD:?GitHub secret KEY_PASSWORD is required}"
           fi
 
+          BUILD_NUMBER="$(date +%s)"
+          if ! grep -Eq '^[[:space:]]*versionCode[[:space:]]+1[[:space:]]*$' android/app/build.gradle; then
+            echo "Expected exactly the default 'versionCode 1' in android/app/build.gradle" >&2
+            exit 1
+          fi
+          sed -i -E "s/^([[:space:]]*versionCode[[:space:]]+)1([[:space:]]*)$/\1${BUILD_NUMBER}\2/" android/app/build.gradle
+          echo "Building APK with versionCode ${BUILD_NUMBER}"
+
           mkdir -p reproducible-builds/build
           chmod 777 reproducible-builds/build
 
