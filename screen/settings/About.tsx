@@ -99,7 +99,7 @@ const About: React.FC = () => {
 
       <SettingsSection>
         <SettingsListItem
-          title="@bluewalletio"
+          title="@GroestlcoinTeam"
           leftAvatar={<Text style={[styles.xIcon, { color: colors.foregroundColor }]}>𝕏</Text>}
           onPress={handleOnXPress}
         />
