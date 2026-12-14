@@ -306,7 +306,7 @@
     "privacy_do_not_track": "Isključi analitiku",
     "privacy_do_not_track_explanation": "Informacije o izvedbi i pouzdanosti neće biti poslane na analizu.",
     "rate": "Tečaj",
-    "push_notifications_explanation": "Omogućavanjem obavijesti, token vašeg uređaja bit će poslan na poslužitelj zajedno s adresama novčanika i ID-jevima transakcija za sve novčanike i transakcije obavljene nakon omogućavanja obavijesti. Token uređaja koristi se za slanje obavijesti, a podaci o novčaniku omogućuju nam da vas obavijestimo o pristiglom Bitcoinu ili potvrdama transakcija.\n\nPrenose se samo informacije nakon što omogućite obavijesti — ništa od prije se ne prikuplja.\n\nIsključivanje obavijesti uklonit će sve ove informacije s poslužitelja. Osim toga, brisanjem novčanika iz aplikacije također ćete s poslužitelja ukloniti njegove povezane informacije.",
+    "push_notifications_explanation": "Omogućavanjem obavijesti, token vašeg uređaja bit će poslan na poslužitelj zajedno s adresama novčanika i ID-jevima transakcija za sve novčanike i transakcije obavljene nakon omogućavanja obavijesti. Token uređaja koristi se za slanje obavijesti, a podaci o novčaniku omogućuju nam da vas obavijestimo o pristiglom Groestlcoinu ili potvrdama transakcija.\n\nPrenose se samo informacije nakon što omogućite obavijesti — ništa od prije se ne prikuplja.\n\nIsključivanje obavijesti uklonit će sve ove informacije s poslužitelja. Osim toga, brisanjem novčanika iz aplikacije također ćete s poslužitelja ukloniti njegove povezane informacije.",
     "selfTest": "Samotestiranje",
     "save": "Spremi",
     "success_transaction_broadcasted": "Vaša transakcija je uspješno objavljena!",
@@ -418,7 +418,7 @@
     "details_are_you_sure": "Jeste li sigurni?",
     "details_connected_to": "Povezano s",
     "details_del_wb_err": "Navedeni iznos salda ne odgovara saldu ovog novčanika. Pokušajte ponovno.",
-    "details_del_wb_q": "Ovaj novčanik ima saldo. Prije nastavka, imajte na umu da nećete moći vratiti sredstva bez sigurnosne fraze ovog novčanika. Kako biste izbjegli slučajno uklanjanje, unesite saldo novčanika od {balance} satoshija.",
+    "details_del_wb_q": "Ovaj novčanik ima saldo. Prije nastavka, imajte na umu da nećete moći vratiti sredstva bez sigurnosne fraze ovog novčanika. Kako biste izbjegli slučajno uklanjanje, unesite saldo novčanika od {balance} groja.",
     "details_delete": "Obriši",
     "details_delete_wallet": "Obriši novčanik",
     "details_derivation_path": "put derivacije",
@@ -625,7 +625,7 @@
     "sort_by": "Sortiraj po"
   },
   "units": {
-    "BTC": "BTC",
+    "BTC": "GRS",
     "MAX": "Max",
     "sat_vbyte": "sat/vByte",
     "sats": "sats"
@@ -634,7 +634,7 @@
     "copy_private_key": "Kopiraj privatni ključ",
     "sensitive_private_key": "Upozorenje: privatni ključevi su iznimno osjetljivi. Nastaviti?",
     "sign_title": "Potpiši/provjeri poruku",
-    "sign_help": "Ovdje možete kreirati ili provjeriti kriptografski potpis temeljen na Bitcoin adresi.",
+    "sign_help": "Ovdje možete kreirati ili provjeriti kriptografski potpis temeljen na Groestlcoin adresi.",
     "sign_sign": "Potpiši",
     "sign_verify": "Provjeri",
     "sign_signature_correct": "Provjera uspješna!",
