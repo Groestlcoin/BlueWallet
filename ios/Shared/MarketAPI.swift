@@ -156,7 +156,7 @@ class MarketAPI {
                 throw CurrencyError(errorDescription: "Data formatting error for source: \(source)")
             }
         case "CoinGecko":
-            if let bitcoinDict = json["bitcoin"] as? [String: Any],
+            if let bitcoinDict = json["groestlcoin"] as? [String: Any],
                let rateDouble = bitcoinDict[endPointKey.lowercased()] as? Double {
                 let lastUpdatedString = ISO8601DateFormatter().string(from: Date())
                 return WidgetDataStore(rate: String(rateDouble), lastUpdate: lastUpdatedString, rateDouble: rateDouble)

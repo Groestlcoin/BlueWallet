@@ -168,7 +168,7 @@ async function fetchRateFromSource(source: RateSource, ticker: string): Promise<
       const json = (await fetchRate(
         `https://api.coingecko.com/api/v3/simple/price?ids=groestlcoin&vs_currencies=${ticker.toLowerCase()}`,
       )) as CoinGeckoResponse;
-      const rate = Number(json?.bitcoin?.[ticker.toLowerCase()]);
+      const rate = Number(json?.groestlcoin?.[ticker.toLowerCase()]);
       return assertValidRate(rate);
     }
     case 'Bitstamp': {

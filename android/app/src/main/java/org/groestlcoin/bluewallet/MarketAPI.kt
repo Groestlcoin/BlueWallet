@@ -214,7 +214,7 @@ object MarketAPI {
                 "Bitstamp" -> json.getString("last")
                 "coinpaprika" -> json.getJSONObject("quotes").getJSONObject("INR").getString("price")
                 "Coinbase" -> json.getJSONObject("data").getString("amount")
-                "CoinGecko" -> json.getJSONObject("bitcoin").getString(endPointKey.lowercase())
+                "CoinGecko" -> json.getJSONObject("groestlcoin").getString(endPointKey.lowercase())
                 "Kraken" -> {
                     val pair = krakenPair(endPointKey) ?: return null
                     json.getJSONObject("result").getJSONObject(pair).getJSONArray("c").getString(0)
