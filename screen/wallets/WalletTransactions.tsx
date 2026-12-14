@@ -29,8 +29,9 @@ import { LightningCustodianWallet } from '../../class/wallets/lightning-custodia
 import { MultisigHDWallet } from '../../class/wallets/multisig-hd-wallet';
 import { WatchOnlyWallet } from '../../class/wallets/watch-only-wallet';
 import presentAlert, { AlertType } from '../../components/Alert';
-import { BitcoinRampButtons } from '../../components/BitcoinRampButtons';
-import { buyBitcoinButtonVariant, resolveBuyBitcoinReceiveAddress } from '../../components/BuyBitcoinButton';
+// import { BitcoinRampButtons } from '../../components/BitcoinRampButtons';
+import { buyBitcoinButtonVariant } from '../../components/BuyBitcoinButton';
+// import { resolveBuyBitcoinReceiveAddress } from '../../components/BuyBitcoinButton';
 import { canOfferSellBitcoin } from '../../components/SellBitcoinButton';
 import { FButton, FContainer, FloatButtonsBottomFade, getFloatingButtonReservedHeight } from '../../components/FloatButtons';
 import { useTheme } from '../../components/themes';
@@ -543,6 +544,7 @@ const WalletTransactions: React.FC<WalletTransactionsProps> = ({ route }: { rout
     wallet.useWithHardwareWalletEnabled(),
   );
 
+  /*
   const getRampReceiveAddress = useCallback(async (): Promise<string | undefined> => {
     return resolveBuyBitcoinReceiveAddress(wallet, {
       isElectrumDisabled,
@@ -550,6 +552,7 @@ const WalletTransactions: React.FC<WalletTransactionsProps> = ({ route }: { rout
       saveToDisk,
     });
   }, [isElectrumDisabled, saveToDisk, sleep, wallet]);
+  */
 
   // Element, not a component function. FlatList mounts a function header as its own
   // component type, and this screen builds a new function every render, which would
@@ -618,11 +621,13 @@ const WalletTransactions: React.FC<WalletTransactionsProps> = ({ route }: { rout
           }
         }}
       />
+      {/*
       {buyBitcoinVariant === 'list' ? (
         <View style={[styles.transactionsSection, stylesHook.backgroundContainer]}>
           <BitcoinRampButtons variant="list" showSell={showSellBitcoin} getReceiveAddress={getRampReceiveAddress} />
         </View>
       ) : null}
+      */}
       <View style={[styles.flex, buyBitcoinVariant === 'list' ? null : styles.transactionsSection, stylesHook.backgroundContainer]}>
         <View style={styles.listHeaderTextRow}>
           <Text style={[styles.listHeaderText, stylesHook.listHeaderText]}>{loc.transactions.list_title}</Text>
@@ -680,7 +685,7 @@ const WalletTransactions: React.FC<WalletTransactionsProps> = ({ route }: { rout
               <Text numberOfLines={0} style={styles.emptyTxs} testID="TransactionsListEmpty">
                 {loc.wallets.list_empty_txs1}
               </Text>
-              <BitcoinRampButtons variant="empty" showSell={showSellBitcoin} getReceiveAddress={getRampReceiveAddress} />
+              {/* <BitcoinRampButtons variant="empty" showSell={showSellBitcoin} getReceiveAddress={getRampReceiveAddress} /> */}
             </View>
           ) : (
             <ScrollView style={[styles.emptyTxsContainer, stylesHook.backgroundContainer]} contentContainerStyle={styles.scrollViewContent}>
