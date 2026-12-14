@@ -1,12 +1,12 @@
 import { useNavigation } from '@react-navigation/native';
 import React from 'react';
-import { Platform } from 'react-native';
+// import { Platform } from 'react-native'; // GRS: notifications settings hidden
 import loc from '../../loc';
 import { SettingsSection, SettingsListItem, SettingsScrollView } from '../../components/SettingsSection';
 
 const NetworkSettings: React.FC = () => {
   const navigation = useNavigation();
-  const isNotificationsCapable = Platform.OS !== 'web';
+  // const isNotificationsCapable = Platform.OS !== 'web'; // GRS
   const navigateToElectrumSettings = () => {
     navigation.navigate('ElectrumSettings');
   };
@@ -19,9 +19,9 @@ const NetworkSettings: React.FC = () => {
     navigation.navigate('SettingsBlockExplorer');
   };
 
-  const navigateToNotificationSettings = () => {
-    navigation.navigate('NotificationSettings');
-  };
+  // const navigateToNotificationSettings = () => {
+  //   navigation.navigate('NotificationSettings');
+  // }; // GRS
 
   return (
     <SettingsScrollView>
@@ -48,9 +48,10 @@ const NetworkSettings: React.FC = () => {
           onPress={navigateToLightningSettings}
           testID="LightningSettings"
           chevron
-          bottomDivider={isNotificationsCapable}
+          bottomDivider={false}
         />
 
+        {/* GRS: hide notifications settings for all languages and platforms
         {isNotificationsCapable && (
           <SettingsListItem
             title={loc.settings.notifications}
@@ -61,6 +62,7 @@ const NetworkSettings: React.FC = () => {
             bottomDivider={false}
           />
         )}
+        */}
       </SettingsSection>
     </SettingsScrollView>
   );
