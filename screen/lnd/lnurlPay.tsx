@@ -190,7 +190,7 @@ const LnurlPay: React.FC = () => {
           <Text style={[styles.walletWrapBalance, stylesHook.walletWrapBalance]}>
             {formatBalanceWithoutSuffix(wallet.getBalance(), BitcoinUnit.SATS, false)}
           </Text>
-          <Text style={[styles.walletWrapSats, stylesHook.walletWrapSats]}>{BitcoinUnit.SATS}</Text>
+          <Text style={[styles.walletWrapSats, stylesHook.walletWrapSats]}>{loc.units[BitcoinUnit.SATS]}</Text>
         </TouchableOpacity>
       </View>
     </View>

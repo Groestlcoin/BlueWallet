@@ -122,7 +122,7 @@ const TotalWalletsBalance: React.FC = React.memo(() => {
           >
             {totalBalanceFormatted}
             {totalBalancePreferredUnit !== BitcoinUnit.LOCAL_CURRENCY && (
-              <Text style={[styles.currency, { color: colors.foregroundColor }]}>{` ${totalBalancePreferredUnit}`}</Text>
+              <Text style={[styles.currency, { color: colors.foregroundColor }]}>{` ${loc.units[totalBalancePreferredUnit]}`}</Text>
             )}
           </Text>
         </TouchableOpacity>

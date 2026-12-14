@@ -325,7 +325,7 @@ const ScanLNDInvoice = () => {
             <Text style={[styles.walletWrapBalance, stylesHook.walletWrapBalance]}>
               {formatBalanceWithoutSuffix(wallet.getBalance(), BitcoinUnit.SATS, false)}
             </Text>
-            <Text style={[styles.walletWrapSats, stylesHook.walletWrapSats]}>{BitcoinUnit.SATS}</Text>
+            <Text style={[styles.walletWrapSats, stylesHook.walletWrapSats]}>{loc.units[BitcoinUnit.SATS]}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -345,13 +345,13 @@ const ScanLNDInvoice = () => {
     if (wallet instanceof LightningArkWallet) {
       if (!arkFeesReady) return ''; // not loaded yet → fee line stays hidden until warm
       const est = wallet.getSubmarineFeeEstimate(num_satoshis);
-      return est === undefined ? '' : `${est} ${BitcoinUnit.SATS}`;
+      return est === undefined ? '' : `${est} ${loc.units[BitcoinUnit.SATS]}`;
     }
 
     // LightningCustodianWallet (LndHub): keep the legacy hardcoded estimate.
     const min = Math.floor(num_satoshis * 0.003);
     const max = Math.floor(num_satoshis * 0.01) + 1;
-    return `${min} ${BitcoinUnit.SATS} - ${max} ${BitcoinUnit.SATS}`;
+    return `${min} ${loc.units[BitcoinUnit.SATS]} - ${max} ${loc.units[BitcoinUnit.SATS]}`;
   };
 
   const onBlur = (): void => {

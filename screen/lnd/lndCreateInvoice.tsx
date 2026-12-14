@@ -373,7 +373,7 @@ const LNDCreateInvoice = () => {
             <Text style={[styles.walletNameBalance, styleHooks.walletNameBalance]}>
               {formatBalanceWithoutSuffix(wallet.current?.getBalance(), BitcoinUnit.SATS, false)}
             </Text>
-            <Text style={[styles.walletNameSats, styleHooks.walletNameSats]}>{BitcoinUnit.SATS}</Text>
+            <Text style={[styles.walletNameSats, styleHooks.walletNameSats]}>{loc.units[BitcoinUnit.SATS]}</Text>
           </TouchableOpacity>
         </View>
       </View>
