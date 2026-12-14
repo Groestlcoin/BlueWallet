@@ -1147,14 +1147,14 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
           this.segwitType === 'p2tr' && pubkey && path && change
             ? [
                 {
-                  pubkey: new Uint8Array(pubkey),
-                  masterFingerprint: new Uint8Array(masterFingerprintBuffer),
+                  pubkey: Buffer.from(pubkey), // GRS
+                  masterFingerprint: Buffer.from(masterFingerprintBuffer), // GRS
                   path,
                   leafHashes: [],
                 },
               ]
             : [],
-        ...(this.segwitType === 'p2tr' && pubkey ? { tapInternalKey: new Uint8Array(pubkey) } : {}),
+        ...(this.segwitType === 'p2tr' && pubkey ? { tapInternalKey: Buffer.from(pubkey) } : {}), // GRS
       });
     });
 
