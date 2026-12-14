@@ -2,7 +2,7 @@ import assert from 'assert';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { Psbt, Transaction, address as bitcoinAddress } from 'bitcoinjs-lib';
+import { Psbt, Transaction, address as bitcoinAddress } from 'groestlcoinjs-lib';
 import { catalystSuite, step } from './suite';
 import {
   createWallet,
