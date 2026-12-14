@@ -13,13 +13,6 @@ npm ci --omit=dev
 cd android
 ./gradlew --no-daemon --no-build-cache assembleRelease
 
-SOURCE_MAP="app/build/generated/sourcemaps/react/release/index.android.bundle.map"
-if [[ ! -f "$SOURCE_MAP" ]]; then
-  echo "Expected Android Hermes source map not found: $SOURCE_MAP" >&2
-  exit 1
-fi
-cp "$SOURCE_MAP" /build/index.android.bundle.map
-
 APK_UNSIGNED="app/build/outputs/apk/release/app-release-unsigned.apk"
 APK_SIGNED="/tmp/app-release-signed.apk"
 KEYSTORE="/tmp/keystore.jks"

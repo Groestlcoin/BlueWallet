@@ -328,7 +328,7 @@ const PsbtMultisig = () => {
           <Text style={[styles.textDestination, stylesHook.textFiat]} selectable>
             {formatTransactionOutput(output)}
             {'\n'}
-            {satoshiToBTC(output.value)} {BitcoinUnit.BTC}
+            {satoshiToBTC(output.value)} {loc.units[BitcoinUnit.BTC]}
           </Text>
         </View>,
       );

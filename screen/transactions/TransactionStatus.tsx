@@ -1165,7 +1165,7 @@ const TransactionStatus: React.FC = () => {
           {txValue !== null && (
             <Text style={[styles.localCurrency, stylesHook.localCurrency, scaledStyles.localCurrency]}>
               {preferredBalanceUnit === BitcoinUnit.LOCAL_CURRENCY
-                ? `${formatBalanceWithoutSuffix(Math.abs(txValue), BitcoinUnit.BTC, true)} ${BitcoinUnit.BTC}`
+                ? `${formatBalanceWithoutSuffix(Math.abs(txValue), BitcoinUnit.BTC, true)} ${loc.units[BitcoinUnit.BTC]}`
                 : satoshiToLocalCurrency(Math.abs(txValue))}
             </Text>
           )}
