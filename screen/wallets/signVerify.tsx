@@ -77,7 +77,7 @@ const SignVerify = () => {
   });
 
   const handleShare = () => {
-    const baseUri = 'https://bluewallet.github.io/VerifySignature';
+    const baseUri = 'https://verify.groestlcoin.org/VerifySignature';
     const uri = `${baseUri}?a=${address}&m=${encodeURIComponent(message)}&s=${encodeURIComponent(signature)}`;
     Share.open({ message: uri }).catch(error => console.log(error));
   };
