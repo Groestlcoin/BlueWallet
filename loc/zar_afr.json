@@ -71,7 +71,7 @@
     "please_pay_between_and": "Betaal asseblief tussen {min} en {max}",
     "please_pay": "Betaal asseblief",
     "preimage": "Pre-image",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Datum en tyd",
     "wasnt_paid_and_expired": "Die faktuur was nie betaal nie en het verval.",
     "receiving_payment": "Betaling word ontvang…",
@@ -108,10 +108,10 @@
     "address_not_found": "Kon nie 'n ontvangsadres skep nie.",
     "header": "Ontvang",
     "reset": "Herstel",
-    "maxSats": "Die maksimum bedrag is {max} sats",
-    "maxSatsFull": "Die maksimum bedrag is {max} sats of {currency}",
-    "minSats": "Die minimale bedrag is {min} sats",
-    "minSatsFull": "Die minimum bedrag is {min} sats of {currency}",
+    "maxSats": "Die maksimum bedrag is {max} gros",
+    "maxSatsFull": "Die maksimum bedrag is {max} gros of {currency}",
+    "minSats": "Die minimale bedrag is {min} gros",
+    "minSatsFull": "Die minimum bedrag is {min} gros of {currency}",
     "qrcode_for_the_address": "QR Code vir die adres",
     "bip47_explanation": "Betalingskodes is 'n universele adres wat verhoed dat jou beursie-adresse bekend gemaak word. Nie alle dienste ondersteun hulle nie."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Voer transaksie in",
     "details_adv_import_qr": "Voer transaksie in (QR)",
     "details_amount_field_is_not_valid": "Bedrag is ongeldig",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Die gespesifiseerde bedrag is te klein. Sleutel asseblief 'n bedrag in groter as 500 sats.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Die gespesifiseerde bedrag is te klein. Sleutel asseblief 'n bedrag in groter as 500 gros.",
     "details_create": "Skep",
     "details_error_decode": "Kon nie Groestlcoin adres dekodeer nie",
     "details_fee_field_is_not_valid": "Fooi is ongeldig",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Sit fooi in",
     "fee_fast": "Vinnig",
     "fee_medium": "Gemiddeld",
-    "fee_replace_minvb": "Die totale fooi (gro per vByte) wat jy wil betaal, moet meer wees as {min} sat/vByte.",
-    "fee_satvbyte": "in sat/vByte",
+    "fee_replace_minvb": "Die totale fooi (gro per vByte) wat jy wil betaal, moet meer wees as {min} gro/vByte.",
+    "fee_satvbyte": "in gro/vByte",
     "fee_slow": "Stadig",
     "header": "Stuur",
     "input_clear": "Maak skoon",
@@ -510,7 +510,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Vertoon in Groestlcoin",
     "hide": "Versteek",
-    "display_in_sats": "Vertoon in sats",
+    "display_in_sats": "Vertoon in gros",
     "display_in_fiat": "Vertoon in {currency}",
     "title": "Totale balans",
     "explanation": "Bekyk die totale balans van al jou beursies op die oorsigskerm."
@@ -627,8 +627,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Maks",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Kopieer private sleutel",

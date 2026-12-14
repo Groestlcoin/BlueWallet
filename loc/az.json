@@ -71,7 +71,7 @@
     "please_pay_between_and": "Zəhmət olmasa, {min} ilə {max} arasında ödəyin",
     "please_pay": "Zəhmət olmasa, ödəyin",
     "preimage": "İlkin təsvir",
-    "sats": "satoşi.",
+    "sats": "gros",
     "date_time": "Tarix və Vaxt",
     "wasnt_paid_and_expired": "Bu faktura ödənilmədi və müddəti bitdi.",
     "receiving_payment": "Ödəniş alınır…",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Komissiya daxil et",
     "fee_fast": "Sürətli",
     "fee_medium": "Orta",
-    "fee_replace_minvb": "Ödəmək istədiyiniz ümumi komissiya dərəcəsi (vByte başına satoşi) {min} sat/vByte-dan yüksək olmalıdır.",
-    "fee_satvbyte": "sat/vByte ilə",
+    "fee_replace_minvb": "Ödəmək istədiyiniz ümumi komissiya dərəcəsi (vByte başına satoşi) {min} gro/vByte-dan yüksək olmalıdır.",
+    "fee_satvbyte": "gro/vByte ilə",
     "fee_slow": "Yavaş",
     "header": "Göndər",
     "input_clear": "Təmizlə",
@@ -626,8 +626,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Maks",
-    "sat_vbyte": "sat/vByte",
-    "sats": "satoşi"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Şəxsi açarı kopyala",

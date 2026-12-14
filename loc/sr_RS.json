@@ -71,7 +71,7 @@
     "please_pay_between_and": "Molimo platite između {min} i {max}",
     "please_pay": "Molimo platite",
     "preimage": "Pre-image",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Datum i vreme",
     "wasnt_paid_and_expired": "Ova faktura nije plaćena i istekla je.",
     "receiving_payment": "Primanje plaćanja…",
@@ -108,10 +108,10 @@
     "address_not_found": "Nije moguće generisati adresu za primanje.",
     "header": "Primi",
     "reset": "Resetuj",
-    "maxSats": "Maksimalni iznos je {max} sats",
-    "maxSatsFull": "Maksimalni iznos je {max} sats ili {currency}",
-    "minSats": "Minimalni iznos je {min} sats",
-    "minSatsFull": "Minimalni iznos je {min} sats ili {currency}",
+    "maxSats": "Maksimalni iznos je {max} gros",
+    "maxSatsFull": "Maksimalni iznos je {max} gros ili {currency}",
+    "minSats": "Minimalni iznos je {min} gros",
+    "minSatsFull": "Minimalni iznos je {min} gros ili {currency}",
     "qrcode_for_the_address": "QR kod za adresu",
     "bip47_explanation": "Payment kodovi su univerzalna adresa koja izbegava otkrivanje adresa vašeg novčanika. Sve usluge ih ne podržavaju."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Uvezi transakciju",
     "details_adv_import_qr": "Uvezi transakciju (QR)",
     "details_amount_field_is_not_valid": "Iznos nije važeći.",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Navedeni iznos je premali. Unesite iznos veći od 500 sats.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Navedeni iznos je premali. Unesite iznos veći od 500 gros.",
     "details_create": "Kreiraj fakturu",
     "details_error_decode": "Nije moguće dekodirati Groestlcoin adresu",
     "details_fee_field_is_not_valid": "Provizija nije važeća.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Unesite proviziju",
     "fee_fast": "Brzo",
     "fee_medium": "Srednje",
-    "fee_replace_minvb": "Ukupna stopa provizije (satoši po vByte) koju želite da platite trebalo bi da bude veća od {min} sat/vByte.",
-    "fee_satvbyte": "u sat/vByte",
+    "fee_replace_minvb": "Ukupna stopa provizije (satoši po vByte) koju želite da platite trebalo bi da bude veća od {min} gro/vByte.",
+    "fee_satvbyte": "u gro/vByte",
     "fee_slow": "Sporo",
     "header": "Pošalji",
     "input_clear": "Obriši",
@@ -509,7 +509,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Prikaži u Groestlcoin-u",
     "hide": "Sakrij",
-    "display_in_sats": "Prikaži u sats",
+    "display_in_sats": "Prikaži u gros",
     "display_in_fiat": "Prikaži u {currency}",
     "title": "Ukupno stanje",
     "explanation": "Pregledajte ukupno stanje svih vaših novčanika na ekranu pregleda."
@@ -626,8 +626,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Max",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Kopiraj privatni ključ",

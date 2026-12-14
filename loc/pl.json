@@ -157,7 +157,7 @@
     "details_adv_import": "Importuj transakcję",
     "details_adv_import_qr": "Importuj transakcję (QR)",
     "details_amount_field_is_not_valid": "Kwota jest nieprawidłowa.",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Podana ilość jest za mała. Proszę podaj ilość większą niż 500 sat.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Podana ilość jest za mała. Proszę podaj ilość większą niż 500 gro.",
     "details_create": "Stwórz fakturę",
     "details_error_decode": "Nie można zdekodować adresu Groestlcoin",
     "details_fee_field_is_not_valid": "Opłata jest nieprawidłowa.",
@@ -184,8 +184,8 @@
     "insert_custom_fee": "Wprowadź opłatę",
     "fee_fast": "Szybko",
     "fee_medium": "Średnio",
-    "fee_replace_minvb": "Całkowita stawka opłaty (gro za vByte), którą chcesz zapłacić, powinna być wyższa niż {min} sat/vByte.",
-    "fee_satvbyte": "w sat/vByte",
+    "fee_replace_minvb": "Całkowita stawka opłaty (gro za vByte), którą chcesz zapłacić, powinna być wyższa niż {min} gro/vByte.",
+    "fee_satvbyte": "w gro/vByte",
     "fee_slow": "Wolno",
     "header": "Wyślij",
     "input_clear": "Wyczyść",
@@ -545,7 +545,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Wyświetlaj w Groestlcoinie",
     "hide": "Ukryj",
-    "display_in_sats": "Wyświetlaj w sats",
+    "display_in_sats": "Wyświetlaj w gros",
     "display_in_fiat": "Wyświetlaj w {currency}",
     "title": "Saldo całkowite",
     "explanation": "Wyświetl saldo całkowite wszystkich swoich portfeli na ekranie podglądu."
@@ -662,7 +662,7 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Max",
-    "sat_vbyte": "sat/vByte",
+    "sat_vbyte": "gro/vByte",
     "sats": "gro"
   },
   "addresses": {

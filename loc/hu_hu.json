@@ -108,10 +108,10 @@
     "address_not_found": "Nem sikerült fogadó címet generálni.",
     "header": "Fogadás",
     "reset": "Visszaállítás",
-    "maxSats": "Maximális összeg {max} sat",
-    "maxSatsFull": "Maximális összeg {max} sat vagy {currency}",
-    "minSats": "Minimális összeg {min} sat",
-    "minSatsFull": "Minimális összeg {min} sat vagy {currency}",
+    "maxSats": "Maximális összeg {max} gro",
+    "maxSatsFull": "Maximális összeg {max} gro vagy {currency}",
+    "minSats": "Minimális összeg {min} gro",
+    "minSatsFull": "Minimális összeg {min} gro vagy {currency}",
     "qrcode_for_the_address": "QR-kód a címhez",
     "bip47_explanation": "A fizetési kódok olyan univerzális címek, amelyek elkerülik a tárcacímek felfedését. Nem minden szolgáltatás támogatja őket."
   },
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Díj megadása",
     "fee_fast": "Gyors",
     "fee_medium": "Közepes",
-    "fee_replace_minvb": "A fizetendő teljes díj mértékének (gro per vbyte) magasabbnak kell lennie, mint {min} sat/vbyte.",
-    "fee_satvbyte": "sat/vByte-ban",
+    "fee_replace_minvb": "A fizetendő teljes díj mértékének (gro per vbyte) magasabbnak kell lennie, mint {min} gro/vbyte.",
+    "fee_satvbyte": "gro/vByte-ban",
     "fee_slow": "Lassú",
     "header": "Küldés",
     "input_clear": "Törlés",
@@ -510,7 +510,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Megjelenítés Groestlcoinban",
     "hide": "Elrejtés",
-    "display_in_sats": "Megjelenítés sat-ban",
+    "display_in_sats": "Megjelenítés gro-ban",
     "display_in_fiat": "Megjelenítés {currency}-ban",
     "title": "Teljes egyenleg",
     "explanation": "Tekintsd meg az összes tárcád teljes egyenlegét az áttekintő képernyőn."
@@ -627,8 +627,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Maximum",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Privát kulcs másolása",

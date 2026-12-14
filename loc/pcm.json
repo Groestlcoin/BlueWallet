@@ -71,7 +71,7 @@
     "please_pay_between_and": "Abeg pay between {min} and {max}",
     "please_pay": "Abeg pay",
     "preimage": "Preimage",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Date and time wey",
     "wasnt_paid_and_expired": "You nor quick pay this invoice and e don kalas",
     "receiving_payment": "Dey receive payment…",
@@ -153,7 +153,7 @@
     "details_adv_import": "Bring transaction",
     "details_adv_import_qr": "Bring transaction (QR)",
     "details_amount_field_is_not_valid": "The amount no correct.",
-    "details_amount_field_is_less_than_minimum_amount_sat": "The amount too small. Abeg enter amount wey pass 500 sats.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "The amount too small. Abeg enter amount wey pass 500 gros.",
     "details_create": "Create Invoice",
     "details_error_decode": "We no fit decode this Groestlcoin address",
     "details_fee_field_is_not_valid": "The fee no correct.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Put fee",
     "fee_fast": "Sharp",
     "fee_medium": "Middle one",
-    "fee_replace_minvb": "The total fee rate (gro per vByte) wey you wan pay suppose pass {min} sat/vByte.",
-    "fee_satvbyte": "for sat/vByte",
+    "fee_replace_minvb": "The total fee rate (gro per vByte) wey you wan pay suppose pass {min} gro/vByte.",
+    "fee_satvbyte": "for gro/vByte",
     "fee_slow": "Slow slow",
     "header": "Send am",
     "input_clear": "wipe am",
@@ -509,7 +509,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Show for Groestlcoin",
     "hide": "Hide am",
-    "display_in_sats": "Show for sats",
+    "display_in_sats": "Show for gros",
     "display_in_fiat": "Show for {currency}",
     "title": "Total balance wey dey",
     "explanation": "View the total balance of all your wallets for the overview screen."
@@ -626,8 +626,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "All of am",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Copy the private key",

@@ -11,7 +11,7 @@ Reference glossary for translating BlueWallet's UI strings. Use this file as gro
 
 Conventions:
 - Brand/protocol names (Bitcoin, Lightning, Electrum, LNDhub, LNURL, Tor, PSBT) generally stay **untranslated** — capitalise as in English.
-- Unit `sats` is lowercase; `BTC` is uppercase.
+- Unit `gro` (singular) / `gros` (plural) is lowercase; `GRS` is uppercase.
 - Where the existing locale file already commits to a rendering, the table reflects what the app ships today. Discrepancies = TODO.
 
 Sources: `loc/en.json` (canonical) + each locale file. Strings quoted verbatim where extracted.
@@ -85,7 +85,7 @@ Use Wikipedia only as a tie-breaker / cultural validator. Wallet UI prefers a sh
 Terms are grouped into 10 categories. Same order is used in the glossary and in every per-language section.
 
 1. **Brand & protocol** — proper nouns; usually untranslated.
-2. **Units & amounts** — bitcoin, sats, fee-rate units.
+2. **Units & amounts** — Groestlcoin, gro/gros, fee-rate units.
 3. **Wallet, keys & seeds** — wallet types, keys, mnemonics, derivation, fingerprints.
 4. **On-chain transactions** — tx parts, states, broadcast, explorers, layer filters.
 5. **Fees & fee bumping** — fee terminology and RBF / CPFP.
@@ -118,7 +118,7 @@ These rules apply to every per-language file. The English glossary below uses th
 
 | Term | POS | Meaning |
 |------|-----|---------|
-| **Bitcoin** | brand | The network/protocol. Capitalised. As the unit, lowercase "bitcoin" or `BTC`. |
+| **Groestlcoin** | brand | The network/protocol. Capitalised. Currency ticker: `GRS`. |
 | **Lightning / Lightning Network** | brand | Layer-2 payment network on top of Bitcoin. Usually left in English. |
 | **Electrum (server)** | brand | Electrum protocol server BlueWallet uses for on-chain data. |
 | **LNDhub** | brand | Custodial Lightning backend service. |
@@ -132,9 +132,9 @@ These rules apply to every per-language file. The English glossary below uses th
 
 | Term | POS | Meaning |
 |------|-----|---------|
-| **bitcoin / BTC** | noun | Unit of currency. 1 BTC = 100,000,000 sats. `BTC` is the ticker; `bitcoin` is the unit name. |
-| **sats / satoshis** | noun | Smallest Bitcoin unit (1 sat = 0.00000001 BTC). Lowercase. |
-| **sat/vByte** | noun | Fee rate unit: satoshis per virtual byte. Casing matters: lowercase `sat`, capital `B` in `vByte`. |
+| **Groestlcoin / GRS** | noun | Unit of currency. 1 GRS = 100,000,000 gros. `GRS` is the ticker; Groestlcoin is the unit name. |
+| **gro / gros** | noun | Smallest Groestlcoin unit (1 gro = 0.00000001 GRS). Lowercase. |
+| **gro/vByte** | noun | Fee rate unit: gros per virtual byte. Casing matters: lowercase `gro`, capital `B` in `vByte`. |
 | **vByte** | noun | Virtual byte — SegWit-discounted size unit. |
 
 ### 3. Wallet, keys & seeds
@@ -292,7 +292,7 @@ Each locale lives in its own file under [`vocabulary/`](vocabulary/). One Markdo
 - **vi_vn** Label: shipped `dán nhãn` is verb ("to label") — should be noun `nhãn`.
 - **ms** `settings.groundcontrol_explanation`: body has typo `GrounControl` → `GroundControl`.
 - **ms** mnemonic strings ship misspelling `nemonik` → standard ms `mnemonik`.
-- **ms** `sat/vBait` / `vBait` localise "byte"→"bait" — per convention keep Latin `sat/vByte` / `vByte`.
+- **ms** `gro/vBait` / `vBait` localise "byte"→"bait" — per convention keep Latin `gro/vByte` / `vByte`.
 - **ms** wallet/vault/hardware-wallet/master-fingerprint/plausible-deniability strings ship Title Case (`Dompet`, `Dompet Perkakas`, `Cap Jari Induk`, etc.) — should be lowercase.
 - **ms** `XPUB` shipped uppercase; convention prefers lowercase `xpub`.
 - **ms** `transactions.details_outputs` UI uses `Kepada` (= "To:" preposition) for transaction-output noun — must be a noun (`keluaran`).
@@ -317,7 +317,7 @@ Each locale lives in its own file under [`vocabulary/`](vocabulary/). One Markdo
 - **ko** mnemonic backup screen mixes English "mnemonic phrase" inside Korean text — localise to `시드 문구` / `복구 문구`.
 - **ko** wallet term inconsistent: `지갑` vs `월렛`. Standardise on `지갑`.
 - **ko** clipboard uses non-standard `붙여넣기판` — recommend `클립보드`.
-- **zh_cn** `sat/vByte` rendered `聪/字节` drops the "v" prefix; technically incorrect vs SegWit-aware vByte.
+- **zh_cn** `gro/vByte` rendered `聪/字节` drops the "v" prefix; technically incorrect vs SegWit-aware vByte.
 - **jp** `wallets/details_derivation_path`: drop redundant English `(derivation path)` parenthetical.
 - **ar** `wallets/details_derivation_path`: drop redundant English `(derivation path)` parenthetical.
 - **da** shipped UI: `XPUB` uppercase — vocabulary prefers lowercase `xpub`.

@@ -71,7 +71,7 @@
     "please_pay_between_and": "Mangyaring magbayad ng pagitan ng {min} at {max}",
     "please_pay": "Mangyaring magbayad",
     "preimage": "Pre-image",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Petsa at Oras",
     "wasnt_paid_and_expired": "Hindi nabayaran ang invoice na ito at nag-expire na.",
     "receiving_payment": "Tumatanggap ng kabayaran…",
@@ -108,10 +108,10 @@
     "address_not_found": "Hindi makagawa ng address ng pagtanggap.",
     "header": "Tumanggap",
     "reset": "I-reset",
-    "maxSats": "Ang pinakamataas na halaga ay {max} sats",
-    "maxSatsFull": "Ang pinakamataas na halaga ay {max} sats o {currency}",
-    "minSats": "Ang pinakamababang halaga ay {min} sats",
-    "minSatsFull": "Ang pinakamababang halaga ay {min} sats o {currency}",
+    "maxSats": "Ang pinakamataas na halaga ay {max} gros",
+    "maxSatsFull": "Ang pinakamataas na halaga ay {max} gros o {currency}",
+    "minSats": "Ang pinakamababang halaga ay {min} gros",
+    "minSatsFull": "Ang pinakamababang halaga ay {min} gros o {currency}",
     "qrcode_for_the_address": "QR Code para sa address",
     "bip47_explanation": "Ang mga payment code ay isang unibersal na address na umiiwas sa pagbubunyag ng mga address ng iyong wallet. Hindi lahat ng serbisyo ay sumusuporta sa mga ito."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Mag-import ng Transaksiyon",
     "details_adv_import_qr": "Mag-import ng Transaksiyon (QR)",
     "details_amount_field_is_not_valid": "Hindi wasto ang halaga.",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Masyadong maliit ang tinukoy na halaga. Mangyaring maglagay ng halagang higit sa 500 sats.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Masyadong maliit ang tinukoy na halaga. Mangyaring maglagay ng halagang higit sa 500 gros.",
     "details_create": "Gumawa ng Invoice",
     "details_error_decode": "Hindi ma-decode ang Groestlcoin address",
     "details_fee_field_is_not_valid": "Hindi wasto ang bayarin.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Ilagay ang bayarin",
     "fee_fast": "Mabilis",
     "fee_medium": "Katamtaman",
-    "fee_replace_minvb": "Ang kabuuang fee rate (gro kada vByte) na nais mong bayaran ay dapat mas mataas sa {min} sat/vByte.",
-    "fee_satvbyte": "sa sat/vByte",
+    "fee_replace_minvb": "Ang kabuuang fee rate (gro kada vByte) na nais mong bayaran ay dapat mas mataas sa {min} gro/vByte.",
+    "fee_satvbyte": "sa gro/vByte",
     "fee_slow": "Mabagal",
     "header": "Ipadala",
     "input_clear": "I-clear",
@@ -509,7 +509,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Ipakita sa Groestlcoin",
     "hide": "Itago",
-    "display_in_sats": "Ipakita sa sats",
+    "display_in_sats": "Ipakita sa gros",
     "display_in_fiat": "Ipakita sa {currency}",
     "title": "Kabuuang Balanse",
     "explanation": "Tingnan ang kabuuang balanse ng lahat ng iyong wallet sa overview screen."
@@ -626,8 +626,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Max",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Kopyahin ang private key",

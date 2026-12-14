@@ -71,7 +71,7 @@
     "please_pay_between_and": "Tafadhali lipa kati ya {min} na {max}",
     "please_pay": "Tafadhali lipa",
     "preimage": "Chanzo-asili",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Tarehe na Saa",
     "wasnt_paid_and_expired": "Ankra hii haikulipwa na imekwisha muda.",
     "receiving_payment": "Inapokea malipo…",
@@ -108,10 +108,10 @@
     "address_not_found": "Imeshindwa kutengeneza anwani ya kupokelea.",
     "header": "Pokea",
     "reset": "Weka upya",
-    "maxSats": "Kiasi cha juu ni sats {max}",
-    "maxSatsFull": "Kiasi cha juu ni sats {max} au {currency}",
-    "minSats": "Kiasi cha chini ni sats {min}",
-    "minSatsFull": "Kiasi cha chini ni sats {min} au {currency}",
+    "maxSats": "Kiasi cha juu ni gros {max}",
+    "maxSatsFull": "Kiasi cha juu ni gros {max} au {currency}",
+    "minSats": "Kiasi cha chini ni gros {min}",
+    "minSatsFull": "Kiasi cha chini ni gros {min} au {currency}",
     "qrcode_for_the_address": "Msimbo wa QR wa anwani",
     "bip47_explanation": "Misimbo ya malipo ni anwani ya matumizi yote inayoepuka kufichua anwani za pochi yako. Si huduma zote zitakazoiunga mkono."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Ingiza Muamala",
     "details_adv_import_qr": "Ingiza Muamala (QR)",
     "details_amount_field_is_not_valid": "Kiasi si halali.",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Kiasi kilichobainishwa ni kidogo mno. Tafadhali weka kiasi kikubwa kuliko sats 500.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Kiasi kilichobainishwa ni kidogo mno. Tafadhali weka kiasi kikubwa kuliko gros 500.",
     "details_create": "Tengeneza Ankra",
     "details_error_decode": "Imeshindwa kusimbua anwani ya Groestlcoin",
     "details_fee_field_is_not_valid": "Ada si halali.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Weka ada",
     "fee_fast": "Haraka",
     "fee_medium": "Wastani",
-    "fee_replace_minvb": "Kiwango cha jumla cha ada (gro kwa vByte) unachotaka kulipa kinapaswa kuwa juu kuliko {min} sat/vByte.",
-    "fee_satvbyte": "katika sat/vByte",
+    "fee_replace_minvb": "Kiwango cha jumla cha ada (gro kwa vByte) unachotaka kulipa kinapaswa kuwa juu kuliko {min} gro/vByte.",
+    "fee_satvbyte": "katika gro/vByte",
     "fee_slow": "Polepole",
     "header": "Tuma",
     "input_clear": "Futa",
@@ -509,7 +509,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Onyesha kwa Groestlcoin",
     "hide": "Ficha",
-    "display_in_sats": "Onyesha kwa sats",
+    "display_in_sats": "Onyesha kwa gros",
     "display_in_fiat": "Onyesha kwa {currency}",
     "title": "Salio la Jumla",
     "explanation": "Tazama salio la jumla la pochi zako zote katika skrini ya muhtasari."
@@ -626,8 +626,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Upeo",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Nakili ufunguo wa faragha",

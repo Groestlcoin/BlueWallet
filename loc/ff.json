@@ -71,7 +71,7 @@
     "please_pay_between_and": "Tiiɗno yoɓ hakkunde {min} e {max}",
     "please_pay": "Tiiɗno yoɓ",
     "preimage": "Pre-image",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Ñalnde e waqtu",
     "wasnt_paid_and_expired": "Oo faktiir yoɓaaka kadi o timmii.",
     "receiving_payment": "Ina jaɓa njoɓdi…",
@@ -108,10 +108,10 @@
     "address_not_found": "Waawaa sosde adreesi jaɓirteeɗo.",
     "header": "Jaɓ",
     "reset": "Firlit",
-    "maxSats": "Keewal ɓurtungal ko {max} sats",
-    "maxSatsFull": "Keewal ɓurtungal ko {max} sats maa {currency}",
-    "minSats": "Keewal famɗungal ko {min} sats",
-    "minSatsFull": "Keewal famɗungal ko {min} sats maa {currency}",
+    "maxSats": "Keewal ɓurtungal ko {max} gros",
+    "maxSatsFull": "Keewal ɓurtungal ko {max} gros maa {currency}",
+    "minSats": "Keewal famɗungal ko {min} gros",
+    "minSatsFull": "Keewal famɗungal ko {min} gros maa {currency}",
     "qrcode_for_the_address": "Kood QR wonande adreesi on",
     "bip47_explanation": "Koodaaji njoɓdi ko adreesi kuuɓtidinɗo mo woɗɗintina hollitude adreesaaji boktoore maa. Wonaa golle fof njaɓata ɗum."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Naatnu njuɓɓudi",
     "details_adv_import_qr": "Naatnu njuɓɓudi (QR)",
     "details_amount_field_is_not_valid": "Keewal ngal feewaani.",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Keewal joopaangal ngal ina famɗi no feewi. Tiiɗno naatnu keewal ɓurngal 500 sats.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Keewal joopaangal ngal ina famɗi no feewi. Tiiɗno naatnu keewal ɓurngal 500 gros.",
     "details_create": "Sos faktiir",
     "details_error_decode": "Waawaa firtude adreesi Groestlcoin",
     "details_fee_field_is_not_valid": "Njoɓdi ndi feewaani.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Naatnu njoɓdi",
     "fee_fast": "Yaawngo",
     "fee_medium": "Hakkundeejo",
-    "fee_replace_minvb": "Emmbere njoɓdi timmunde (gro e kala vByte) nde njiɗɗaa yoɓde ndee foti ɓurde {min} sat/vByte.",
-    "fee_satvbyte": "e sat/vByte",
+    "fee_replace_minvb": "Emmbere njoɓdi timmunde (gro e kala vByte) nde njiɗɗaa yoɓde ndee foti ɓurde {min} gro/vByte.",
+    "fee_satvbyte": "e gro/vByte",
     "fee_slow": "Leeltungo",
     "header": "Neldu",
     "input_clear": "Momtu",
@@ -509,7 +509,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Hollu e Groestlcoin",
     "hide": "Suuɗ",
-    "display_in_sats": "Hollu e sats",
+    "display_in_sats": "Hollu e gros",
     "display_in_fiat": "Hollu e {currency}",
     "title": "Ngalu denndaangal",
     "explanation": "Yiy ngalu denndaangal boktooɗe maa ɗen fof e yerɓere ƴeewndo."
@@ -626,8 +626,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Maks",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Natto coktirgal suuɗiingal",

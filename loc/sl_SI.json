@@ -71,7 +71,7 @@
     "please_pay_between_and": "Prosim, plačajte med {min} in {max}",
     "please_pay": "Prosim, plačajte",
     "preimage": "Predslika",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Datum in čas",
     "wasnt_paid_and_expired": "Ta račun ni bil plačan in je potekel.",
     "receiving_payment": "Prejemanje plačila…",
@@ -108,10 +108,10 @@
     "address_not_found": "Prejemnega naslova ni mogoče ustvariti.",
     "header": "Prejmi",
     "reset": "Ponastavi",
-    "maxSats": "Največji znesek je {max} sats",
-    "maxSatsFull": "Največji znesek je {max} sats ali {currency}",
-    "minSats": "Najmanjši znesek je {min} sats",
-    "minSatsFull": "Najmanjši znesek je {min} sats ali {currency}",
+    "maxSats": "Največji znesek je {max} gros",
+    "maxSatsFull": "Največji znesek je {max} gros ali {currency}",
+    "minSats": "Najmanjši znesek je {min} gros",
+    "minSatsFull": "Najmanjši znesek je {min} gros ali {currency}",
     "qrcode_for_the_address": "QR koda za naslov",
     "bip47_explanation": "Plačilne kode so univerzalni naslov, ki ne razkriva naslovov vaše denarnice. Vse storitve jih ne podpirajo."
   },
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Vnesite omrežnino",
     "fee_fast": "Hitro",
     "fee_medium": "Srednje",
-    "fee_replace_minvb": "Skupna stopnja omrežnine (satošijev na vBajt), ki jo želite plačati, mora biti višja od {min} sat/vBajt",
-    "fee_satvbyte": "v sat/vBajt",
+    "fee_replace_minvb": "Skupna stopnja omrežnine (satošijev na vBajt), ki jo želite plačati, mora biti višja od {min} gro/vBajt",
+    "fee_satvbyte": "v gro/vBajt",
     "fee_slow": "Počasi",
     "header": "Pošlji",
     "input_clear": "Počisti",
@@ -510,7 +510,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Prikaži v groestlcoinih",
     "hide": "Skrij",
-    "display_in_sats": "Prikaži v sats",
+    "display_in_sats": "Prikaži v gros",
     "display_in_fiat": "Prikaži v {currency}",
     "title": "Skupno stanje",
     "explanation": "Oglejte si skupno stanje vseh vaših denarnic na pregledovalnem zaslonu."
@@ -627,8 +627,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "MAX",
-    "sat_vbyte": "sat/vBajt",
-    "sats": "sats"
+    "sat_vbyte": "gro/vBajt",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Kopiraj zasebni ključ",

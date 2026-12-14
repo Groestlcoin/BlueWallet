@@ -71,7 +71,7 @@
     "please_pay_between_and": "Por favor pague entre {min} e {max}",
     "please_pay": "Por favor pague",
     "preimage": "Pré-imagem",
-    "sats": "sats",
+    "sats": "gros",
     "date_time": "Data e Hora",
     "wasnt_paid_and_expired": "Esta fatura não foi paga e expirou",
     "receiving_payment": "A receber pagamento…",
@@ -108,10 +108,10 @@
     "address_not_found": "Não é possível gerar o endereço de receção.",
     "header": "Receber",
     "reset": "Reiniciar",
-    "maxSats": "O montante máximo é {max} sats",
-    "maxSatsFull": "O montante máximo é {max} sats ou {currency}",
-    "minSats": "O montante mínimo é {min} sats",
-    "minSatsFull": "O montante mínimo é {min} sats ou {currency}",
+    "maxSats": "O montante máximo é {max} gros",
+    "maxSatsFull": "O montante máximo é {max} gros ou {currency}",
+    "minSats": "O montante mínimo é {min} gros",
+    "minSatsFull": "O montante mínimo é {min} gros ou {currency}",
     "qrcode_for_the_address": "Código QR para o endereço",
     "bip47_explanation": "Os códigos de pagamento são um endereço universal que evita a divulgação dos endereços da sua carteira. Nem todos os serviços os suportam."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Importar transação",
     "details_adv_import_qr": "Importar Transação (QR)",
     "details_amount_field_is_not_valid": "O montante não é válido",
-    "details_amount_field_is_less_than_minimum_amount_sat": "O montante indicado é muito pequeno. Por favor, indique um montante superior a 500 sats.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "O montante indicado é muito pequeno. Por favor, indique um montante superior a 500 gros.",
     "details_create": "Criar",
     "details_error_decode": "Não é possível descodificar o endereço Groestlcoin",
     "details_fee_field_is_not_valid": "A taxa não é válida.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Inserir taxa",
     "fee_fast": "Rápido",
     "fee_medium": "Médio",
-    "fee_replace_minvb": "A taxa total (gro por vByte) que pretende pagar deve ser superior a {min} sat/vByte.",
-    "fee_satvbyte": "em sat/vByte",
+    "fee_replace_minvb": "A taxa total (gro por vByte) que pretende pagar deve ser superior a {min} gro/vByte.",
+    "fee_satvbyte": "em gro/vByte",
     "fee_slow": "Lento",
     "header": "Enviar",
     "input_clear": "Limpar",
@@ -510,7 +510,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Exibir em Groestlcoin",
     "hide": "Esconder",
-    "display_in_sats": "Exibir em sats",
+    "display_in_sats": "Exibir em gros",
     "display_in_fiat": "Exibir em {currency}",
     "title": "Saldo Total",
     "explanation": "Veja o saldo total de todas as suas carteiras no ecrã de visão geral."
@@ -627,8 +627,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Máx",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Copiar chave privada",

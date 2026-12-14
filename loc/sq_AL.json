@@ -71,7 +71,7 @@
     "please_pay_between_and": "Ju lutem paguani ndërmjet {min} dhe {max}",
     "please_pay": "Ju lutem paguani",
     "preimage": "Pre-imazh",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Data dhe ora",
     "wasnt_paid_and_expired": "Fatura nuk është paguar dhe ka skaduar.",
     "receiving_payment": "Po merret pagesa…",
@@ -108,10 +108,10 @@
     "address_not_found": "Nuk mundi të gjenerohet adresa pritëse.",
     "header": "Merr",
     "reset": "Rezeto",
-    "maxSats": "Sasia maksimale është {max} sats",
-    "maxSatsFull": "Sasia maksimale është {max} sats ose {currency}",
-    "minSats": "Sasia minimale është {min} sats",
-    "minSatsFull": "Sasia minimale është {min} sats ose {currency}",
+    "maxSats": "Sasia maksimale është {max} gros",
+    "maxSatsFull": "Sasia maksimale është {max} gros ose {currency}",
+    "minSats": "Sasia minimale është {min} gros",
+    "minSatsFull": "Sasia minimale është {min} gros ose {currency}",
     "qrcode_for_the_address": "QR kodi për adresën",
     "bip47_explanation": "Kodet e pagesës janë një adresë universale që shmang zbulimin e adresave të portofolit tuaj. Jo të gjitha shërbimet do t'i mbështesin ato."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Importo një Transaksion",
     "details_adv_import_qr": "Importo një Transaksion (QR)",
     "details_amount_field_is_not_valid": "Sasia e përdorur nuk është e vlefshme.",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Sasia e përcaktuar është shumë e vogël. Ju lutem fusni një sasi më të madhe se 500 sats.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Sasia e përcaktuar është shumë e vogël. Ju lutem fusni një sasi më të madhe se 500 gros.",
     "details_create": "Krijo një Faturë",
     "details_error_decode": "E pamundur të dekodohet adresa e Groestlcoin-it",
     "details_fee_field_is_not_valid": "Komisioni nuk është i vlefshëm.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Fut komisionin",
     "fee_fast": "Shpejt",
     "fee_medium": "Mesatar",
-    "fee_replace_minvb": "Norma totale e komisionit (gro për vByte) që dëshironi të paguani duhet të jetë më e lartë se {min} sat/vByte.",
-    "fee_satvbyte": "në sat/vByte",
+    "fee_replace_minvb": "Norma totale e komisionit (gro për vByte) që dëshironi të paguani duhet të jetë më e lartë se {min} gro/vByte.",
+    "fee_satvbyte": "në gro/vByte",
     "fee_slow": "Ngadalë",
     "header": "Dërgo",
     "input_clear": "Fshi",
@@ -509,7 +509,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Shfaq në Groestlcoin",
     "hide": "Fshihe",
-    "display_in_sats": "Shfaq në sats",
+    "display_in_sats": "Shfaq në gros",
     "display_in_fiat": "Shfaq në {currency}",
     "title": "Balanca Totale",
     "explanation": "Shiko ballancën totale të të gjithë portofolave tuaj në ekranin e përmbledhjes."
@@ -626,8 +626,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Maks",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Kopjo çelësin privat",

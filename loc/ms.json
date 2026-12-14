@@ -71,7 +71,7 @@
     "please_pay_between_and": "Sila bayar di antara {min} dan {max}",
     "please_pay": "Sila bayar",
     "preimage": "Pra-imej",
-    "sats": "sat.",
+    "sats": "gros",
     "date_time": "Tarikh dan Masa",
     "wasnt_paid_and_expired": "Invois ini tidak dibayar dan sudah luput.",
     "receiving_payment": "Menerima bayaran…",
@@ -108,10 +108,10 @@
     "address_not_found": "Tidak dapat menjana alamat penerima.",
     "header": "Terima",
     "reset": "Tetapkan semula",
-    "maxSats": "Jumlah maksimum ialah {max} sat",
-    "maxSatsFull": "Jumlah maksimum ialah {max} sat atau {currency}",
-    "minSats": "Jumlah minimum ialah {min} sat",
-    "minSatsFull": "Jumlah minimum ialah {min} sat atau {currency}",
+    "maxSats": "Jumlah maksimum ialah {max} gro",
+    "maxSatsFull": "Jumlah maksimum ialah {max} gro atau {currency}",
+    "minSats": "Jumlah minimum ialah {min} gro",
+    "minSatsFull": "Jumlah minimum ialah {min} gro atau {currency}",
     "qrcode_for_the_address": "Kod QR untuk alamat",
     "bip47_explanation": "Kod pembayaran ialah alamat universal yang mengelakkan pendedahan alamat dompet anda. Tidak semua perkhidmatan akan menyokongnya."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Pindah Masuk Urus Niaga",
     "details_adv_import_qr": "Pindah Masuk Urus Niaga (QR)",
     "details_amount_field_is_not_valid": "Jumlah tidak sah",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Jumlah yang dinyatakan adalah terlalu kecil. Sila masukkan jumlah melebihi 500 sat.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Jumlah yang dinyatakan adalah terlalu kecil. Sila masukkan jumlah melebihi 500 gro.",
     "details_create": "Cipta Invois",
     "details_error_decode": "Tidak dapat menyahkod alamat Groestlcoin",
     "details_fee_field_is_not_valid": "Yuran tidak sah.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Masukkan yuran",
     "fee_fast": "Laju",
     "fee_medium": "Sederhana",
-    "fee_replace_minvb": "Jumlah kadar yuran (gro per vByte) yang anda mahu bayar perlu lebih tinggi daripada {min} sat/vByte.",
-    "fee_satvbyte": "dalam sat/vBait",
+    "fee_replace_minvb": "Jumlah kadar yuran (gro per vByte) yang anda mahu bayar perlu lebih tinggi daripada {min} gro/vByte.",
+    "fee_satvbyte": "dalam gro/vBait",
     "fee_slow": "Perlahan",
     "header": "Hantar",
     "input_clear": "Kosongkan",
@@ -510,7 +510,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Paparkan dalam Groestlcoin",
     "hide": "Sembunyikan",
-    "display_in_sats": "Paparkan dalam sat",
+    "display_in_sats": "Paparkan dalam gro",
     "display_in_fiat": "Paparkan dalam {currency}",
     "title": "Jumlah Baki",
     "explanation": "Lihat jumlah baki kesemua dompet anda dalam skrin gambaran keseluruhan."
@@ -627,8 +627,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Maks",
-    "sat_vbyte": "sat/vBait",
-    "sats": "sat"
+    "sat_vbyte": "gro/vBait",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Salin kunci persendirian",

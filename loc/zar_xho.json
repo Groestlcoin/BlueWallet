@@ -71,7 +71,7 @@
     "please_pay_between_and": "Nceda hlawula phakathi kwe-{min} kunye ne-{max}",
     "please_pay": "Nceda hlawula",
     "preimage": "Pre-image",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Umhla neXesha",
     "wasnt_paid_and_expired": "Le invoyisi ayihlawulwanga kwaye iphelelwe lixesha.",
     "receiving_payment": "Kufunyanwa intlawulo…",
@@ -108,10 +108,10 @@
     "address_not_found": "Akukwazeki ukuvelisa idilesi yokufumana.",
     "header": "Fumana",
     "reset": "Cwangcisa kwakhona",
-    "maxSats": "Isixa esiphezulu yi-{max} sats",
-    "maxSatsFull": "Isixa esiphezulu yi-{max} sats okanye {currency}",
-    "minSats": "Isixa esisezantsi yi-{min} sats",
-    "minSatsFull": "Isixa esisezantsi yi-{min} sats okanye {currency}",
+    "maxSats": "Isixa esiphezulu yi-{max} gros",
+    "maxSatsFull": "Isixa esiphezulu yi-{max} gros okanye {currency}",
+    "minSats": "Isixa esisezantsi yi-{min} gros",
+    "minSatsFull": "Isixa esisezantsi yi-{min} gros okanye {currency}",
     "qrcode_for_the_address": "iQR code yedilesi",
     "bip47_explanation": "Ii-payment codes yidilesi yendalo iphela ekugwema ukutyhilwa kweedilesi zengxowa yakho. Iinkonzo azizukuyixhasa zonke."
   },
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Faka intlawulo",
     "fee_fast": "Ngokukhawuleza",
     "fee_medium": "Phakathi",
-    "fee_replace_minvb": "Ireyithi yentlawulo iyonke (gro nge-vByte) ofuna ukuyihlawula kufuneka iphezulu kune-{min} sat/vByte.",
-    "fee_satvbyte": "kwi-sat/vByte",
+    "fee_replace_minvb": "Ireyithi yentlawulo iyonke (gro nge-vByte) ofuna ukuyihlawula kufuneka iphezulu kune-{min} gro/vByte.",
+    "fee_satvbyte": "kwi-gro/vByte",
     "fee_slow": "Cothayo",
     "header": "Thumela",
     "input_clear": "Cima",
@@ -510,7 +510,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Bonisa kwi-Groestlcoin",
     "hide": "Fihla",
-    "display_in_sats": "Bonisa kwi-sats",
+    "display_in_sats": "Bonisa kwi-gros",
     "display_in_fiat": "Bonisa kwi-{currency}",
     "title": "iBhalansi iyonke",
     "explanation": "Bonisa ibhalansi epheleleyo yazo zonke iingxowa zakho kwisikrini sokujongela."
@@ -627,8 +627,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Phezulu",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Khuphela isitshixo sangasese",

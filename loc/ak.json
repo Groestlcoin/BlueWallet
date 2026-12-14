@@ -180,8 +180,8 @@
     "insert_custom_fee": "Hyɛ ka no mu",
     "fee_fast": "Ntɛm",
     "fee_medium": "Mfinimfini",
-    "fee_replace_minvb": "Ka no nyinaa (gro biara wɔ vByte mu) a wopɛ sɛ wotua no ɛsɛ sɛ ɛboro sat/vByte {min} so.",
-    "fee_satvbyte": "wɔ sat/vByte mu",
+    "fee_replace_minvb": "Ka no nyinaa (gro biara wɔ vByte mu) a wopɛ sɛ wotua no ɛsɛ sɛ ɛboro gro/vByte {min} so.",
+    "fee_satvbyte": "wɔ gro/vByte mu",
     "fee_slow": "Brɛoo",
     "header": "Soma",
     "input_clear": "Yi firi hɔ",
@@ -626,8 +626,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Max",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Kopi kokoam safoa",

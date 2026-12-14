@@ -71,7 +71,7 @@
     "please_pay_between_and": "Sicela ukhokhe phakathi kuka-{min} no-{max}",
     "please_pay": "Sicela ukhokhe",
     "preimage": "I-pre-image",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Usuku Nesikhathi",
     "wasnt_paid_and_expired": "Le invoyisi ayikhokhelwanga futhi isiphelelwe yisikhathi.",
     "receiving_payment": "Ithola inkokhelo…",
@@ -108,10 +108,10 @@
     "address_not_found": "Ayikwazanga ukukhiqiza ikheli lokuthola.",
     "header": "Thola",
     "reset": "Setha kabusha",
-    "maxSats": "Inani eliphakeme elingu-{max} sats",
-    "maxSatsFull": "Inani eliphakeme elingu-{max} sats noma {currency}",
-    "minSats": "Inani eliphansi elingu-{min} sats",
-    "minSatsFull": "Inani eliphansi elingu-{min} sats noma {currency}",
+    "maxSats": "Inani eliphakeme elingu-{max} gros",
+    "maxSatsFull": "Inani eliphakeme elingu-{max} gros noma {currency}",
+    "minSats": "Inani eliphansi elingu-{min} gros",
+    "minSatsFull": "Inani eliphansi elingu-{min} gros noma {currency}",
     "qrcode_for_the_address": "Ikhodi ye-QR yekheli",
     "bip47_explanation": "Amakhodi okukhokha angamakheli asetshenziswa yonke indawo agwema ukudalula amakheli esikhwama sakho. Akuwona wonke amasevisi azowasekela."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Ngenisa Ithransekshini",
     "details_adv_import_qr": "Ngenisa Ithransekshini (QR)",
     "details_amount_field_is_not_valid": "Inani alilungile.",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Inani olifakile lincane kakhulu. Sicela ufake inani elingaphezu kuka-500 sats.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Inani olifakile lincane kakhulu. Sicela ufake inani elingaphezu kuka-500 gros.",
     "details_create": "Dala I-invoyisi",
     "details_error_decode": "Ayikwazi ukuhumusha ikheli le-Groestlcoin",
     "details_fee_field_is_not_valid": "Inkokhiso ayilungile.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Faka inkokhiso",
     "fee_fast": "Kushesha",
     "fee_medium": "Okumaphakathi",
-    "fee_replace_minvb": "Izinga eliphelele lenkokhiso (i-gro nge-vByte) ofuna ukulikhokha kufanele libe likhulu kuna-{min} sat/vByte.",
-    "fee_satvbyte": "nge-sat/vByte",
+    "fee_replace_minvb": "Izinga eliphelele lenkokhiso (i-gro nge-vByte) ofuna ukulikhokha kufanele libe likhulu kuna-{min} gro/vByte.",
+    "fee_satvbyte": "nge-gro/vByte",
     "fee_slow": "Kuyanwabuza",
     "header": "Thumela",
     "input_clear": "Sula",
@@ -509,7 +509,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Bonisa nge-Groestlcoin",
     "hide": "Fihla",
-    "display_in_sats": "Bonisa nge-sats",
+    "display_in_sats": "Bonisa nge-gros",
     "display_in_fiat": "Bonisa nge-{currency}",
     "title": "Ibhalansi Ephelele",
     "explanation": "Buka ibhalansi ephelele yazo zonke izikhwama zakho kusikrini esibukela konke."
@@ -626,8 +626,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Okuphezulu",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Kopisha isihluthulelo esiyimfihlo",

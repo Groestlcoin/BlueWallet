@@ -71,7 +71,7 @@
     "please_pay_between_and": "Prosím zaplaťte medzi {min} a {max}",
     "please_pay": "Prosím zaplaťte",
     "preimage": "Predobraz",
-    "sats": "sats",
+    "sats": "gros",
     "date_time": "Dátum a čas",
     "wasnt_paid_and_expired": "Táto faktúra nebola zaplatená a jej platnosť uplynula.",
     "receiving_payment": "Prijímanie platby…",
@@ -108,10 +108,10 @@
     "address_not_found": "Nepodarilo sa vygenerovať prijímaciu adresu.",
     "header": "Prijať",
     "reset": "Resetovať",
-    "maxSats": "Maximálna čiastka je {max} sats",
-    "maxSatsFull": "Maximálna čiastka je {max} sats alebo {currency}",
-    "minSats": "Minimálna čiastka je {min} sats",
-    "minSatsFull": "Minimálna čiastka je {min} sats alebo {currency}",
+    "maxSats": "Maximálna čiastka je {max} gros",
+    "maxSatsFull": "Maximálna čiastka je {max} gros alebo {currency}",
+    "minSats": "Minimálna čiastka je {min} gros",
+    "minSatsFull": "Minimálna čiastka je {min} gros alebo {currency}",
     "qrcode_for_the_address": "QR kód adresy",
     "bip47_explanation": "Platobné kódy sú univerzálna adresa, ktorá neodhaľuje adresy vašej peňaženky. Nie všetky služby ich podporujú."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Importovať transakciu",
     "details_adv_import_qr": "Importovať transakciu (QR)",
     "details_amount_field_is_not_valid": "Čiastka nie je správne vyplnená",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Zadaná čiastka je príliš malá. Prosím zadajte čiastku väčšiu ako 500 sats.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Zadaná čiastka je príliš malá. Prosím zadajte čiastku väčšiu ako 500 gros.",
     "details_create": "Vytvoriť",
     "details_error_decode": "Nepodarilo sa dekódovať Groestlcoinovú adresu",
     "details_fee_field_is_not_valid": "Poplatok nie je správne vyplnený",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Vložiť poplatok",
     "fee_fast": "Rýchlo",
     "fee_medium": "Stredne",
-    "fee_replace_minvb": "Celková sadzba poplatku (gro za vByte), ktorú chcete zaplatiť, musí byť vyššia ako {min} sat/vByte.",
-    "fee_satvbyte": "v sat/vByte",
+    "fee_replace_minvb": "Celková sadzba poplatku (gro za vByte), ktorú chcete zaplatiť, musí byť vyššia ako {min} gro/vByte.",
+    "fee_satvbyte": "v gro/vByte",
     "fee_slow": "Pomaly",
     "header": "Poslať",
     "input_clear": "Vymazať",
@@ -510,7 +510,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Zobraziť v Groestlcoine",
     "hide": "Skryť",
-    "display_in_sats": "Zobraziť v sats",
+    "display_in_sats": "Zobraziť v gros",
     "display_in_fiat": "Zobraziť v {currency}",
     "title": "Celkový zostatok",
     "explanation": "Zobraziť celkový zostatok všetkých vašich peňaženiek na obrazovke prehľadu."
@@ -627,8 +627,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Max",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Skopírovať súkromný kľúč",

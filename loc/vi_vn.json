@@ -71,7 +71,7 @@
     "please_pay_between_and": "Vui lòng thanh toán từ {min} đến {max}",
     "please_pay": "Vui lòng thanh toán",
     "preimage": "Pre-image",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Ngày và giờ",
     "wasnt_paid_and_expired": "Hoá đơn này chưa được thanh toán và đã hết hạn. ",
     "receiving_payment": "Đang nhận khoản thanh toán…",
@@ -108,10 +108,10 @@
     "address_not_found": "Không thể tạo địa chỉ nhận.",
     "header": "Nhận",
     "reset": "Đặt lại",
-    "maxSats": "Số tiền tối đa là {max} sats",
-    "maxSatsFull": "Số tiền tối đa là {max} sats hoặc {currency} ",
-    "minSats": "Số tiền tối thiểu là {min} sats",
-    "minSatsFull": "Số tiền tối thiểu là {min} sats hoặc {currency} ",
+    "maxSats": "Số tiền tối đa là {max} gros",
+    "maxSatsFull": "Số tiền tối đa là {max} gros hoặc {currency} ",
+    "minSats": "Số tiền tối thiểu là {min} gros",
+    "minSatsFull": "Số tiền tối thiểu là {min} gros hoặc {currency} ",
     "qrcode_for_the_address": "Mã QR cho địa chỉ",
     "bip47_explanation": "Mã thanh toán là một địa chỉ phổ quát giúp tránh tiết lộ các địa chỉ ví của bạn. Không phải tất cả các dịch vụ đều hỗ trợ chúng."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Nhập giao dịch",
     "details_adv_import_qr": "Nhập giao dịch (QR)",
     "details_amount_field_is_not_valid": "Số tiền này không hợp lệ.",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Số tiền quá nhỏ. Vui lòng nhập số tiền lớn hơn 500 sats.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Số tiền quá nhỏ. Vui lòng nhập số tiền lớn hơn 500 gros.",
     "details_create": "Tạo hoá đơn",
     "details_error_decode": "Không thể giải mã địa chỉ Groestlcoin",
     "details_fee_field_is_not_valid": "Phí này không hợp lệ.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Nhập phí",
     "fee_fast": "Nhanh",
     "fee_medium": "Trung bình",
-    "fee_replace_minvb": "Tổng lệ phí (gro mỗi vByte) bạn muốn trả nên lớn hơn {min} sat/vByte.",
-    "fee_satvbyte": "bằng sat/vByte",
+    "fee_replace_minvb": "Tổng lệ phí (gro mỗi vByte) bạn muốn trả nên lớn hơn {min} gro/vByte.",
+    "fee_satvbyte": "bằng gro/vByte",
     "fee_slow": "Chậm",
     "header": "Gửi",
     "input_clear": "Xoá",
@@ -510,7 +510,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Hiển thị bằng Groestlcoin",
     "hide": "Ẩn",
-    "display_in_sats": "Hiển thị bằng sats",
+    "display_in_sats": "Hiển thị bằng gros",
     "display_in_fiat": "Hiển thị bằng {currency}",
     "title": "Tổng số dư",
     "explanation": "Xem tổng số dư của tất cả các ví của bạn trong màn hình tổng quan."
@@ -627,8 +627,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Tối đa",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Sao chép khoá riêng tư",

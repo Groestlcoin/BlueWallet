@@ -71,7 +71,7 @@
     "please_pay_between_and": "Ka kopo lefa pakeng tsa {min} le {max}",
     "please_pay": "Ka kopo lefa",
     "preimage": "Pre-image",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Letsatsi le Nako",
     "wasnt_paid_and_expired": "Invoisi ena ha e a ka ya lefuwa mme e felile.",
     "receiving_payment": "Ho amohela tefo…",
@@ -108,10 +108,10 @@
     "address_not_found": "Ha ho kgonehe ho hlahisa aterese ya ho amohela.",
     "header": "Amohela",
     "reset": "Setha hape",
-    "maxSats": "Tjhelete e kgolokgolo ke {max} sats",
-    "maxSatsFull": "Tjhelete e kgolokgolo ke {max} sats kapa {currency}",
-    "minSats": "Tjhelete e nyenyane ke {min} sats",
-    "minSatsFull": "Tjhelete e nyenyane ke {min} sats kapa {currency}",
+    "maxSats": "Tjhelete e kgolokgolo ke {max} gros",
+    "maxSatsFull": "Tjhelete e kgolokgolo ke {max} gros kapa {currency}",
+    "minSats": "Tjhelete e nyenyane ke {min} gros",
+    "minSatsFull": "Tjhelete e nyenyane ke {min} gros kapa {currency}",
     "qrcode_for_the_address": "Khoutu ya QR ya aterese",
     "bip47_explanation": "Dikhoutu tsa tefo ke aterese e akaretsang e qobang ho senola diaterese tsa sepache sa hao. Hase ditshebeletso tsohle tse tla di tshehetsa."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Kenya Tshebetsano",
     "details_adv_import_qr": "Kenya Tshebetsano (QR)",
     "details_amount_field_is_not_valid": "Tjhelete ha e a nepahala.",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Tjhelete e boletsweng e nyenyane haholo. Ka kopo kenya tjhelete e fetang 500 sats.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Tjhelete e boletsweng e nyenyane haholo. Ka kopo kenya tjhelete e fetang 500 gros.",
     "details_create": "Etsa Invoisi",
     "details_error_decode": "Ha ho kgonehe ho manolla aterese ya Groestlcoin",
     "details_fee_field_is_not_valid": "Tefiso ha e a nepahala.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Kenya tefiso",
     "fee_fast": "Potlako",
     "fee_medium": "Mahareng",
-    "fee_replace_minvb": "Sekgahla sohle sa tefiso (gro ka vByte) seo o batlang ho se lefa se lokela ho ba holimo ho {min} sat/vByte.",
-    "fee_satvbyte": "ka sat/vByte",
+    "fee_replace_minvb": "Sekgahla sohle sa tefiso (gro ka vByte) seo o batlang ho se lefa se lokela ho ba holimo ho {min} gro/vByte.",
+    "fee_satvbyte": "ka gro/vByte",
     "fee_slow": "Butle",
     "header": "Romela",
     "input_clear": "Hlakola",
@@ -509,7 +509,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Bontsha ka Groestlcoin",
     "hide": "Pata",
-    "display_in_sats": "Bontsha ka sats",
+    "display_in_sats": "Bontsha ka gros",
     "display_in_fiat": "Bontsha ka {currency}",
     "title": "Tjhelete Yohle",
     "explanation": "Sheba tjhelete yohle ya dipache tsohle tsa hao ho skrine sa kakaretso."
@@ -626,8 +626,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Max",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Kopitsa senotlolo sa lekunutu",

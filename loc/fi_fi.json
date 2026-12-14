@@ -71,7 +71,7 @@
     "please_pay_between_and": "Maksa vähintään {min} ja enintään {max}",
     "please_pay": "Ole hyvä ja maksa",
     "preimage": "Alkukuva",
-    "sats": "sattia",
+    "sats": "gros",
     "date_time": "Päivämäärä ja aika",
     "wasnt_paid_and_expired": "Tätä laskua ei maksettu, ja se on vanhentunut.",
     "receiving_payment": "Vastaanotetaan maksua…",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Lisää palkkio",
     "fee_fast": "Nopea",
     "fee_medium": "Keskitaso",
-    "fee_replace_minvb": "Kokonaissiirtomaksun (gro per vByte), jonka haluat maksaa, tulisi olla suurempi kuin {min} sat/vByte.",
-    "fee_satvbyte": "sat/vByte",
+    "fee_replace_minvb": "Kokonaissiirtomaksun (gro per vByte), jonka haluat maksaa, tulisi olla suurempi kuin {min} gro/vByte.",
+    "fee_satvbyte": "gro/vByte",
     "fee_slow": "Hidas",
     "header": "Lähetä",
     "input_clear": "Tyhjennä",
@@ -627,8 +627,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "MAX",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sattia"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Kopioi yksityinen avain",

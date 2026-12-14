@@ -72,7 +72,7 @@
     "please_pay_between_and": "Zaplaťte prosím mezi {min} a {max}",
     "please_pay": "Zaplaťte prosím",
     "preimage": "Předobraz",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Datum a čas",
     "wasnt_paid_and_expired": "Tato faktura nebyla zaplacena a její platnost vypršela.",
     "receiving_payment": "Přijímání platby…",

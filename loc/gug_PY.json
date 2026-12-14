@@ -71,7 +71,7 @@
     "please_pay_between_and": "Ehepymeʼẽ {min} ha {max} mbytépe",
     "please_pay": "Ehepymeʼẽ",
     "preimage": "Preimagen",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Ára ha aravo",
     "wasnt_paid_and_expired": "Ko factura noñehepymeʼẽi ha opáma.",
     "receiving_payment": "Ojapyhy jehepymeʼẽ…",
@@ -108,10 +108,10 @@
     "address_not_found": "Ndaikatúi ojejapo renda jejapyhyrã.",
     "header": "Japyhy",
     "reset": "Emoñepyrũ jey",
-    "maxSats": "Hetakue tuichavéva haʼe {max} sats",
-    "maxSatsFull": "Hetakue tuichavéva haʼe {max} sats térã {currency}",
-    "minSats": "Hetakue michĩvéva haʼe {min} sats",
-    "minSatsFull": "Hetakue michĩvéva haʼe {min} sats térã {currency}",
+    "maxSats": "Hetakue tuichavéva haʼe {max} gros",
+    "maxSatsFull": "Hetakue tuichavéva haʼe {max} gros térã {currency}",
+    "minSats": "Hetakue michĩvéva haʼe {min} gros",
+    "minSatsFull": "Hetakue michĩvéva haʼe {min} gros térã {currency}",
     "qrcode_for_the_address": "Código QR pe rendápe g̃uarã",
     "bip47_explanation": "Código de pago haʼe peteĩ renda universal ani hag̃ua ojekuaa ne viru ryru renda. Ndahaʼéi opa servicio oñangarekóva hesekuéra."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Egueru transaksión",
     "details_adv_import_qr": "Egueru transaksión (QR)",
     "details_amount_field_is_not_valid": "Pe hetakue ndovaléi.",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Pe hetakue reñeʼẽva michĩeterei. Emoinge hetakue 500 sats-gui tuichavéva.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Pe hetakue reñeʼẽva michĩeterei. Emoinge hetakue 500 gros-gui tuichavéva.",
     "details_create": "Ejapo factura",
     "details_error_decode": "Ndaikatúi oñedescodifica Groestlcoin renda",
     "details_fee_field_is_not_valid": "Pe tepy ndovaléi.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Emoinge tepy",
     "fee_fast": "Pyaʼe",
     "fee_medium": "Mbyte",
-    "fee_replace_minvb": "Pe tepy rate tuichakue (gro vByte rehe) ehepymeʼẽséva tuichavevaʼerã {min} sat/vByte-gui.",
-    "fee_satvbyte": "sat/vByte-pe",
+    "fee_replace_minvb": "Pe tepy rate tuichakue (gro vByte rehe) ehepymeʼẽséva tuichavevaʼerã {min} gro/vByte-gui.",
+    "fee_satvbyte": "gro/vByte-pe",
     "fee_slow": "Mbegue",
     "header": "Mondo",
     "input_clear": "Emopotĩ",
@@ -509,7 +509,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Ehechauka Groestlcoin-pe",
     "hide": "Emokañy",
-    "display_in_sats": "Ehechauka sats-pe",
+    "display_in_sats": "Ehechauka gros-pe",
     "display_in_fiat": "Ehechauka {currency}-pe",
     "title": "Saldo Total",
     "explanation": "Ehecha ne saldo total opa ne viru ryrúgui pe pantalla generálpe."
@@ -626,8 +626,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Max",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Ekopia llave ñemi",

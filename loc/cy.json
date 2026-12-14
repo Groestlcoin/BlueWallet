@@ -72,7 +72,7 @@
     "please_pay_between_and": "Tala rhwng {min} a {max}",
     "please_pay": "Talu",
     "preimage": "Cynddelw",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Dyddiad ac Amser",
     "wasnt_paid_and_expired": "Ni chafodd yr anfoneb ei thalu, ac mae wedi gorffen.",
     "receiving_payment": "Yn derbyn taliad…",
@@ -109,10 +109,10 @@
     "address_not_found": "Methu cynhyrchu cyfeiriad derbyn.",
     "header": "Derbyn",
     "reset": "Ailosod",
-    "maxSats": "Swm uchafswm yw {max} sats",
-    "maxSatsFull": "Swm uchafswm yw {max} sats neu {currency}",
-    "minSats": "Swm lleiafswm yw {min} sats",
-    "minSatsFull": "Swm lleiafswm yw {min} sats neu {currency}",
+    "maxSats": "Swm uchafswm yw {max} gros",
+    "maxSatsFull": "Swm uchafswm yw {max} gros neu {currency}",
+    "minSats": "Swm lleiafswm yw {min} gros",
+    "minSatsFull": "Swm lleiafswm yw {min} gros neu {currency}",
     "qrcode_for_the_address": "Cod QR ar gyfer y cyfeiriad",
     "bip47_explanation": "Mae codau taliad yn gyfeiriad cyffredinol sy'n osgoi datgelu cyfeiriadau dy waled. Ni fydd pob gwasanaeth yn eu cefnogi."
   },
@@ -154,7 +154,7 @@
     "details_adv_import": "Mewnforio Trafodyn",
     "details_adv_import_qr": "Mewnforio Trafodyn (QR)",
     "details_amount_field_is_not_valid": "Dydi'r swm ddim yn ddilys.",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Mae'r swm a nodwyd yn rhy fach. Nodi swm sy'n fwy na 500 sats.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Mae'r swm a nodwyd yn rhy fach. Nodi swm sy'n fwy na 500 gros.",
     "details_create": "Creu Anfoneb",
     "details_error_decode": "Methu datgodio cyfeiriad Groestlcoin",
     "details_fee_field_is_not_valid": "Dydi'r ffi ddim yn ddilys.",
@@ -181,8 +181,8 @@
     "insert_custom_fee": "Mewnosod ffi",
     "fee_fast": "Cyflym",
     "fee_medium": "Canolig",
-    "fee_replace_minvb": "Dylai'r gyfradd ffi gyfan (gro y vByte) yr wyt eisiau ei thalu fod yn uwch na {min} sat/vByte.",
-    "fee_satvbyte": "mewn sat/vByte",
+    "fee_replace_minvb": "Dylai'r gyfradd ffi gyfan (gro y vByte) yr wyt eisiau ei thalu fod yn uwch na {min} gro/vByte.",
+    "fee_satvbyte": "mewn gro/vByte",
     "fee_slow": "Araf",
     "header": "Anfon",
     "input_clear": "Clirio",
@@ -511,7 +511,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Dangos mewn Groestlcoin",
     "hide": "Cuddio",
-    "display_in_sats": "Dangos mewn sats",
+    "display_in_sats": "Dangos mewn gros",
     "display_in_fiat": "Dangos mewn {currency}",
     "title": "Balans Llawn",
     "explanation": "Gweld cyfanswm balans pob un o'th waledi yn y sgrin trosolwg."
@@ -628,8 +628,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Mwyafswm",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Copïo allwedd breifat",

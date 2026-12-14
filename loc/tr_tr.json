@@ -71,7 +71,7 @@
     "please_pay_between_and": "{min} ve {max} arasında bir ödeme yapın",
     "please_pay": "Lütfen ödeyin",
     "preimage": "Pre-image",
-    "sats": "sat.",
+    "sats": "gros",
     "date_time": "Tarih ve saat",
     "wasnt_paid_and_expired": "Bu fatura ödenmeden zaman aşımına uğradı.",
     "receiving_payment": "Ödeme alınıyor…",
@@ -108,10 +108,10 @@
     "address_not_found": "Alım adresi oluşturulamadı.",
     "header": "Al",
     "reset": "Sıfırla",
-    "maxSats": "Maksimum miktar {max} sat",
-    "maxSatsFull": "Maksimum miktar {max} sat veya {currency}",
-    "minSats": "Minimum miktar {min} sat",
-    "minSatsFull": "Minimum miktar {min} sat veya {currency}",
+    "maxSats": "Maksimum miktar {max} gro",
+    "maxSatsFull": "Maksimum miktar {max} gro veya {currency}",
+    "minSats": "Minimum miktar {min} gro",
+    "minSatsFull": "Minimum miktar {min} gro veya {currency}",
     "qrcode_for_the_address": "Adres için QR kodu",
     "bip47_explanation": "Ödeme kodları, cüzdan adreslerinizi açığa çıkarmaktan kaçınan evrensel bir adrestir. Tüm hizmetler bunları desteklemeyebilir."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "İşlemi dışarı aktar",
     "details_adv_import_qr": "İşlemi İçe Aktar (QR)",
     "details_amount_field_is_not_valid": "Miktar alanı geçerli değil",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Belirlediğiniz tutar çok az. Lütfen 500 sat'tan daha büyük bir tutar giriniz.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Belirlediğiniz tutar çok az. Lütfen 500 gro'tan daha büyük bir tutar giriniz.",
     "details_create": "Oluştur",
     "details_error_decode": "Groestlcoin adresi tanımlanamadı",
     "details_fee_field_is_not_valid": "Ücret miktarı geçerli değil.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Ücret girin",
     "fee_fast": "Hızlı",
     "fee_medium": "Orta",
-    "fee_replace_minvb": "Ödemek istediğiniz toplam ücret oranı (gro/vByte) {min} sat/vByte'tan yüksek olmalıdır.",
-    "fee_satvbyte": "sat/vByte cinsinden",
+    "fee_replace_minvb": "Ödemek istediğiniz toplam ücret oranı (gro/vByte) {min} gro/vByte'tan yüksek olmalıdır.",
+    "fee_satvbyte": "gro/vByte cinsinden",
     "fee_slow": "Yavaş",
     "header": "Gönder",
     "input_clear": "Temizle",
@@ -510,7 +510,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Groestlcoin olarak göster",
     "hide": "Gizle",
-    "display_in_sats": "sat olarak göster",
+    "display_in_sats": "gro olarak göster",
     "display_in_fiat": "{currency} olarak göster",
     "title": "Bakiye",
     "explanation": "Tüm cüzdanlarınızın toplam bakiyesini genel bakış ekranında görüntüleyin."
@@ -627,8 +627,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Maks",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sat"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Özel anahtarı kopyala",

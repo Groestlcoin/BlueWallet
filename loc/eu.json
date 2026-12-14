@@ -71,7 +71,7 @@
     "please_pay_between_and": "Ordaindu {min} eta {max} artean",
     "please_pay": "Ordaindu, mesedez",
     "preimage": "Aurreirudia",
-    "sats": "sats.",
+    "sats": "gros",
     "date_time": "Data eta ordua",
     "wasnt_paid_and_expired": "Faktura hau ez da ordaindu eta iraungi egin da.",
     "receiving_payment": "Ordainketa jasotzen…",
@@ -108,10 +108,10 @@
     "address_not_found": "Ezin izan da jasotzeko helbiderik sortu.",
     "header": "Jaso",
     "reset": "Berrezarri",
-    "maxSats": "Gehienezko zenbatekoa {max} sats da",
-    "maxSatsFull": "Gehienezko zenbatekoa {max} sats edo {currency} da",
-    "minSats": "Gutxieneko zenbatekoa {min} sats da",
-    "minSatsFull": "Gutxieneko zenbatekoa {min} sats edo {currency} da",
+    "maxSats": "Gehienezko zenbatekoa {max} gros da",
+    "maxSatsFull": "Gehienezko zenbatekoa {max} gros edo {currency} da",
+    "minSats": "Gutxieneko zenbatekoa {min} gros da",
+    "minSatsFull": "Gutxieneko zenbatekoa {min} gros edo {currency} da",
     "qrcode_for_the_address": "Helbidearen QR kodea",
     "bip47_explanation": "Ordainketa-kodeak helbide unibertsalak dira, eta zure diru-zorroaren helbideak ezagutaraztea saihesten dute. Zerbitzu guztiek ez dituzte onartzen."
   },
@@ -153,7 +153,7 @@
     "details_adv_import": "Inportatu transakzioa",
     "details_adv_import_qr": "Inportatu transakzioa (QR)",
     "details_amount_field_is_not_valid": "Zenbatekoa ez da baliozkoa.",
-    "details_amount_field_is_less_than_minimum_amount_sat": "Adierazitako zenbatekoa txikiegia da. Sartu 500 sats baino handiagoa den zenbatekoa.",
+    "details_amount_field_is_less_than_minimum_amount_sat": "Adierazitako zenbatekoa txikiegia da. Sartu 500 gros baino handiagoa den zenbatekoa.",
     "details_create": "Sortu faktura",
     "details_error_decode": "Ezin izan da Groestlcoin helbidea deskodetu",
     "details_fee_field_is_not_valid": "Tarifa ez da baliozkoa.",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Sartu tarifa",
     "fee_fast": "Azkarra",
     "fee_medium": "Ertaina",
-    "fee_replace_minvb": "Ordaindu nahi duzun tarifa-tasa osoak (gro vByte bakoitzeko) {min} sat/vByte baino handiagoa izan behar du.",
-    "fee_satvbyte": "sat/vByte-tan",
+    "fee_replace_minvb": "Ordaindu nahi duzun tarifa-tasa osoak (gro vByte bakoitzeko) {min} gro/vByte baino handiagoa izan behar du.",
+    "fee_satvbyte": "gro/vByte-tan",
     "fee_slow": "Motela",
     "header": "Bidali",
     "input_clear": "Garbitu",
@@ -509,7 +509,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Erakutsi Groestlcoin-etan",
     "hide": "Ezkutatu",
-    "display_in_sats": "Erakutsi sats-etan",
+    "display_in_sats": "Erakutsi gros-etan",
     "display_in_fiat": "Erakutsi {currency}-tan",
     "title": "Saldo osoa",
     "explanation": "Ikusi zure diru-zorro guztien saldo osoa ikuspegi orokorraren pantailan."
@@ -626,8 +626,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Gehienezkoa",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Kopiatu gako pribatua",

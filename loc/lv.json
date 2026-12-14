@@ -71,7 +71,7 @@
     "please_pay_between_and": "Lūdzu, samaksājiet no {min} līdz {max}",
     "please_pay": "Lūdzu, samaksājiet",
     "preimage": "Pirmtēls",
-    "sats": "sati.",
+    "sats": "gros",
     "date_time": "Datums un laiks",
     "wasnt_paid_and_expired": "Šis rēķins netika apmaksāts, un tā derīgums ir beidzies.",
     "receiving_payment": "Notiek maksājuma saņemšana…",
@@ -180,8 +180,8 @@
     "insert_custom_fee": "Ievietojiet maksu",
     "fee_fast": "Ātri",
     "fee_medium": "Vidēji",
-    "fee_replace_minvb": "Kopējai maksas likmei (satoši uz vByte), ko vēlaties maksāt, jābūt augstākai par {min} sat/vByte.",
-    "fee_satvbyte": "sat/vByte",
+    "fee_replace_minvb": "Kopējai maksas likmei (satoši uz vByte), ko vēlaties maksāt, jābūt augstākai par {min} gro/vByte.",
+    "fee_satvbyte": "gro/vByte",
     "fee_slow": "Lēni",
     "header": "Sūtīt",
     "input_clear": "Notīrīt",
@@ -626,8 +626,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Maks.",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sati"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Kopēt privāto atslēgu",

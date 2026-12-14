@@ -510,7 +510,7 @@
   "total_balance_view": {
     "display_in_bitcoin": "Prikaži u groestlcoinima",
     "hide": "Sakrij",
-    "display_in_sats": "Prikaži u sats",
+    "display_in_sats": "Prikaži u gros",
     "display_in_fiat": "Prikaži u {currency}",
     "title": "Ukupni saldo",
     "explanation": "Pogledajte ukupni saldo svih svojih novčanika na ekranu pregleda."
@@ -627,8 +627,8 @@
   "units": {
     "BTC": "GRS",
     "MAX": "Max",
-    "sat_vbyte": "sat/vByte",
-    "sats": "sats"
+    "sat_vbyte": "gro/vByte",
+    "sats": "gros"
   },
   "addresses": {
     "copy_private_key": "Kopiraj privatni ključ",
