@@ -1330,7 +1330,7 @@ const TransactionStatus: React.FC = () => {
             <CopyTextToClipboard
               text={
                 calculatedFee !== null && calculatedFee !== undefined
-                  ? `${formatBalanceWithoutSuffix(calculatedFee, BitcoinUnit.SATS, true)} sats / ${satoshiToLocalCurrency(calculatedFee)}`
+                  ? `${formatBalanceWithoutSuffix(calculatedFee, BitcoinUnit.SATS, true)} gros / ${satoshiToLocalCurrency(calculatedFee)}`
                   : '-'
               }
               style={StyleSheet.flatten([styles.detailValue, stylesHook.detailValue])}
@@ -1460,7 +1460,7 @@ const TransactionStatus: React.FC = () => {
               <BlueText style={[styles.detailLabel, stylesHook.detailLabel]}>{loc.transactions.details_fee_rate}</BlueText>
               <View style={styles.detailValueContainer}>
                 <CopyTextToClipboard
-                  text={feeRate != null ? `${Number(feeRate.toFixed(1))} sats/vb` : '-'}
+                  text={feeRate != null ? `${Number(feeRate.toFixed(1))} gros/vb` : '-'}
                   style={StyleSheet.flatten([styles.detailValue, stylesHook.detailValue])}
                   textAlign="right"
                   interactive={false}

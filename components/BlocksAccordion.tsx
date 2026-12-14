@@ -282,12 +282,12 @@ const BlocksAccordion: React.FC<BlocksAccordionProps> = ({ txHash, isSent, isExp
       return <Text style={[styles.summaryText, stylesHook.summaryText]}>{confirmationParts}</Text>;
     }
 
-    const feeDisplay = `${formatBalanceWithoutSuffix(feeSats, BitcoinUnit.SATS, true)} sats`;
+    const feeDisplay = `${formatBalanceWithoutSuffix(feeSats, BitcoinUnit.SATS, true)} gros`;
     const feeParts = renderBoldFormattedParts(
       loc.transactions.blocks_confirmed_fee_summary,
       {
         vsize: `${vsize} vb`,
-        feeRate: `${Number(feeRate.toFixed(1))} sats/vb`,
+        feeRate: `${Number(feeRate.toFixed(1))} gros/vb`,
         fee: feeDisplay,
       },
       stylesHook.summaryBold,
