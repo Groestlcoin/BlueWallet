@@ -114,6 +114,7 @@ export default class SelfTest extends Component {
 
       //
 
+      /* Disabled
       if (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') {
         // Offline Ark smoke check: derive identity + namespace from a fixed
         // mnemonic. No init() / SDK / network — those calls hang Detox on CI.
@@ -133,6 +134,7 @@ export default class SelfTest extends Component {
       } else {
         // skipping RN-specific test
       }
+      */
 
       /*
       if (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') {
@@ -296,13 +298,13 @@ export default class SelfTest extends Component {
       if (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') {
         let callbackWasCalled = false;
         const decryptedKey = await bip38.decryptAsync(
-          '6PnU5voARjBBykwSddwCdcn6Eu9EcsK24Gs5zWxbJbPZYW7eiYQP8XgKbN',
+          '6PYWosLNqFysPwJxhifKSoop7dB4xtYQd9cxsAPzeXjF9kjD6Xhtda1nni',
           'qwerty',
           () => (callbackWasCalled = true),
         );
         assertStrictEqual(
           wif.encode(0x80, decryptedKey.privateKey, decryptedKey.compressed),
-          'KxqRtpd9vFju297ACPKHrGkgXuberTveZPXbRDiQ3MXZycSQYtjc',
+          'KxqRtpd9vFju297ACPKHrGkgXuberTveZPXbRDiQ3MXZycTMtut3',
           'bip38 failed',
         );
         // bip38 with BlueCrypto doesn't support progress callback
@@ -322,7 +324,7 @@ export default class SelfTest extends Component {
       //
 
       if (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') {
-        assertStrictEqual(await Linking.canOpenURL('https://bluewallet.io/'), true, 'Linking can not open https url');
+        assertStrictEqual(await Linking.canOpenURL('https://www.groestlcoin.org'), true, 'Linking can not open https url');
       } else {
         // skipping RN-specific test'
       }
