@@ -40,6 +40,11 @@ jobs:
           mkdir -p reproducible-builds/build
           chmod 777 reproducible-builds/build
 
+          # npm postinstall generates release notes and branch metadata using git.
+          # Include the checked-out history in the Docker build context for those scripts.
+          awk '{ sub(/\r$/, ""); if ($0 != ".git/") print }' .dockerignore > .dockerignore.reproducible
+          mv .dockerignore.reproducible .dockerignore
+
           docker build \
             --platform linux/amd64 \
             --file reproducible-builds/Dockerfile \
@@ -50,6 +55,7 @@ jobs:
             --env KEYSTORE_FILE_BASE64 \
             --env KEYSTORE_PASSWORD \
             --env KEY_PASSWORD \
+            --env GITHUB_HEAD_REF \
             --volume "$GITHUB_WORKSPACE/reproducible-builds/build:/build" \
             android-build-env \
             bash /app/inside-docker.sh
