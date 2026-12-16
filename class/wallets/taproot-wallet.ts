@@ -35,7 +35,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
    */
   static scriptPubKeyToAddress(scriptPubKey: string): string | false {
     try {
-      const publicKey = hexToUint8Array(scriptPubKey);
+      const publicKey = Buffer.from(hexToUint8Array(scriptPubKey)); // GRS
       return bitcoin.address.fromOutputScript(publicKey, bitcoin.networks.bitcoin);
     } catch (_) {
       return false;

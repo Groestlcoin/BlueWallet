@@ -534,7 +534,7 @@ export class LegacyWallet extends AbstractWallet {
         index: input.vout,
         sequence,
         // non-segwit inputs now require passing the whole previous tx as Buffer
-        nonWitnessUtxo: hexToUint8Array(input.txhex),
+        nonWitnessUtxo: Buffer.from(hexToUint8Array(input.txhex)), // GRS
       });
     });
 

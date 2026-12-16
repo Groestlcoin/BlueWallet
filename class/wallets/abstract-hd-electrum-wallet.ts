@@ -1137,9 +1137,9 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
           change && path && pubkey && this.segwitType !== 'p2tr'
             ? [
                 {
-                  masterFingerprint: masterFingerprintBuffer,
+                  masterFingerprint: Buffer.from(masterFingerprintBuffer), // GRS
                   path,
-                  pubkey,
+                  pubkey: Buffer.from(pubkey), // GRS
                 },
               ]
             : [],
@@ -1200,9 +1200,9 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
       sequence,
       bip32Derivation: [
         {
-          masterFingerprint: masterFingerprintBuffer,
+          masterFingerprint: Buffer.from(masterFingerprintBuffer), // GRS
           path,
-          pubkey,
+          pubkey: Buffer.from(pubkey), // GRS
         },
       ],
       witnessUtxo: {
