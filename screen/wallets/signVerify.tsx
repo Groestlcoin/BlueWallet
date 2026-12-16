@@ -85,10 +85,7 @@ const SignVerify = () => {
   const presentAlert = useCallback(
     ({ title, alertMessage, buttons = [{ text: loc._.ok }] }: { title: string; alertMessage: string; buttons?: AlertButton[] }) => {
       const anchor = findNodeHandle(scrollViewRef.current);
-      if (anchor === null) {
-        console.error('[SignVerify] cannot show alert: ScrollView anchor is unavailable');
-        return;
-      }
+      if (anchor === null) return;
       const cancelButtonIndex = buttons.findIndex(button => button.style === 'cancel');
       const destructiveButtonIndex = buttons.findIndex(button => button.style === 'destructive');
       ActionSheet.showActionSheetWithOptions(
@@ -107,23 +104,14 @@ const SignVerify = () => {
   );
 
   const handleSign = async () => {
-    console.log('[SignVerify] sign pressed', {
-      walletType: wallet.type,
-      messageLength: message.length,
-      addressLength: address.length,
-    });
     setLoading(true);
     await sleep(10); // wait for loading indicator to appear
     let newSignature;
     try {
-      console.log('[SignVerify] calling wallet.signMessage');
       newSignature = wallet.signMessage(message, address);
-      console.log('[SignVerify] signing succeeded', { signatureLength: newSignature.length });
       setSignature(newSignature);
       setIsShareVisible(true);
     } catch (e) {
-      console.error('[SignVerify] signing failed', errorMessage(e), e instanceof Error ? e.stack : undefined);
-      console.log('[SignVerify] triggering NotificationError haptic after signing failure');
       triggerHapticFeedback(HapticFeedbackTypes.NotificationError);
       presentAlert({ title: loc.errors.error, alertMessage: errorMessage(e) });
     }
@@ -132,29 +120,18 @@ const SignVerify = () => {
   };
 
   const handleVerify = async () => {
-    console.log('[SignVerify] verify pressed', {
-      walletType: wallet.type,
-      messageLength: message.length,
-      addressLength: address.length,
-      signatureLength: signature.length,
-    });
     setLoading(true);
     await sleep(10); // wait for loading indicator to appear
     try {
-      console.log('[SignVerify] calling wallet.verifyMessage');
       const res = wallet.verifyMessage(message, address, signature);
-      console.log('[SignVerify] verification result', { valid: res });
       presentAlert({
         title: res ? loc._.success : loc.errors.error,
         alertMessage: res ? loc.addresses.sign_signature_correct : loc.addresses.sign_signature_incorrect,
       });
       if (res) {
-        console.log('[SignVerify] triggering NotificationSuccess haptic after successful verification');
         triggerHapticFeedback(HapticFeedbackTypes.NotificationSuccess);
       }
     } catch (e) {
-      console.error('[SignVerify] verification failed', errorMessage(e), e instanceof Error ? e.stack : undefined);
-      console.log('[SignVerify] triggering NotificationError haptic after verification failure');
       triggerHapticFeedback(HapticFeedbackTypes.NotificationError);
       presentAlert({ title: loc.errors.error, alertMessage: errorMessage(e) });
     }
