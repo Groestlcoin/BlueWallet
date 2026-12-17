@@ -842,7 +842,7 @@ export class MultisigHDWallet extends AbstractHDElectrumWallet {
         bip32Derivation,
         witnessUtxo: {
           script: p2wsh.output,
-          value: BigInt(input.value),
+          value: input.value, // GRS
         },
         witnessScript,
         // hw wallets now require passing the whole previous tx as Buffer, as if it was non-segwit input, to mitigate
@@ -869,7 +869,7 @@ export class MultisigHDWallet extends AbstractHDElectrumWallet {
         bip32Derivation,
         witnessUtxo: {
           script: p2shP2wsh.output,
-          value: BigInt(input.value),
+          value: input.value, // GRS
         },
         witnessScript,
         redeemScript,
@@ -1037,7 +1037,7 @@ export class MultisigHDWallet extends AbstractHDElectrumWallet {
 
       let outputData: Parameters<typeof psbt.addOutput>[0] = {
         address,
-        value: BigInt(output.value),
+        value: output.value, // GRS
       };
 
       if (change) {

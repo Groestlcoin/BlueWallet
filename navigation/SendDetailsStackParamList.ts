@@ -104,7 +104,7 @@ export type SendDetailsStackParamList = {
     payjoinUrl?: string | null;
     payjoinAddress?: string;
     payjoinDisableOutputSubstitution?: boolean;
-    psbtBase64: string;
+    psbt: Psbt;
   };
   PsbtWithHardwareWallet: {
     memo?: string;

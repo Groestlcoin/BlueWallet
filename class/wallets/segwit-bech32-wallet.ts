@@ -103,7 +103,7 @@ export class SegwitBech32Wallet extends LegacyWallet {
         sequence,
         witnessUtxo: {
           script: p2wpkh.output,
-          value: BigInt(input.value),
+          value: input.value, // GRS
         },
       });
     });
@@ -116,7 +116,7 @@ export class SegwitBech32Wallet extends LegacyWallet {
 
       const outputData = {
         address: output.address,
-        value: BigInt(output.value),
+        value: output.value, // GRS
       };
 
       psbt.addOutput(outputData);

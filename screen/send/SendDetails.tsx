@@ -739,7 +739,7 @@ const SendDetails = () => {
       payjoinUrl,
       payjoinAddress,
       payjoinDisableOutputSubstitution,
-      psbtBase64: psbt.toBase64(),
+      psbt,
     });
     setIsLoading(false);
   };

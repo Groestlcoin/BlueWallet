@@ -548,7 +548,7 @@ export class LegacyWallet extends AbstractWallet {
     sanitizedOutputs.forEach(output => {
       const outputData = {
         address: output.address,
-        value: BigInt(output.value),
+        value: output.value, // GRS
       };
 
       psbt.addOutput(outputData);

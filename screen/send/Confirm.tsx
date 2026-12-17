@@ -80,12 +80,11 @@ const Confirm: React.FC = () => {
     memo,
     tx,
     satoshiPerByte,
-    psbtBase64,
+    psbt,
     payjoinUrl,
     payjoinAddress,
     payjoinDisableOutputSubstitution,
   } = route.params; // Destructure params
-  const psbt = useMemo(() => bitcoin.Psbt.fromBase64(psbtBase64), [psbtBase64]);
   // only the recipient the BIP21 `pj=` came with may be payjoined; gone (edited address, batch without it) → no payjoin
   const paymentScript = useMemo(() => PayjoinTransaction.paymentScriptFor(recipients, payjoinAddress), [recipients, payjoinAddress]);
 

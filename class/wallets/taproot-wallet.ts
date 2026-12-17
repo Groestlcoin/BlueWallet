@@ -111,7 +111,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
         sequence,
         witnessUtxo: {
           script: p2tr.output!,
-          value: BigInt(input.value),
+          value: input.value, // GRS
         },
         // tell PSBT it’s a key-path Taproot spend
         tapInternalKey: xOnlyPub,
@@ -124,7 +124,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
       if (!output.address) output.address = changeAddress;
       psbt.addOutput({
         address: output.address!,
-        value: BigInt(output.value),
+        value: output.value, // GRS
       });
     });
 

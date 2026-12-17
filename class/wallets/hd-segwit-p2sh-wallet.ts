@@ -101,7 +101,7 @@ export class HDSegwitP2SHWallet extends AbstractHDElectrumWallet {
       ],
       witnessUtxo: {
         script: p2sh.output,
-        value: BigInt(input.value),
+        value: input.value, // GRS
       },
       redeemScript: p2wpkh.output,
     });

@@ -1133,7 +1133,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
         address: output.address,
         // @ts-ignore types from bitcoinjs are not exported so we cant define outputData separately and add fields conditionally (either address or script should be present)
         script: output.script?.hex ? hexToUint8Array(output.script.hex) : undefined,
-        value: BigInt(output.value),
+        value: output.value, // GRS
         bip32Derivation:
           change && path && pubkey && this.segwitType !== 'p2tr'
             ? [
@@ -1208,7 +1208,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
       ],
       witnessUtxo: {
         script: p2wpkh.output,
-        value: BigInt(input.value),
+        value: input.value, // GRS
       },
     });
 

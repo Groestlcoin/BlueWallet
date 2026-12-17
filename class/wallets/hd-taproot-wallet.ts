@@ -112,7 +112,7 @@ export class HDTaprootWallet extends AbstractHDElectrumWallet {
       sequence,
       witnessUtxo: {
         script: p2tr.output!,
-        value: BigInt(input.value),
+        value: input.value, // GRS
       },
       tapBip32Derivation: [
         {
