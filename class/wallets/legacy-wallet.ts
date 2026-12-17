@@ -6,6 +6,7 @@ import coinSelectSplit from 'coinselect/split';
 import { ECPairAPI, ECPairFactory, Signer } from 'ecpairgrs';
 
 import * as BlueElectrum from '../../blue_modules/BlueElectrum';
+import { ecpairFromWIF } from '../../blue_modules/ecpair';
 import ecc from '../../blue_modules/noble_ecc';
 import { hexToUint8Array, concatUint8Arrays } from '../../blue_modules/uint8array-extras';
 import type { HDSegwitBech32Wallet as HDSegwitBech32WalletT } from './hd-segwit-bech32-wallet';
@@ -83,7 +84,7 @@ export class LegacyWallet extends AbstractWallet {
     if (this._address) return this._address;
     let address;
     try {
-      const keyPair = ECPair.fromWIF(this.secret);
+      const keyPair = ecpairFromWIF(ECPair, this.secret);
       address = bitcoin.payments.p2pkh({
         pubkey: keyPair.publicKey,
       }).address;
@@ -422,7 +423,7 @@ export class LegacyWallet extends AbstractWallet {
     let isUncompressedKey = false;
     if (!this.segwitType || this.segwitType === 'p2pkh') {
       try {
-        isUncompressedKey = !ECPair.fromWIF(this.secret).compressed;
+        isUncompressedKey = !ecpairFromWIF(ECPair, this.secret).compressed;
       } catch (e) {}
     }
 
@@ -521,7 +522,7 @@ export class LegacyWallet extends AbstractWallet {
 
     if (!skipSigning) {
       // skiping signing related stuff
-      keyPair = ECPair.fromWIF(this.secret); // secret is WIF
+      keyPair = ecpairFromWIF(ECPair, this.secret); // secret is WIF // GRS
     }
 
     inputs.forEach(input => {

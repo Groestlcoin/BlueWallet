@@ -2,6 +2,7 @@ import * as bitcoin from 'groestlcoinjs-lib';
 import { ECPairFactory } from 'ecpairgrs';
 
 import ecc from '../../blue_modules/noble_ecc';
+import { ecpairFromWIF } from '../../blue_modules/ecpair';
 
 import { SegwitBech32Wallet } from './segwit-bech32-wallet';
 import { CreateTransactionResult, CreateTransactionUtxo } from './types.ts';
@@ -58,7 +59,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
     if (this._address) return this._address;
     let address;
     try {
-      const keyPair = ECPair.fromWIF(this.secret);
+      const keyPair = ecpairFromWIF(ECPair, this.secret);
       if (!keyPair.compressed) {
         console.warn('only compressed public keys are good for segwit');
         return false;
@@ -90,7 +91,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
     sequence = sequence || 0xffffffff; // default if not passed
 
     // Derive keyPair & x-only pubkey
-    const keyPair = ECPair.fromWIF(this.secret);
+    const keyPair = ecpairFromWIF(ECPair, this.secret);
     const pubkey = keyPair.publicKey; // compressed: 0x02/03 || X
     const xOnlyPub = Buffer.from(pubkey.subarray(1, 33)); // strip prefix // GRS
 

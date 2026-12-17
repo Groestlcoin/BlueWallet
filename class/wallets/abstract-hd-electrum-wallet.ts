@@ -12,6 +12,7 @@ import { ECPairFactory, ECPairInterface } from 'ecpairgrs';
 import * as BlueElectrum from '../../blue_modules/BlueElectrum';
 import { ElectrumHistory } from '../../blue_modules/BlueElectrum';
 import ecc from '../../blue_modules/noble_ecc';
+import { ecpairFromWIF } from '../../blue_modules/ecpair';
 import { hexToUint8Array, uint8ArrayToHex } from '../../blue_modules/uint8array-extras';
 import Lnurl from '../lnurl';
 import { randomBytes } from '../rng';
@@ -1098,7 +1099,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
       let keyPair;
       if (!skipSigning) {
         // skiping signing related stuff
-        keyPair = ECPair.fromWIF(this._getWifForAddress(String(input.address)));
+        keyPair = ecpairFromWIF(ECPair, this._getWifForAddress(String(input.address)));
         keypairs[c] = keyPair;
       }
       c++;
@@ -1393,7 +1394,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
           if (!wif) {
             throw new Error('Internal error: cant get WIF by index during cosingPsbt');
           }
-          const keyPair = ECPair.fromWIF(wif);
+          const keyPair = ecpairFromWIF(ECPair, wif);
           try {
             psbt.signInput(cc, keyPair);
           } catch (e) {} // protects agains duplicate cosignings or if this output can't be signed with current wallet
@@ -1507,7 +1508,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
         new DataView(outputNumber.buffer).setUint32(0, firstInput.vout, true);
         const expectedBlinded = this.getBIP47FromSeed().getBlindedPaymentCode(
           bobBip47,
-          ECPair.fromWIF(wif).privateKey as Buffer,
+          ecpairFromWIF(ECPair, wif).privateKey as Buffer,
           uint8ArrayToHex(hexToUint8Array(firstInput.txid).reverse()) + uint8ArrayToHex(outputNumber),
         );
         const expectedScript = ('6a4c50' + expectedBlinded).toLowerCase();
@@ -1598,7 +1599,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
 
     // utxo selected. lets create op_return payload using the correct (first!) utxo and correct targets with that payload
 
-    const keyPair = ECPair.fromWIF(inputsTemp[0].wif);
+    const keyPair = ecpairFromWIF(ECPair, inputsTemp[0].wif);
     const outputNumber = new Uint8Array(4); // 00000000 in hex
     new DataView(outputNumber.buffer).setUint32(0, inputsTemp[0].vout, true); // little-endian
     const blindedPaymentCode = aliceBip47.getBlindedPaymentCode(
