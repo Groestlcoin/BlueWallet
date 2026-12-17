@@ -69,7 +69,7 @@ export class LegacyWallet extends AbstractWallet {
   }
 
   async generate(): Promise<void> {
-    const buf = await randomBytes(32);
+    const buf = Buffer.from(await randomBytes(32)); // GRS
     this.secret = ECPair.makeRandom({ rng: () => buf }).toWIF();
   }
 
@@ -77,7 +77,7 @@ export class LegacyWallet extends AbstractWallet {
     if (user.length !== 32) {
       throw new Error('Entropy should be 32 bytes');
     }
-    this.secret = ECPair.fromPrivateKey(user).toWIF();
+    this.secret = ECPair.fromPrivateKey(Buffer.from(user)).toWIF(); // GRS
   }
 
   getAddress(): string | false {

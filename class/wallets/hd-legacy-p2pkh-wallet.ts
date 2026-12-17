@@ -99,13 +99,13 @@ export class HDLegacyP2PKHWallet extends AbstractHDElectrumWallet {
       sequence,
       bip32Derivation: [
         {
-          masterFingerprint: masterFingerprintBuffer,
+          masterFingerprint: Buffer.from(masterFingerprintBuffer), // GRS
           path,
           pubkey,
         },
       ],
       // non-segwit inputs now require passing the whole previous tx as Buffer
-      nonWitnessUtxo: hexToUint8Array(input.txhex),
+      nonWitnessUtxo: Buffer.from(hexToUint8Array(input.txhex)), // GRS
     });
 
     return psbt;

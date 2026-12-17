@@ -200,7 +200,7 @@ const PsbtMultisig = () => {
         tx: txhex,
         recipients: targets,
         satoshiPerByte,
-        psbt,
+        psbtBase64: psbt.toBase64(),
       });
     } catch (error: unknown) {
       presentAlert({ message: errorMessage(error) });
@@ -285,7 +285,7 @@ const PsbtMultisig = () => {
         tx,
         recipients: targets,
         satoshiPerByte,
-        psbt: finalized,
+        psbtBase64: finalized.toBase64(),
       });
     } catch (error: unknown) {
       presentAlert({ message: errorMessage(error) });
