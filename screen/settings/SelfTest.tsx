@@ -303,7 +303,7 @@ export default class SelfTest extends Component {
           () => (callbackWasCalled = true),
         );
         assertStrictEqual(
-          wif.encode(0x80, decryptedKey.privateKey, decryptedKey.compressed),
+          wif.encode(0x80, Buffer.from(decryptedKey.privateKey), decryptedKey.compressed), // GRS
           'KxqRtpd9vFju297ACPKHrGkgXuberTveZPXbRDiQ3MXZycTMtut3',
           'bip38 failed',
         );
@@ -334,7 +334,8 @@ export default class SelfTest extends Component {
       assertStrictEqual(uint8ArrayToHex(hexToUint8Array('00ff0f').reverse()), '0fff00');
 
       //
-    } catch (Err) {
+    } catch (Err: any) {
+      console.error(Err?.stack || Err?.message || String(Err)); // GRS
       console.log(Err);
       errorMessage += Err;
       isOk = false;

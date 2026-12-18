@@ -2,7 +2,7 @@ import * as bitcoin from 'groestlcoinjs-lib';
 import { ECPairFactory } from 'ecpairgrs';
 
 import ecc from '../../blue_modules/noble_ecc';
-import { ecpairFromWIF } from '../../blue_modules/ecpair';
+import { ecpairFromWIF, tweakTaprootSigner } from '../../blue_modules/ecpair';
 
 import { SegwitBech32Wallet } from './segwit-bech32-wallet';
 import { CreateTransactionResult, CreateTransactionUtxo } from './types.ts';
@@ -137,7 +137,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
           tweak: typeof keyPair.tweak,
           taggedHash: typeof bitcoin.crypto.taggedHash,
         });
-        psbt.signTaprootInput(idx, keyPair.tweak(bitcoin.crypto.taggedHash('TapTweak', xOnlyPub)));
+        psbt.signTaprootInput(idx, tweakTaprootSigner(ECPair, keyPair, xOnlyPub)); // GRS
       });
 
       // Finalize all inputs (will auto-detect Taproot)

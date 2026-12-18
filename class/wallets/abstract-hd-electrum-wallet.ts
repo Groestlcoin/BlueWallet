@@ -12,7 +12,7 @@ import { ECPairFactory, ECPairInterface } from 'ecpairgrs';
 import * as BlueElectrum from '../../blue_modules/BlueElectrum';
 import { ElectrumHistory } from '../../blue_modules/BlueElectrum';
 import ecc from '../../blue_modules/noble_ecc';
-import { ecpairFromWIF } from '../../blue_modules/ecpair';
+import { ecpairFromWIF, tweakTaprootSigner } from '../../blue_modules/ecpair';
 import { hexToUint8Array, uint8ArrayToHex } from '../../blue_modules/uint8array-extras';
 import Lnurl from '../lnurl';
 import { randomBytes } from '../rng';
@@ -1171,7 +1171,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
           });
           psbt.signTaprootInput(
             cc,
-            keypairs[cc].tweak(bitcoin.crypto.taggedHash('TapTweak', psbt.data.inputs[cc].tapInternalKey as Uint8Array)),
+            tweakTaprootSigner(ECPair, keypairs[cc], psbt.data.inputs[cc].tapInternalKey as Uint8Array), // GRS
           );
         } else {
           psbt.signInput(cc, keypairs[cc]);
