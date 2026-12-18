@@ -1,6 +1,17 @@
 /* global __DEV__, localStorage */
 import 'text-encoding';
 if (typeof Buffer === 'undefined') global.Buffer = require('buffer').Buffer;
+
+// GRS: make Buffer.subarray return a Buffer under React Native/Hermes
+const BufferPolyfill = require('buffer').Buffer;
+const originalSubarray = BufferPolyfill.prototype.subarray;
+
+BufferPolyfill.prototype.subarray = function subarray(start, end) {
+  const result = originalSubarray.call(this, start, end);
+  if (BufferPolyfill.isBuffer(result)) return result;
+  return BufferPolyfill.from(result.buffer, result.byteOffset, result.byteLength); // GRS
+};
+
 if (typeof __dirname === 'undefined') global.__dirname = '/';
 if (typeof __filename === 'undefined') global.__filename = '';
 if (typeof process === 'undefined') {
