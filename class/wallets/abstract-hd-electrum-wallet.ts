@@ -1164,15 +1164,24 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
       for (let cc = 0; cc < c; cc++) {
         if (this.segwitType === 'p2tr') {
           assert(psbt.data.inputs[cc].tapInternalKey, 'TapInternalKey is required for taproot inputs');
-          console.log('[Taproot HD] signing API availability:', {
+          const tweakedSigner = tweakTaprootSigner(ECPair, keypairs[cc], psbt.data.inputs[cc].tapInternalKey as Uint8Array); // GRS
+          const wScript = psbt.data.inputs[cc].witnessUtxo?.script; // GRS
+          const signerPub = tweakedSigner.publicKey; // GRS
+          console.log('[Taproot HD] signing API availability:', { // GRS
             signTaprootInput: typeof psbt.signTaprootInput,
             tweak: typeof keypairs[cc].tweak,
             taggedHash: typeof bitcoin.crypto.taggedHash,
+            hasSignSchnorr: typeof (tweakedSigner as unknown as { signSchnorr?: unknown }).signSchnorr,
+            scriptIsBuffer: Buffer.isBuffer(wScript),
+            scriptSubIsBuffer: Buffer.isBuffer(wScript?.subarray(2, 34)),
+            scriptSliceIsBuffer: Buffer.isBuffer(wScript?.slice(2, 34)),
+            scriptIsUint8Array: wScript instanceof Uint8Array,
+            signerPubIsBuffer: Buffer.isBuffer(signerPub),
+            signerXOnlySubIsBuffer: Buffer.isBuffer(signerPub?.subarray(1, 33)),
+            signerXOnlySliceIsBuffer: Buffer.isBuffer(signerPub?.slice(1, 33)),
+            signerPubIsUint8Array: signerPub instanceof Uint8Array,
           });
-          psbt.signTaprootInput(
-            cc,
-            tweakTaprootSigner(ECPair, keypairs[cc], psbt.data.inputs[cc].tapInternalKey as Uint8Array), // GRS
-          );
+          psbt.signTaprootInput(cc, tweakedSigner); // GRS
         } else {
           psbt.signInput(cc, keypairs[cc]);
         }
