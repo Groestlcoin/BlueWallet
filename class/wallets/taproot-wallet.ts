@@ -132,6 +132,11 @@ export class TaprootWallet extends SegwitBech32Wallet {
     if (!skipSigning) {
       // Sign each input as a Taproot key-path spend
       inputs.forEach((_, idx) => {
+        console.log('[Taproot] signing API availability:', {
+          signTaprootInput: typeof psbt.signTaprootInput,
+          tweak: typeof keyPair.tweak,
+          taggedHash: typeof bitcoin.crypto.taggedHash,
+        });
         psbt.signTaprootInput(idx, keyPair.tweak(bitcoin.crypto.taggedHash('TapTweak', xOnlyPub)));
       });
 

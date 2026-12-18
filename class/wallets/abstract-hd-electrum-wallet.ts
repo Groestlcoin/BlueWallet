@@ -1164,6 +1164,11 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
       for (let cc = 0; cc < c; cc++) {
         if (this.segwitType === 'p2tr') {
           assert(psbt.data.inputs[cc].tapInternalKey, 'TapInternalKey is required for taproot inputs');
+          console.log('[Taproot HD] signing API availability:', {
+            signTaprootInput: typeof psbt.signTaprootInput,
+            tweak: typeof keypairs[cc].tweak,
+            taggedHash: typeof bitcoin.crypto.taggedHash,
+          });
           psbt.signTaprootInput(
             cc,
             keypairs[cc].tweak(bitcoin.crypto.taggedHash('TapTweak', psbt.data.inputs[cc].tapInternalKey as Uint8Array)),
