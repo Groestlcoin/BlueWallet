@@ -5,7 +5,6 @@ on: [push, pull_request]
 jobs:
   build:
     runs-on: ubuntu-latest
-    name: Node 24 sample
     steps:
       - name: Checkout project
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -23,4 +22,5 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: npm install --global npm@12.2.2
 
-      - run: npm install
+      - name: Install dependencies
+        run: npm install
