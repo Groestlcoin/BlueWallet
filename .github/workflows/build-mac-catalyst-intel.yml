@@ -122,7 +122,11 @@ jobs:
             Or run in Terminal: xattr -cr /Applications/BlueWallet.app
           EOF
 
-          DMG_PATH="$PWD/ios/build/catalyst-output/BlueWallet-Mac-Catalyst-intel.dmg"
+          VERSION_NAME="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_PATH/Contents/Info.plist")"
+          DMG_NAME="GRS.BlueWallet-${VERSION_NAME}-intel.dmg"
+          DMG_PATH="$PWD/ios/build/catalyst-output/${DMG_NAME}"
+          echo "VERSION_NAME=${VERSION_NAME}" >> "$GITHUB_ENV"
+          echo "DMG_NAME=${DMG_NAME}" >> "$GITHUB_ENV"
           hdiutil create \
             -volname "BlueWallet" \
             -srcfolder "$STAGING" \
@@ -137,8 +141,8 @@ jobs:
       - name: Upload unsigned DMG
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: BlueWallet-Mac-Catalyst-intel
-          path: ios/build/catalyst-output/BlueWallet-Mac-Catalyst-intel.dmg
+          name: GRS.BlueWallet-${{ env.VERSION_NAME }}-intel
+          path: ios/build/catalyst-output/${{ env.DMG_NAME }}
           if-no-files-found: error
           retention-days: 14
 
