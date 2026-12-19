@@ -1,4 +1,4 @@
-name: Build Mac Catalyst DMG (Apple Silicon)
+name: Build Unsigned Mac Catalyst DMG (Apple Silicon)
 
 on:
   push:

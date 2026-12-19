@@ -1,4 +1,4 @@
-name: Build Reproducible APK
+name: Build Signed Reproducible APK
 
 on: [push, pull_request]
 

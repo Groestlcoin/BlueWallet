@@ -1,4 +1,4 @@
-name: Build Release APK
+name: Build Signed Release APK
 on: [push, pull_request]
 
 jobs:
