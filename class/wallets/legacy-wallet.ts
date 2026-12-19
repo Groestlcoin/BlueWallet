@@ -15,7 +15,7 @@ import { AbstractWallet } from './abstract-wallet';
 import { CreateTransactionResult, CreateTransactionTarget, CreateTransactionUtxo, Transaction, Utxo } from './types';
 import { errorMessage } from '../../helpers/errorMessage';
 const ECPair: ECPairAPI = ECPairFactory(ecc);
-// fix-groestlcoinjs-lib bitcoin.initEccLib(ecc);
+bitcoin.initEccLib(ecc);
 
 /**
  *  Has private key and single address like "1ABCD....."
