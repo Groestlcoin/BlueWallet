@@ -1,0 +1,192 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unsigned-ios-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build unsigned iOS IPA
+    runs-on: macos-15
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Set npm version
+        working-directory: ${{ runner.temp }}
+        run: npm install --global npm@12.2.3
+
+      - name: Set up Xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: 3.4.13
+
+      - name: Install CocoaPods and Xcode project tools
+        run: |
+          set -euo pipefail
+          gem install --no-document concurrent-ruby -v 1.3.8
+          gem install --no-document activesupport -v 7.2.3.2
+          gem install --no-document xcodeproj -v 1.28.1
+          gem install --no-document cocoapods -v 1.17.0
+
+      - name: Install Node modules
+        run: npm ci
+
+      - name: Install CocoaPods dependencies
+        working-directory: ios
+        env:
+          RCT_USE_RN_DEP: '1'
+          RCT_USE_PREBUILT_RNCORE: '1'
+        run: pod install --repo-update
+
+      - name: Skip Bugsnag uploads for this CI build
+        run: |
+          set -euo pipefail
+          ruby -rxcodeproj - <<'RUBY'
+          project = Xcodeproj::Project.open('ios/BlueWallet.xcodeproj')
+          upload_phases = ['Upload source maps to Bugsnag', 'Upload Bugsnag dSYM']
+          changed = false
+
+          project.targets.each do |target|
+            target.build_phases.each do |phase|
+              next unless phase.respond_to?(:shell_script)
+              next unless upload_phases.include?(phase.display_name)
+
+              # exit 0 werkt zowel met /bin/sh als met /usr/bin/env ruby.
+              phase.shell_script = "exit 0\n"
+              changed = true
+            end
+          end
+
+          raise 'No Bugsnag build phases found' unless changed
+
+          project.save
+          RUBY
+
+      - name: Build unsigned iOS archive
+        run: |
+          set -euo pipefail
+
+          DERIVED_DATA="$GITHUB_WORKSPACE/ios/build/unsigned-ipa-derived-data"
+          OUTPUT_DIR="$GITHUB_WORKSPACE/ios/build/unsigned-ipa-output"
+          LOG_PATH="$OUTPUT_DIR/xcodebuild.log"
+
+          rm -rf "$DERIVED_DATA" "$OUTPUT_DIR"
+          mkdir -p "$OUTPUT_DIR"
+
+          BUILD_NUMBER="$(date +%s)"
+          echo "BUILD_NUMBER=${BUILD_NUMBER}" >> "$GITHUB_ENV"
+
+          xcodebuild archive \
+            -workspace ios/BlueWallet.xcworkspace \
+            -scheme BlueWallet \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$OUTPUT_DIR/BlueWallet.xcarchive" \
+            -derivedDataPath "$DERIVED_DATA" \
+            CURRENT_PROJECT_VERSION="${BUILD_NUMBER}" \
+            CODE_SIGN_IDENTITY=- \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            -quiet 2>&1 | tee "$LOG_PATH"
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+
+          OUTPUT_DIR="$GITHUB_WORKSPACE/ios/build/unsigned-ipa-output"
+          APP_PATH="$OUTPUT_DIR/BlueWallet.xcarchive/Products/Applications/BlueWallet.app"
+          STAGING_DIR="$RUNNER_TEMP/unsigned-ipa-staging"
+          IPA_NAME="GRS.BlueWallet_${BUILD_NUMBER}.ipa"
+          IPA_PATH="$OUTPUT_DIR/$IPA_NAME"
+
+          if [ ! -d "$APP_PATH" ] || [ ! -f "$APP_PATH/Info.plist" ]; then
+            echo "::error::BlueWallet.app not found at $APP_PATH"
+            find "$OUTPUT_DIR" "$GITHUB_WORKSPACE/ios/build/unsigned-ipa-derived-data" -name '*.app' -print 2>/dev/null || true
+            exit 1
+          fi
+
+          BUILT_ARCHS="$(lipo -archs "$APP_PATH/BlueWallet")"
+          echo "Built architectures: $BUILT_ARCHS"
+          if ! grep -qw arm64 <<< "$BUILT_ARCHS"; then
+            echo "::error::Expected an arm64 iOS device binary"
+            exit 1
+          fi
+
+          if [ -d "$APP_PATH/_CodeSignature" ] || codesign -dv "$APP_PATH" >/dev/null 2>&1; then
+            echo "::error::BlueWallet.app is unexpectedly signed"
+            exit 1
+          fi
+
+          VERSION_NAME="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_PATH/Info.plist")"
+          BUILT_BUILD_NUMBER="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP_PATH/Info.plist")"
+          if [ "$BUILT_BUILD_NUMBER" != "$BUILD_NUMBER" ]; then
+            echo "::error::Expected build number $BUILD_NUMBER in app, got $BUILT_BUILD_NUMBER"
+            exit 1
+          fi
+
+          rm -rf "$STAGING_DIR"
+          rm -f "$IPA_PATH"
+          mkdir -p "$STAGING_DIR/Payload"
+          ditto "$APP_PATH" "$STAGING_DIR/Payload/BlueWallet.app"
+
+          (
+            cd "$STAGING_DIR"
+            /usr/bin/zip -qry "$IPA_PATH" Payload
+          )
+
+          /usr/bin/unzip -tq "$IPA_PATH" >/dev/null
+          /usr/bin/unzip -Z1 "$IPA_PATH" > "$RUNNER_TEMP/ipa-contents.txt"
+          grep -Fxq 'Payload/BlueWallet.app/Info.plist' "$RUNNER_TEMP/ipa-contents.txt"
+          grep -Fxq 'Payload/BlueWallet.app/BlueWallet' "$RUNNER_TEMP/ipa-contents.txt"
+          test -s "$IPA_PATH"
+
+          echo "VERSION_NAME=${VERSION_NAME}" >> "$GITHUB_ENV"
+          echo "IPA_NAME=${IPA_NAME}" >> "$GITHUB_ENV"
+          echo "Created unsigned IPA: $IPA_PATH"
+          ls -lh "$IPA_PATH"
+
+          rm -rf "$STAGING_DIR"
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: GRS.BlueWallet_${{ env.BUILD_NUMBER }}.ipa
+          path: ios/build/unsigned-ipa-output/${{ env.IPA_NAME }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Xcode build log on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-ios-ipa-build-log
+          path: ios/build/unsigned-ipa-output/xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 7
