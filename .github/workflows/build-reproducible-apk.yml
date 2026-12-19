@@ -6,7 +6,7 @@ permissions:
   contents: read
 
 jobs:
-  build-reproducible-apk:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 90
 

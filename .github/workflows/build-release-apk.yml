@@ -1,8 +1,8 @@
-name: BuildReleaseApk
+name: Build Release APK
 on: [push, pull_request]
 
 jobs:
-  buildReleaseApk:
+  build:
     runs-on: ubuntu-latest
 
     steps:
