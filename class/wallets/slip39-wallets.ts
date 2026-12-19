@@ -16,7 +16,7 @@ const SLIP39Mixin = {
   _getSeed(this: unknown): Uint8Array {
     const self = this as TWalletThis;
     const master = slip39.recoverSecret(self.secret, self.passphrase);
-    return Uint8Array.from(master);
+    return Buffer.from(master); //GRS
   },
 
   validateMnemonic(this: unknown) {
