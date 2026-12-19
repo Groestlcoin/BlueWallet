@@ -64,7 +64,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
         console.warn('only compressed public keys are good for segwit');
         return false;
       }
-      const xOnlyPubkey = Buffer.from(keyPair.publicKey.subarray(1, 33)); // GRS
+      const xOnlyPubkey = keyPair.publicKey.subarray(1, 33);
       address = bitcoin.payments.p2tr({
         internalPubkey: xOnlyPubkey,
       }).address;
@@ -93,7 +93,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
     // Derive keyPair & x-only pubkey
     const keyPair = ecpairFromWIF(ECPair, this.secret);
     const pubkey = keyPair.publicKey; // compressed: 0x02/03 || X
-    const xOnlyPub = Buffer.from(pubkey.subarray(1, 33)); // strip prefix // GRS
+    const xOnlyPub = pubkey.subarray(1, 33); // strip prefix
 
     // Precompute the P2TR payment (to rebuild scriptPubKey)
     const p2tr = bitcoin.payments.p2tr({

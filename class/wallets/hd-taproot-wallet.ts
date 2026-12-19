@@ -44,7 +44,7 @@ export class HDTaprootWallet extends AbstractHDElectrumWallet {
   }
 
   _nodeToTaprootAddress(hdNode: BIP32Interface): string {
-    const xOnlyPubkey = Buffer.from(hdNode.publicKey.subarray(1, 33)); // GRS
+    const xOnlyPubkey = hdNode.publicKey.subarray(1, 33);
 
     const { address } = bitcoin.payments.p2tr({
       internalPubkey: xOnlyPubkey,

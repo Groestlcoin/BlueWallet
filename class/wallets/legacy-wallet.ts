@@ -14,9 +14,6 @@ import { randomBytes } from '../rng';
 import { AbstractWallet } from './abstract-wallet';
 import { CreateTransactionResult, CreateTransactionTarget, CreateTransactionUtxo, Transaction, Utxo } from './types';
 import { errorMessage } from '../../helpers/errorMessage';
-const wifgrs = require('wifgrs') as {
-  decode: (wif: string, version?: number) => { privateKey: Uint8Array; compressed: boolean };
-};
 const ECPair: ECPairAPI = ECPairFactory(ecc);
 // fix-groestlcoinjs-lib bitcoin.initEccLib(ecc);
 
@@ -682,10 +679,7 @@ export class LegacyWallet extends AbstractWallet {
   signMessage(message: string, address: string, useSegwit = true): string {
     const wif = this._getWIFbyAddress(address);
     if (!wif) throw new Error('Invalid address');
-    const decodedWif = wifgrs.decode(wif, 0x80);
-    const keyPair = ECPair.fromPrivateKey(Buffer.from(decodedWif.privateKey), {
-      compressed: decodedWif.compressed,
-    });
+    const keyPair = ecpairFromWIF(ECPair, wif);
     const privateKey = keyPair.privateKey;
     if (!privateKey) throw new Error('Invalid private key');
     let segwitType: 'p2wpkh' | 'p2sh(p2wpkh)';
