@@ -5,7 +5,6 @@ import * as bitcoin from 'groestlcoinjs-lib';
 import React, { Component } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import * as BlueCrypto from 'react-native-blue-crypto';
-import { Buffer as BufferModule } from 'buffer';
 import wif from 'wifgrs';
 
 import * as encryption from '../../blue_modules/encryption';
@@ -90,7 +89,6 @@ export default class SelfTest extends Component {
 
     let errorMessage = '';
     let isOk = true;
-    let currentTest = 'startup';
 
     try {
       // Drain any Ark background-fetch listener before running the self-test.
@@ -101,7 +99,6 @@ export default class SelfTest extends Component {
       await new Promise(resolve => setTimeout(resolve, 1_000)); // propagate ui
 
       if (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') {
-        currentTest = 'legacy wallet key generation';
         const uniqs: Record<string, 1> = {};
         const w = new SegwitP2SHWallet();
         for (let c = 0; c < 1000; c++) {
@@ -153,7 +150,6 @@ export default class SelfTest extends Component {
       */
 
       let l: LegacyWallet | SegwitP2SHWallet = new LegacyWallet();
-      currentTest = 'legacy wallet transaction';
       l.setSecret('L1NwUPQZKwGuPMS9R36rjezZpxKFYLmugFvDQBZCwYFukJ3pzWdb');
       assertStrictEqual(l.getAddress(), 'FbThBimw1krwL3QWf6XEk2Xen6NigyzGBT');
       let utxos: CreateTransactionUtxo[] = [
@@ -187,7 +183,6 @@ export default class SelfTest extends Component {
 
       //
 
-      currentTest = 'SegWit P2SH transaction';
       l = new SegwitP2SHWallet();
       l.setSecret('L1PfnzGXgSH8gVXYs5RbdtGPDQsUobnEih7uHgWSYg9yR17WMBha');
       if (l.getAddress() !== '36CZdzjnFDvdsTvHLqu3Fq64DgTKYqaf4x') {
@@ -229,7 +224,6 @@ export default class SelfTest extends Component {
 
       //
 
-      currentTest = 'Taproot address derivation';
       const taprootWallet = new TaprootWallet();
       taprootWallet.setSecret('L4PKRVk1Peaar5WuH5LiKfkTygWtFfGrFeH2g2t3YVVqiwmZdvAh');
       assertStrictEqual(
@@ -240,7 +234,6 @@ export default class SelfTest extends Component {
 
       //
 
-      currentTest = 'encryption roundtrip';
       const data2encrypt = 'really long data string';
       const crypted = encryption.encrypt(data2encrypt, 'password');
       const decrypted = encryption.decrypt(crypted, 'password');
@@ -252,7 +245,6 @@ export default class SelfTest extends Component {
       //
       const mnemonic =
         'honey risk juice trip orient galaxy win situate shoot anchor bounce remind horse traffic exotic since escape mimic ramp skin judge owner topple erode';
-      currentTest = 'BIP49 seed and address derivation';
       const seed = bip39.mnemonicToSeedSync(mnemonic);
       const root = bip32.fromSeed(seed);
 
@@ -272,7 +264,6 @@ export default class SelfTest extends Component {
 
       //
       if (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') {
-        currentTest = 'HD mnemonic generation and validation';
         const hd = new HDSegwitP2SHWallet();
         const hashmap: Record<string, 1> = {};
         for (let c = 0; c < 1000; c++) {
@@ -298,7 +289,6 @@ export default class SelfTest extends Component {
 
       // BlueCrypto test
       if (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') {
-        currentTest = 'BlueCrypto scrypt';
         const hex = await BlueCrypto.scrypt('717765727479', '4749345a22b23cf3', 64, 8, 8, 32); // using non-default parameters to speed it up (not-bip38 compliant)
         if (hex.toUpperCase() !== 'F36AB2DC12377C788D61E6770126D8A01028C8F6D8FE01871CE0489A1F696A90')
           throw new Error('react-native-blue-crypto is not ok');
@@ -306,29 +296,14 @@ export default class SelfTest extends Component {
 
       // bip38 test
       if (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') {
-        currentTest = 'BIP38 decrypt and WIF encode';
         let callbackWasCalled = false;
         const decryptedKey = await bip38.decryptAsync(
           '6PYWosLNqFysPwJxhifKSoop7dB4xtYQd9cxsAPzeXjF9kjD6Xhtda1nni',
           'qwerty',
           () => (callbackWasCalled = true),
         );
-        console.log('[SelfTest] BIP38 input Buffer diagnostics', {
-          globalBufferIsModuleBuffer: Buffer === BufferModule,
-          decryptedKeyIsBuffer: Buffer.isBuffer(decryptedKey.privateKey),
-          decryptedKeyIsUint8Array: decryptedKey.privateKey instanceof Uint8Array,
-          decryptedKeyConstructor: decryptedKey.privateKey?.constructor?.name,
-          moduleBufferRecognizesDecryptedKey: BufferModule.isBuffer(decryptedKey.privateKey),
-        });
-        const privateKeyBuffer = Buffer.from(decryptedKey.privateKey);
-        console.log('[SelfTest] BIP38 converted Buffer diagnostics', {
-          globalBufferRecognizesConvertedKey: Buffer.isBuffer(privateKeyBuffer),
-          moduleBufferRecognizesConvertedKey: BufferModule.isBuffer(privateKeyBuffer),
-          convertedKeyIsUint8Array: privateKeyBuffer instanceof Uint8Array,
-          convertedKeyLength: privateKeyBuffer.length,
-        });
         assertStrictEqual(
-          wif.encode(0x80, privateKeyBuffer, decryptedKey.compressed), // GRS
+          wif.encode(0x80, Buffer.from(decryptedKey.privateKey), decryptedKey.compressed), // GRS
           'KxqRtpd9vFju297ACPKHrGkgXuberTveZPXbRDiQ3MXZycTMtut3',
           'bip38 failed',
         );
@@ -338,7 +313,6 @@ export default class SelfTest extends Component {
 
       // slip39 test
       if (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') {
-        currentTest = 'SLIP39 address derivation';
         const w = new SLIP39LegacyP2PKHWallet();
         w.setSecret(
           'shadow pistol academic always adequate wildlife fancy gross oasis cylinder mustang wrist rescue view short owner flip making coding armed\n' +
@@ -350,22 +324,19 @@ export default class SelfTest extends Component {
       //
 
       if (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') {
-        currentTest = 'HTTPS URL opening';
         assertStrictEqual(await Linking.canOpenURL('https://www.groestlcoin.org'), true, 'Linking can not open https url');
       } else {
         // skipping RN-specific test'
       }
 
       // Buffer and Uint8Array tests
-      currentTest = 'Buffer and Uint8Array conversion';
       assertStrictEqual(Buffer.from('00ff0f', 'hex').reverse().toString('hex'), '0fff00');
       assertStrictEqual(uint8ArrayToHex(hexToUint8Array('00ff0f').reverse()), '0fff00');
 
       //
-    } catch (Err: any) {
-      console.error(`[SelfTest] failed during ${currentTest}`, Err?.stack || Err?.message || String(Err));
+    } catch (Err) {
       console.log(Err);
-      errorMessage = `${currentTest}: ${Err?.message || String(Err)}`;
+      errorMessage += Err;
       isOk = false;
     }
 

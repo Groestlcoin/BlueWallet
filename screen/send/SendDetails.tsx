@@ -628,7 +628,7 @@ const SendDetails = () => {
     } catch (Err) {
       setIsLoading(false);
       presentAlert({ title: loc.errors.error, message: errorMessage(Err) });
-      console.log('SendDetails transaction error:', Err instanceof Error ? Err.stack : Err);
+      console.log(Err);
       triggerHapticFeedback(HapticFeedbackTypes.NotificationError);
     }
   };
