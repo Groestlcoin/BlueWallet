@@ -917,7 +917,7 @@ platform :ios do
 
   desc "Fetch the Developer ID identity and the Catalyst E2E profile from Match"
   lane :fetch_e2e_profiles_catalyst do
-    bundle_id = ENV.fetch('CATALYST_BUNDLE_ID', 'io.bluewallet.bluewallet.e2e')
+    bundle_id = ENV.fetch('CATALYST_BUNDLE_ID', 'org.groestlcoin.bluewallet123.e2e')
     UI.user_error!('E2E bundle identifier must end in .e2e') unless bundle_id.end_with?('.e2e')
     # UI tests run directly on the Mac that builds them. A Developer ID ("Direct") profile
     # provisions every Mac, which hosted Apple silicon runners need: each VM boots with a

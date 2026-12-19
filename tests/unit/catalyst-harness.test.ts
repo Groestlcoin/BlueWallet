@@ -134,20 +134,20 @@ describe('Catalyst e2e harness', () => {
       { get: { value: get }, set: { value: set }, setName: { value: setName } },
     );
 
-    jest.mocked(DeviceInfo.getBundleId).mockReturnValue('io.bluewallet.bluewallet.e2e');
+    jest.mocked(DeviceInfo.getBundleId).mockReturnValue('org.groestlcoin.bluewallet123.e2e');
     let preferences: typeof import('../e2e-appium/preferences').default;
     jest.isolateModules(() => {
       preferences = require('../e2e-appium/preferences').default;
     });
     await preferences!.setName();
     expect(setName).not.toHaveBeenCalled();
-    expect(await preferences!.getName()).toBe('io.bluewallet.bluewallet.e2e');
+    expect(await preferences!.getName()).toBe('org.groestlcoin.bluewallet123.e2e');
     expect(await preferences!.get('electrum_host')).toBe('127.0.0.1');
     expect(get).toHaveBeenCalledWith('electrum_host');
     await preferences!.set('electrum_tcp_port', '50001');
     expect(set).toHaveBeenCalledWith('electrum_tcp_port', '50001');
 
-    jest.mocked(DeviceInfo.getBundleId).mockReturnValue('io.bluewallet.unrelated');
+    jest.mocked(DeviceInfo.getBundleId).mockReturnValue('org.groestlcoin.unrelated');
     expect(() => jest.isolateModules(() => require('../e2e-appium/preferences'))).toThrow('unrelated app');
   });
 });

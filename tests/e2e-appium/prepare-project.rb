@@ -1,7 +1,7 @@
 require 'xcodeproj'
 require 'fileutils'
 
-bundle_id = ENV.fetch('CATALYST_BUNDLE_ID', 'io.bluewallet.bluewallet.e2e')
+bundle_id = ENV.fetch('CATALYST_BUNDLE_ID', 'org.groestlcoin.bluewallet123.e2e')
 abort 'CATALYST_BUNDLE_ID must end in .e2e (test data is reset)' unless bundle_id.end_with?('.e2e')
 abort 'Set CATALYST_TEAM_ID to the team that signs the Catalyst E2E app' if ENV.fetch('CATALYST_TEAM_ID', '').empty?
 
@@ -15,7 +15,7 @@ project = Xcodeproj::Project.open(destination)
 project.targets.each do |target|
   target.shell_script_build_phases.select { |phase| phase.name.include?('Bugsnag') }.each(&:remove_from_project)
   target.build_configurations.each do |config|
-    config.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = "io.bluewallet.bluewallet.e2e.#{target.name}"
+    config.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = "org.groestlcoin.bluewallet123.e2e.#{target.name}"
     config.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
     # The project-level path goes through PODS_ROOT, which targets without pods lack; with USE_CCACHE the
     # compiler is $(REACT_NATIVE_PATH)/scripts/xcode/ccache-clang.sh, so the extensions need a real path.
