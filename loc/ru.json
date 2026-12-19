@@ -134,7 +134,7 @@
     "create_this_is_hex": "Это данные вашей транзакции — подписаны и готовы к отправке в сеть.",
     "create_to": "Кому",
     "create_tx_size": "Размер Транзакции",
-    "create_verify": "Проверить на coinb.in",
+    "create_verify": "Проверить на webwallet",
     "details_insert_contact": "Добавить контакт",
     "details_add_rec_add": "Добавить получателя",
     "details_add_rec_rem": "Удалить получателя",

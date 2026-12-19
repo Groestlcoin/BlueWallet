@@ -134,7 +134,7 @@
     "create_this_is_hex": "यह आपके ट्रांज़ैक्शन का हेक्स है—हस्ताक्षरित और नेटवर्क पर प्रसारित होने के लिए तैयार।",
     "create_to": "को",
     "create_tx_size": "ट्रांज़ैक्शन आकार",
-    "create_verify": "coinb.in पर सत्यापित करें",
+    "create_verify": "webwallet पर सत्यापित करें",
     "details_insert_contact": "संपर्क डालें",
     "details_add_rec_add": "प्राप्तकर्ता जोड़ें",
     "details_add_rec_rem": "प्राप्तकर्ता हटाएं",

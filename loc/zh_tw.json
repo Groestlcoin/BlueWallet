@@ -138,7 +138,7 @@
     "create_this_is_hex": "這個是您的交易的十六進制碼，已簽署並準備好廣播到網路。",
     "create_to": "到",
     "create_tx_size": "交易大小",
-    "create_verify": "在coinb.in上驗證",
+    "create_verify": "在webwallet上驗證",
     "details_insert_contact": "插入聯絡人",
     "details_add_rec_add": "添加收件人",
     "details_add_rec_rem": "刪除收件人",

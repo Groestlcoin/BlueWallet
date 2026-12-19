@@ -134,7 +134,7 @@
     "create_this_is_hex": "هذا هو رقم العملية بصيغة ست عشرية (Hex)، موقَّع وجاهز للبث على الشبكة.",
     "create_to": "إلى",
     "create_tx_size": "حجم المعاملة",
-    "create_verify": "التحقق على coinb.in",
+    "create_verify": "التحقق على webwallet",
     "details_insert_contact": "إدراج جهة اتصال",
     "details_add_rec_add": "إضافة المستلم",
     "details_add_rec_rem": "إزالة المستلم",

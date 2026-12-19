@@ -134,7 +134,7 @@
     "create_this_is_hex": "Бұл транзакцияңыздың hex-і — қол қойылған және желіге таратуға дайын.",
     "create_to": "Кімге",
     "create_tx_size": "Транзакция өлшемі",
-    "create_verify": "coinb.in-да тексеру",
+    "create_verify": "webwallet-да тексеру",
     "details_insert_contact": "Контактіні енгізу",
     "details_add_rec_add": "Алушыны қосу",
     "details_add_rec_rem": "Алушыны алып тастау",

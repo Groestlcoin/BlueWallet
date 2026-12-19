@@ -134,7 +134,7 @@
     "create_this_is_hex": "這係你交易个 hex——已簽署，準備好廣播到網路。",
     "create_to": "收款",
     "create_tx_size": "交易大小",
-    "create_verify": "在 coinb.in 驗證",
+    "create_verify": "在 webwallet 驗證",
     "details_insert_contact": "插入聯絡人",
     "details_add_rec_add": "新增收款人",
     "details_add_rec_rem": "移除收款人",

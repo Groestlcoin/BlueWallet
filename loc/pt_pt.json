@@ -134,7 +134,7 @@
     "create_this_is_hex": "Este é o hex da transação, assinado e pronto para ser difundido para a rede. Continuar?",
     "create_to": "Para",
     "create_tx_size": "Tamanho da Transação",
-    "create_verify": "Verificar no coinb.in",
+    "create_verify": "Verificar no webwallet",
     "details_insert_contact": "Inserir Contacto",
     "details_add_rec_add": "Adicionar destinatário",
     "details_add_rec_rem": "Remover destinatário",

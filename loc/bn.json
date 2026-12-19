@@ -134,7 +134,7 @@
     "create_this_is_hex": "এটি আপনার লেনদেনের হেক্স—স্বাক্ষরিত এবং নেটওয়ার্কে সম্প্রচার করার জন্য প্রস্তুত।",
     "create_to": "প্রাপক",
     "create_tx_size": "লেনদেনের আকার",
-    "create_verify": "coinb.in-এ যাচাই করুন",
+    "create_verify": "webwallet-এ যাচাই করুন",
     "details_insert_contact": "পরিচিতি যোগ করুন",
     "details_add_rec_add": "প্রাপক যোগ করুন",
     "details_add_rec_rem": "প্রাপক সরান",

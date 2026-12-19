@@ -134,7 +134,7 @@
     "create_this_is_hex": "Tämä on siirtotapahtuman hex, allekirjoitettu ja valmis lähetettäväksi verkkoon.",
     "create_to": "Vastaanottaja",
     "create_tx_size": "Siirtotapahtuman koko",
-    "create_verify": "Varmenna coinb.in :ssä",
+    "create_verify": "Varmenna webwallet :ssä",
     "details_insert_contact": "Lisää kontakti",
     "details_add_rec_add": "Lisää Vastaanottaja",
     "details_add_rec_rem": "Poista Vastaanottaja",
