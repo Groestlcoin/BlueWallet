@@ -57,6 +57,12 @@ jobs:
           RCT_USE_PREBUILT_RNCORE: '1'
         run: pod install --repo-update
 
+      - name: Disable Bugsnag source map upload for unsigned CI build
+        run: |
+          set -euo pipefail
+          printf '%s\n' '#!/bin/bash' 'echo "Skipping Bugsnag source map upload for unsigned CI build"' 'exit 0' > node_modules/@bugsnag/react-native/bugsnag-react-native-xcode.sh
+          chmod +x node_modules/@bugsnag/react-native/bugsnag-react-native-xcode.sh
+
       - name: Build Mac Catalyst app without signing
         run: |
           set -euo pipefail
