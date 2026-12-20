@@ -31,8 +31,8 @@ func drawText(_ text: String, at point: NSPoint, size: CGFloat, weight: NSFont.W
     ])
 }
 
-drawText("BlueWallet", at: NSPoint(x: 36, y: 310), size: 38, weight: .bold, color: ink)
-drawText("Drag BlueWallet to Applications to install.", at: NSPoint(x: 38, y: 280),
+drawText("GRS BlueWallet", at: NSPoint(x: 36, y: 310), size: 38, weight: .bold, color: ink)
+drawText("Drag GRSBlueWallet to Applications to install.", at: NSPoint(x: 38, y: 280),
          size: 14, weight: .regular, color: secondary)
 
 func walletCard(y: CGFloat, colors: [NSColor], title: String, balance: String, transaction: String, artwork: String) {
@@ -67,9 +67,9 @@ func walletCard(y: CGFloat, colors: [NSColor], title: String, balance: String, t
     NSGraphicsContext.restoreGraphicsState()
 }
 
-walletCard(y: 208, colors: [color(0x007AFF), color(0x0040FF)], title: "Everyday", balance: "0.0248 BTC", transaction: "2 hours ago", artwork: "btc-shape.png")
-walletCard(y: 116, colors: [color(0xF1AA07), color(0xFD7E37)], title: "Lightning", balance: "125,400 sats", transaction: "Yesterday", artwork: "lnd-shape.png")
-walletCard(y: 24, colors: [color(0x6CD9FC), color(0x44BEE5)], title: "Savings", balance: "0.152 BTC", transaction: "3 days ago", artwork: "btc-shape.png")
+walletCard(y: 208, colors: [color(0x007AFF), color(0x0040FF)], title: "Everyday", balance: "0.0248 GRS", transaction: "2 hours ago", artwork: "btc-shape.png")
+walletCard(y: 116, colors: [color(0xF1AA07), color(0xFD7E37)], title: "Lightning", balance: "125,400 gros", transaction: "Yesterday", artwork: "lnd-shape.png")
+walletCard(y: 24, colors: [color(0x6CD9FC), color(0x44BEE5)], title: "Savings", balance: "0.152 GRS", transaction: "3 days ago", artwork: "btc-shape.png")
 
 let arrow = NSBezierPath()
 arrow.lineWidth = 4
