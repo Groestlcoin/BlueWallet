@@ -113,26 +113,14 @@ jobs:
           ditto "$APP_PATH" "$STAGING/BlueWallet.app"
           ln -s /Applications "$STAGING/Applications"
 
-          cat > "$STAGING/README - Read Before Opening.txt" <<'EOF'
-          BlueWallet for macOS (Mac Catalyst, unsigned, Intel / x86_64)
-
-          Installation:
-            Drag BlueWallet.app into Applications.
-            For first launch, right-click the app, choose Open, then confirm.
-            Or run in Terminal: xattr -cr /Applications/BlueWallet.app
-          EOF
-
           VERSION_NAME="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_PATH/Contents/Info.plist")"
           DMG_NAME="GRS.BlueWallet-${VERSION_NAME}-intel.dmg"
           DMG_PATH="$PWD/ios/build/catalyst-output/${DMG_NAME}"
           echo "VERSION_NAME=${VERSION_NAME}" >> "$GITHUB_ENV"
           echo "DMG_NAME=${DMG_NAME}" >> "$GITHUB_ENV"
-          hdiutil create \
-            -volname "BlueWallet" \
-            -srcfolder "$STAGING" \
-            -ov \
-            -format UDZO \
-            "$DMG_PATH"
+
+          rm -f "$DMG_PATH"
+          bash scripts/macos/create-install-dmg.sh "$STAGING" "$DMG_PATH" "GRS BlueWallet"
 
           hdiutil verify "$DMG_PATH"
           test -s "$DMG_PATH"
