@@ -104,6 +104,7 @@ export default class PayjoinTransaction implements IPayjoinClientWallet {
       assert(input.witnessUtxo, 'Internal error: input.witnessUtxo is not set');
       const address = bitcoin.address.fromOutputScript(input.witnessUtxo.script);
       const wif = this._wallet._getWifForAddress(address);
+      assert(wif, 'Internal error: no WIF to sign input');
       unfinalized.signInput(index, ecpairFromWIF(ECPair, wif));
     }
     return unfinalized;
@@ -131,6 +132,7 @@ export default class PayjoinTransaction implements IPayjoinClientWallet {
       assert(input.witnessUtxo, 'Internal error: input.witnessUtxo is not set');
       const address = bitcoin.address.fromOutputScript(input.witnessUtxo.script);
       const wif = this._wallet._getWifForAddress(address);
+      assert(wif, 'Internal error: no WIF to sign input');
       payjoinPsbt.signInput(index, ecpairFromWIF(ECPair, wif)).finalizeInput(index);
     }
     this._signedProposal = payjoinPsbt;
