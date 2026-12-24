@@ -164,9 +164,9 @@ const CopyTextToClipboard = forwardRef<CopyTextToClipboardHandle, CopyTextToClip
         );
       }
 
-      if (displayText.toLocaleLowerCase().startsWith('bitcoin:')) {
-        const prefix = displayText.slice(0, 8); // "bitcoin:"
-        const afterPrefix = displayText.slice(8);
+      if (displayText.toLocaleLowerCase().startsWith('groestlcoin:')) {
+        const prefix = displayText.slice(0, 12); // "groestlcoin:"
+        const afterPrefix = displayText.slice(12);
         const qIndex = afterPrefix.indexOf('?');
         const addrPart = qIndex === -1 ? afterPrefix : afterPrefix.slice(0, qIndex);
         const queryPart = qIndex === -1 ? '' : afterPrefix.slice(qIndex);

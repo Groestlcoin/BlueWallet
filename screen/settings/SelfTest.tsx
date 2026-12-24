@@ -143,7 +143,7 @@ export default class SelfTest extends Component {
           'abstract rhythm weird food attract treat mosquito sight royal actor surround ride strike remove guilt catch filter summer mushroom protect poverty cruel chaos pattern',
         );
         assertStrictEqual(await aezeed.validateMnemonicAsync(), true, 'Aezeed failed');
-        assertStrictEqual(aezeed._getExternalAddressByIndex(0), 'bc1qdjj7lhj9lnjye7xq3dzv3r4z0cta294xy78txn', 'Aezeed failed');
+        assertStrictEqual(aezeed._getExternalAddressByIndex(0), 'grs1qdjj7lhj9lnjye7xq3dzv3r4z0cta294xe0m2lj', 'Aezeed failed');
       } else {
         // skipping RN-specific test
       }

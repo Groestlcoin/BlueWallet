@@ -359,7 +359,7 @@ const SendDetails = () => {
         const addr =
           transaction.address && wallet.isAddressValid(transaction.address)
             ? transaction.address
-            : 'bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0';
+            : 'grs1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqddt7at';
         targets = [{ address: addr }];
         break;
       }

@@ -76,7 +76,7 @@ const IsItMyAddress: React.FC = () => {
     const result = await scanQRCode({ showFileImportButton: true });
     if (result.status !== 'scanned') return;
     const value = result.data;
-    const cleanAddress = value.replace(/^bitcoin(:|=)/i, '').split('?')[0];
+    const cleanAddress = value.replace(/^groestlcoin(:|=)/i, '').split('?')[0];
     setAddress(value);
     setResultCleanAddress(cleanAddress);
   };

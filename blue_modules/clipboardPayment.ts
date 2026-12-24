@@ -38,7 +38,7 @@ export function hashClipboardContent(content: string): string {
 }
 
 export function stripBitcoinUriToAddress(text: string): string {
-  return text.replace('://', ':').replace('bitcoin:', '').replace('BITCOIN:', '').replace('bitcoin=', '').split('?')[0];
+  return text.replace('://', ':').replace('groestlcoin:', '').replace('GROESTLCOIN:', '').replace('groestlcoin=', '').split('?')[0];
 }
 
 export function stripLightningScheme(text: string): string {
