@@ -2,6 +2,7 @@
 import React from 'react';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Header } from '../../components/Header';
 import SelfTest from '../../screen/settings/SelfTest';
@@ -20,6 +21,15 @@ const Wrapper = ({ children }) => (
   </SafeAreaProvider>
 );
 
+const SettingsStack = createNativeStackNavigator();
+const SettingsWrapper = () => (
+  <Wrapper>
+    <SettingsStack.Navigator>
+      <SettingsStack.Screen name="Settings" component={Settings} />
+    </SettingsStack.Navigator>
+  </Wrapper>
+);
+
 it('Header works', () => {
   const { toJSON } = render(
     <Wrapper>
@@ -29,14 +39,10 @@ it('Header works', () => {
   expect(toJSON()).toBeTruthy();
 });
 
-// eslint-disable-next-line jest/no-disabled-tests
-it.skip('Settings work', () => {
-  const { toJSON } = render(
-    <Wrapper>
-      <Settings />
-    </Wrapper>,
-  );
+it('Settings work', () => {
+  const { toJSON, queryByTestId } = render(<SettingsWrapper />);
   expect(toJSON()).toBeTruthy();
+  expect(queryByTestId('SettingsRoot')).toBeTruthy();
 });
 
 it('SelfTest work', async () => {

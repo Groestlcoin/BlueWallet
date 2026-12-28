@@ -41,25 +41,25 @@ describe('fiatUnit', () => {
   });
 
   it('buildRateSourceOrder: primary first, then YadioConvert > Kraken > Coinbase > CoinGecko > Bitstamp, gated per ticker', () => {
-    assert.deepStrictEqual(buildRateSourceOrder('USD'), ['Kraken', 'YadioConvert', 'Coinbase', 'CoinGecko', 'Bitstamp']);
+    assert.deepStrictEqual(buildRateSourceOrder('USD'), ['CoinGecko', 'YadioConvert', 'Kraken', 'Coinbase', 'Bitstamp']);
     assert.deepStrictEqual(buildRateSourceOrder('AUD'), ['Kraken', 'YadioConvert', 'Coinbase', 'CoinGecko']);
     assert.deepStrictEqual(buildRateSourceOrder('AED'), ['Coinbase', 'YadioConvert', 'CoinGecko']);
-    assert.deepStrictEqual(buildRateSourceOrder('RON'), ['Coinbase', 'YadioConvert']);
-    assert.deepStrictEqual(buildRateSourceOrder('KES'), ['Coinbase', 'YadioConvert']);
-    assert.deepStrictEqual(buildRateSourceOrder('ARS'), ['Yadio', 'YadioConvert', 'Coinbase', 'CoinGecko']);
+    assert.deepStrictEqual(buildRateSourceOrder('RON'), ['CoinGecko', 'YadioConvert', 'Coinbase']);
+    assert.deepStrictEqual(buildRateSourceOrder('KES'), ['CoinGecko', 'YadioConvert', 'Coinbase']);
+    assert.deepStrictEqual(buildRateSourceOrder('ARS'), ['CoinGecko', 'YadioConvert', 'Coinbase']);
   });
 
   it('parses each provider payload, including non-XXBTZ Kraken pair keys', async () => {
     route({ 'pair=XBTAUD': KRAKEN_OK('XBTAUD', '120000.5') });
     assert.strictEqual(await getFiatRate('AUD'), 120000.5);
 
-    route({ 'yadio.io/json/ARS': ok({ ARS: { price: 134000000 }, timestamp: 1 }) });
+    route({ 'coingecko.com/api/v3/simple/price?ids=groestlcoin&vs_currencies=ars': ok({ groestlcoin: { ars: 134000000 } }) });
     assert.strictEqual(await getFiatRate('ARS'), 134000000);
 
     route({ 'bitstamp.net/api/v2/ticker/btcgbp': ok({ last: '63000' }), 'pair=XXBTZGBP': http(503) });
     assert.strictEqual(await getFiatRate('GBP'), 63000);
 
-    route({ 'coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=aed': ok({ bitcoin: { aed: 307000 } }) });
+    route({ 'coingecko.com/api/v3/simple/price?ids=groestlcoin&vs_currencies=aed': ok({ groestlcoin: { aed: 307000 } }) });
     assert.strictEqual(await getFiatRate('AED'), 307000);
   });
 
@@ -73,10 +73,10 @@ describe('fiatUnit', () => {
     });
     assert.strictEqual(await getFiatRate('USD'), 83000);
     assert.deepStrictEqual(hits, [
-      'api.kraken.com/0/public/Ticker?pair=XXBTZUSD',
+      'api.coingecko.com/api/v3/simple/price?ids=groestlcoin&vs_currencies=usd',
       'api.yadio.io/convert/1/BTC/USD',
+      'api.kraken.com/0/public/Ticker?pair=XXBTZUSD',
       'api.coinbase.com/v2/prices/BTC-USD/spot',
-      'api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd',
       'www.bitstamp.net/api/v2/ticker/btcusd',
     ]);
   });
@@ -97,7 +97,7 @@ describe('fiatUnit', () => {
     ['Coinbase Infinity', 'USD', 'coinbase.com', ok({ data: { amount: 'Infinity' } }), 'bitstamp.net'],
     ['Coinbase overflow string', 'USD', 'coinbase.com', ok({ data: { amount: '1e309' } }), 'bitstamp.net'],
     ['CoinGecko empty object with HTTP 200', 'USD', 'coingecko.com', ok({}), 'bitstamp.net'],
-    ['Yadio object without price', 'ARS', 'yadio.io/json/ARS', ok({ ARS: { offers: {} }, timestamp: 1 }), 'yadio.io/convert/1/BTC/ARS'],
+    ['CoinGecko non-numeric Groestlcoin rate', 'ARS', 'coingecko.com', ok({ groestlcoin: { ars: 'N/A' } }), 'yadio.io/convert'],
   ])('treats bad payload as failure and moves on: %s', async (_name, ticker, badRoute, badReply, rescueRoute) => {
     const rescue = rescueRoute.includes('bitstamp') ? ok({ last: '83000' }) : ok({ rate: 83000 });
     const hits = route({ [badRoute]: badReply, [rescueRoute]: rescue });
@@ -112,7 +112,7 @@ describe('fiatUnit', () => {
     route({});
     await assert.rejects(
       () => getFiatRate('USD'),
-      /Could not update rate for USD from any provider[\s\S]*Kraken[\s\S]*YadioConvert[\s\S]*Coinbase[\s\S]*CoinGecko[\s\S]*Bitstamp/,
+      /Could not update rate for USD from any provider[\s\S]*CoinGecko[\s\S]*YadioConvert[\s\S]*Kraken[\s\S]*Coinbase[\s\S]*Bitstamp/,
     );
   });
 });

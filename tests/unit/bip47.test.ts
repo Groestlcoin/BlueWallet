@@ -273,7 +273,7 @@ describe('Bech32 Segwit HD (BIP84) with BIP47', () => {
     const utxos: CreateTransactionUtxo[] = [
       { txid: 'a'.repeat(64), vout: 0, address, value: 100000, wif: w._getWIFbyAddress(address) as string },
     ];
-    const pc = 'sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv';
+    const pc = 'grssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xcyzlle9';
     const pay = (code: string) => w.createTransaction(utxos, [{ address: code, value: 10000 }], 1, address).tx!.toHex();
 
     assert.strictEqual(pay(pc.toUpperCase()), pay(pc));
@@ -389,7 +389,7 @@ describe('Bech32 Segwit HD (BIP84) with BIP47', () => {
     sender.setSecret('abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about');
     sender.switchBIP47(true);
     const receiverPaymentCode =
-      'PM8TJS2JxQ5ztXUpBBRnpTbcUXbUHy2T1abfrb3KkAAtMEGNbey4oumH7Hc578WgQJhPjBxteQ5GHHToTYHE3A1w6p7tU6KSoFmWBVbFGjKPisZDbP97';
+      'PM8TJS2JxQ5ztXUpBBRnpTbcUXbUHy2T1abfrb3KkAAtMEGNbey4oumH7Hc578WgQJhPjBxteQ5GHHToTYHE3A1w6p7tU6KSoFmWBVbFGjKPisZ5iUDW';
     const notificationAddress = BIP47Factory(ecc).fromPaymentCode(receiverPaymentCode).getNotificationAddress();
     const address = sender._getExternalAddressByIndex(0);
     const changeAddress = sender._getInternalAddressByIndex(0);
@@ -434,7 +434,7 @@ describe('Bech32 Segwit HD (BIP84) with BIP47', () => {
     // genuine notification, but first input is not ours (someone else's tx paying us): not our notification
     const { tx: notificationTx } = sender.createBip47NotificationTransaction(utxos, receiverPaymentCode, 1, changeAddress);
     assert(notificationTx);
-    sender._txs_by_external_index[0] = [toCachedTx(notificationTx, '1ChvUUvht2hUQufHBXF8NgLhW8SwE2ecGV')];
+    sender._txs_by_external_index[0] = [toCachedTx(notificationTx, 'Fn6JQTVaGEqKr5b51E83ZDQRtHbjwGWtWp')];
     assert.strictEqual(sender.getBIP47NotificationTransaction(receiverPaymentCode), undefined);
 
     // genuine notification made by us

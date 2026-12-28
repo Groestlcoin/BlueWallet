@@ -88,7 +88,7 @@ describe('Legacy wallet', () => {
 
   it('can create transaction with better UTXO selection', async () => {
     const l = new LegacyWallet();
-    l.setSecret('L4ccWrPMmFDZw4kzAKFqJNxgHANjdy6b7YKNXMwB4xac4FLF3Tov');
+    l.setSecret('L4ccWrPMmFDZw4kzAKFqJNxgHANjdy6b7YKNXMwB4xac4FHyvzj7');
 
     const utxos = [
       {
@@ -130,18 +130,18 @@ describe('Legacy wallet', () => {
 
   it('can create transaction that pays requested fee rate from uncompressed key', async () => {
     const l = new LegacyWallet();
-    l.setSecret('5JqSfbkoVDrzM5i7PH7939G5fwWVDWmnFTSMbVctAmet3tYMq2S');
+    l.setSecret('5JqSfbkoVDrzM5i7PH7939G5fwWVDWmnFTSMbVctAmet3r7ZZCi');
 
     const prevTx = new bitcoin.Transaction();
     prevTx.addInput(new Uint8Array(32), 0);
     prevTx.addOutput(bitcoin.address.toOutputScript(l.getAddress()), BigInt(100000));
     const utxos = [{ txid: prevTx.getId(), vout: 0, value: 100000, txhex: prevTx.toHex() }];
 
-    let txNew = l.createTransaction(utxos, [{ value: 50000, address: '3BDsBDxDimYgNZzsqszNZobqQq3yeUoJf2' }], 1, l.getAddress());
+    let txNew = l.createTransaction(utxos, [{ value: 50000, address: '3BDsBDxDimYgNZzsqszNZobqQq3yd5Afco' }], 1, l.getAddress());
     assert.strictEqual(txNew.tx.outs.length, 2);
     assert.ok(txNew.fee >= txNew.tx.virtualSize(), `fee ${txNew.fee} is below 1 sat/vbyte for ${txNew.tx.virtualSize()} vbytes`);
 
-    txNew = l.createTransaction(utxos, [{ address: '3BDsBDxDimYgNZzsqszNZobqQq3yeUoJf2' }], 1, l.getAddress());
+    txNew = l.createTransaction(utxos, [{ address: '3BDsBDxDimYgNZzsqszNZobqQq3yd5Afco' }], 1, l.getAddress());
     assert.strictEqual(txNew.tx.outs.length, 1);
     assert.ok(txNew.fee >= txNew.tx.virtualSize(), `fee ${txNew.fee} is below 1 sat/vbyte for ${txNew.tx.virtualSize()} vbytes`);
   });
@@ -155,14 +155,14 @@ describe('Legacy wallet', () => {
     });
   });
 
-  it.skip('can consume user generated entropy', async () => {
+  it('can consume user generated entropy', async () => {
     const l = new LegacyWallet();
     const values = [...Array(32)].map(() => 1);
     await l.generateFromEntropy(Buffer.from(values));
     assert.strictEqual(l.getSecret(), 'KwFfNUhSDaASSAwtG7ssQM1uVX8RgX5GHWnnLfhfiQDigjoJARKQ');
   });
 
-  it.skip('throws an error if not 32 bytes provided', async () => {
+  it('throws an error if not 32 bytes provided', async () => {
     const l = new LegacyWallet();
     const values = [...Array(31)].map(() => 1);
     await assert.rejects(async () => await l.generateFromEntropy(Buffer.from(values)), {
@@ -181,10 +181,10 @@ describe('Legacy wallet', () => {
 
   it('can sign and verify messages with uncompressed key', async () => {
     const l = new LegacyWallet();
-    l.setSecret('5JqSfbkoVDrzM5i7PH7939G5fwWVDWmnFTSMbVctAmet3tYMq2S');
+    l.setSecret('5JqSfbkoVDrzM5i7PH7939G5fwWVDWmnFTSMbVctAmet3r7ZZCi');
 
     const signature = l.signMessage('This is an example of a signed message.', l.getAddress());
-    assert.strictEqual(signature, 'G19XLC0OYWN5ftv3N01s1PSt9Zpy0ZRKL2THZA46qGb0Jax29+SFmsdlsup0QKFeGJYN+m2HQTG1Na+YxcjU9ew=');
+    assert.strictEqual(signature, 'G9xPlySLm6luK79lOXVQ6mahlWhAOrjp42asoPPGInVUSIf8E1XF+fDQ5buU9iQp5u67t/O08o2kpMMAQH1FA54=');
     assert.strictEqual(l.verifyMessage('This is an example of a signed message.', l.getAddress(), signature), true);
   });
 });

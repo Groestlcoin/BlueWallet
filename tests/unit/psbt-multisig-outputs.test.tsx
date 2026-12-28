@@ -248,7 +248,7 @@ describe('multisig destination display', () => {
     const screen = review(psbt);
     fireEvent.press(screen.getByTestId('PsbtMultisigConfirmButton'));
     const confirmed = renderConfirmFromNavigation();
-    const options = navigation.setOptions.mock.calls.at(-1)![0];
+    const options = navigation.setOptions.mock.calls[navigation.setOptions.mock.calls.length - 1]![0];
     await act(async () => options.headerRight().props.onPress());
     const params = navigation.navigate.mock.calls.find(([name]) => name === 'CreateTransaction')![1];
     confirmed.unmount();

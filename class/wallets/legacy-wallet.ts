@@ -8,6 +8,7 @@ import { ECPairAPI, ECPairFactory, Signer } from 'ecpairgrs';
 import * as BlueElectrum from '../../blue_modules/BlueElectrum';
 import ecc from '../../blue_modules/noble_ecc';
 import { hexToUint8Array, concatUint8Arrays } from '../../blue_modules/uint8array-extras';
+import { isSilentPaymentCode } from '../../blue_modules/silent-payments';
 import type { HDSegwitBech32Wallet as HDSegwitBech32WalletT } from './hd-segwit-bech32-wallet';
 import { randomBytes } from '../rng';
 import { AbstractWallet } from './abstract-wallet';
@@ -381,7 +382,7 @@ export class LegacyWallet extends AbstractWallet {
       if (!t.address) return false;
       const address = t.address.toLowerCase(); // bech32 addresses are case insensitive
       const assumed = t.script?.length ?? 25; // lib assumes p2pkh
-      if (address.startsWith('grssp1')) return assumed > 34; // silent payment ends up as p2tr output
+      if (isSilentPaymentCode(address)) return assumed > 34; // silent payment ends up as p2tr output
       try {
         return assumed > bitcoin.address.toOutputScript(address.startsWith('grs1') ? address : t.address).length;
       } catch (_) {
@@ -451,11 +452,11 @@ export class LegacyWallet extends AbstractWallet {
     for (const t of _targets) {
       // bech32 addresses are case insensitive
       const address = t.address?.toLowerCase();
-      if (address?.startsWith('bc1')) {
+      if (address?.startsWith('grs1')) {
         // in case address is non-typical and takes more bytes than coinselect library anticipates by default
         t.script = { length: bitcoin.address.toOutputScript(address).length + 3 };
-      } else if (address?.startsWith('grssp1')) {
-        // silent payment address ends up as p2tr output (34 bytes), sizing it the same way as bc1p address above
+      } else if (isSilentPaymentCode(address)) {
+        // silent payment address ends up as p2tr output (34 bytes), sizing it the same way as grs1p address above
         t.script = { length: 34 + 3 };
       }
 

@@ -18,6 +18,12 @@ import { randomBytes } from '../rng';
 import { AbstractHDWallet } from './abstract-hd-wallet';
 import { CreateTransactionResult, CreateTransactionTarget, CreateTransactionUtxo, Transaction, Utxo } from './types';
 import { SPFactory, UTXOType as SPUTXOType, UTXO as SPUTXO } from 'silent-payments';
+import {
+  convertGroestlcoinWifToBitcoinWif,
+  convertSilentPaymentOutputAddress,
+  isSilentPaymentCode,
+  normalizeSilentPaymentCodeForLibrary,
+} from '../../blue_modules/silent-payments';
 import { isValidBech32Address } from '../../util/isValidBech32Address.ts';
 import loc from '../../loc';
 
@@ -1047,7 +1053,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
 
     let { inputs, outputs, fee } = this.coinselect(utxos, targets, feeRate);
 
-    const hasSilentPaymentOutput: boolean = !!outputs.find(o => o.address?.toLowerCase().startsWith('sp1'));
+    const hasSilentPaymentOutput: boolean = !!outputs.find(o => isSilentPaymentCode(o.address));
     if (hasSilentPaymentOutput) {
       if (!this.allowSilentPaymentSend()) {
         throw new Error('This wallet can not send to SilentPayment address');
@@ -1072,10 +1078,15 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
 
       const spUtxos: SPUTXO[] = inputs.map(u => {
         if (!u.wif) throw new Error(loc.send.silentpayment_no_wif);
-        return { ...u, utxoType, wif: u.wif };
+        return { ...u, utxoType, wif: convertGroestlcoinWifToBitcoinWif(u.wif) };
       });
+      const spTargets = outputs.map(o =>
+        o.address && isSilentPaymentCode(o.address) ? { ...o, address: normalizeSilentPaymentCodeForLibrary(o.address) } : o,
+      );
       const sp = new SilentPayment();
-      outputs = sp.createTransaction(spUtxos, outputs) as CoinSelectOutput[];
+      outputs = (sp.createTransaction(spUtxos, spTargets) as CoinSelectOutput[]).map(o =>
+        o.address ? { ...o, address: convertSilentPaymentOutputAddress(o.address) } : o,
+      );
     }
 
     sequence = sequence || AbstractHDElectrumWallet.defaultRBFSequence;

@@ -3,6 +3,7 @@ import BIP47Factory from '@spsina/bip47';
 import { SPFactory } from 'silent-payments';
 
 import ecc from '../blue_modules/noble_ecc';
+import { normalizeSilentPaymentCodeForLibrary } from '../blue_modules/silent-payments';
 import { concatUint8Arrays } from '../blue_modules/uint8array-extras';
 import * as bitcoin from 'groestlcoinjs-lib';
 
@@ -19,7 +20,11 @@ export class ContactList {
   }
 
   isBip352PaymentCodeValid(pc: string) {
-    return SilentPayment.isPaymentCodeValid(pc);
+    try {
+      return SilentPayment.isPaymentCodeValid(normalizeSilentPaymentCodeForLibrary(pc));
+    } catch (_) {
+      return false;
+    }
   }
 
   isPaymentCodeValid(pc: string): boolean {

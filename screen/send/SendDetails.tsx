@@ -35,6 +35,7 @@ import { HDSegwitBech32Wallet } from '../../class/wallets/hd-segwit-bech32-walle
 import { MultisigHDWallet } from '../../class/wallets/multisig-hd-wallet';
 import { WatchOnlyWallet } from '../../class/wallets/watch-only-wallet';
 import { ContactList } from '../../class/contact-list';
+import { isSilentPaymentCode } from '../../blue_modules/silent-payments';
 import DeeplinkSchemaMatch from '../../class/deeplink-schema-match';
 import { AbstractHDElectrumWallet } from '../../class/wallets/abstract-hd-electrum-wallet';
 import { CreateTransactionTarget, CreateTransactionUtxo, TWallet } from '../../class/wallets/types';
@@ -580,7 +581,7 @@ const SendDetails = () => {
 
       // validating payment codes, if any
       if (!error) {
-        if (transaction.address.toLowerCase().startsWith('sp1')) {
+        if (isSilentPaymentCode(transaction.address)) {
           if (!wallet.allowSilentPaymentSend()) {
             console.log('validation error');
             error = loc.send.cant_send_to_silentpayment_adress;

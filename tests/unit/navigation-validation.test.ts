@@ -300,7 +300,7 @@ describe('navigation validation', () => {
     const action = CommonActions.navigate('ScanQRCode', { requestId: 'scan-1' });
     expect(router.getStateForAction(state, action, options)).toBeNull();
     const validated = { ...action, navigationGuardValidated: true };
-    expect(router.getStateForAction(state, validated, options)?.routes.at(-1)?.name).toBe('ScanQRCode');
+    expect(router.getStateForAction(state, validated, options)?.routes.slice(-1)[0]?.name).toBe('ScanQRCode');
   });
 
   it.each([

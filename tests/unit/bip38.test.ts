@@ -5,7 +5,7 @@ import wif from 'wifgrs';
 jest.setTimeout(180 * 1000);
 
 it('bip38 decodes', async () => {
-  const encryptedKey = '6PRVWUbkzq2VVjRuv58jpwVjTeN46MeNmzUHqUjQptBJUHGcBakduhrUNc';
+  const encryptedKey = '6PRSL1QsV2vFZt3QN51i9G3eYW2em4qupkqMGnNdjHb7wYfwKrUBKLCbWY';
   const decryptedKey = await bip38.decryptAsync(
     encryptedKey,
     'TestingOneTwoThree',
@@ -27,7 +27,7 @@ it.skip('bip38 decodes slow', async () => {
     return;
   }
 
-  const encryptedKey = '6PfL5SWsmnSdYwamdbjtgWPpyrzmTFZVFtP8Xwc1WmSNL53zmMjHgmN3es';
+  const encryptedKey = '6PRHzpMEE1PwgqvuagoBL2HgECoCpprdTPiHjo5C5B91ygnbkMQ5PLYPoG';
   let callbackWasCalled = false;
   const decryptedKey = await bip38.decryptAsync(encryptedKey, 'test', () => {
     // callbacks make sense only with pure js scrypt implementation (nodejs and browsers).

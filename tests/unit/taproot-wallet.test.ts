@@ -14,31 +14,31 @@ describe('Taproot wallet', () => {
     assert.strictEqual(address, false);
   });
 
-  it.skip('can derive address from WIF', () => {
+  it('can derive address from WIF', () => {
     const w = new TaprootWallet();
-    w.setSecret('L4PKRVk1Peaar5WuH5LiKfkTygWtFfGrFeH2g2t3YVVqiwpJjMoF');
-    assert.strictEqual(w.getAddress(), 'bc1pm6lqlel3qxefsx0v39nshtghasvvp6ghn3e5hd5q280j5m9h7csqrkzssu');
-    assert.ok(w.weOwnAddress('bc1pm6lqlel3qxefsx0v39nshtghasvvp6ghn3e5hd5q280j5m9h7csqrkzssu'));
-    assert.ok(w.weOwnAddress('BC1PM6LQLEL3QXEFSX0V39NSHTGHASVVP6GHN3E5HD5Q280J5M9H7CSQRKZSSU'));
-    assert.ok(!w.weOwnAddress('bc1ptestlpef53v6vyku3f9rk0ve2mek2fdwnd9k6q3mnyn6vs9nqlsqqnejxf'));
+    w.setSecret('L4PKRVk1Peaar5WuH5LiKfkTygWtFfGrFeH2g2t3YVVqiwmZdvAh');
+    assert.strictEqual(w.getAddress(), 'grs1pm6lqlel3qxefsx0v39nshtghasvvp6ghn3e5hd5q280j5m9h7csqvdaulc');
+    assert.ok(w.weOwnAddress('grs1pm6lqlel3qxefsx0v39nshtghasvvp6ghn3e5hd5q280j5m9h7csqvdaulc'));
+    assert.ok(w.weOwnAddress('GRS1PM6LQLEL3QXEFSX0V39NSHTGHASVVP6GHN3E5HD5Q280J5M9H7CSQVDAULC'));
+    assert.ok(!w.weOwnAddress('grs1ptestlpef53v6vyku3f9rk0ve2mek2fdwnd9k6q3mnyn6vs9nqlsq0gx7fd'));
   });
 
   it('can derive address from WIF 2', () => {
     const w = new TaprootWallet();
-    w.setSecret('L2an3aQwN2RX5YLkeXuFHUTVHuj1UKqRf38nESJRf6R9NmJrsftB');
-    assert.strictEqual(w.getAddress(), 'bc1ptestlpef53v6vyku3f9rk0ve2mek2fdwnd9k6q3mnyn6vs9nqlsqqnejxf');
-    assert.ok(w.weOwnAddress('bc1ptestlpef53v6vyku3f9rk0ve2mek2fdwnd9k6q3mnyn6vs9nqlsqqnejxf'));
+    w.setSecret('L2an3aQwN2RX5YLkeXuFHUTVHuj1UKqRf38nESJRf6R9NmMYseCx');
+    assert.strictEqual(w.getAddress(), 'grs1ptestlpef53v6vyku3f9rk0ve2mek2fdwnd9k6q3mnyn6vs9nqlsq0gx7fd');
+    assert.ok(w.weOwnAddress('grs1ptestlpef53v6vyku3f9rk0ve2mek2fdwnd9k6q3mnyn6vs9nqlsq0gx7fd'));
   });
 
   it('can create transaction', () => {
     const w = new TaprootWallet();
-    w.setSecret('L4PKRVk1Peaar5WuH5LiKfkTygWtFfGrFeH2g2t3YVVqiwpJjMoF');
+    w.setSecret('L4PKRVk1Peaar5WuH5LiKfkTygWtFfGrFeH2g2t3YVVqiwmZdvAh');
 
     const utxos = [
       {
         height: 0,
         value: 10000,
-        address: 'bc1pm6lqlel3qxefsx0v39nshtghasvvp6ghn3e5hd5q280j5m9h7csqrkzssu',
+        address: 'grs1pm6lqlel3qxefsx0v39nshtghasvvp6ghn3e5hd5q280j5m9h7csqvdaulc',
         txid: '4dc4c9a03dd7005310a313c5ef1754e5e53888d587073f01a5a662501c12ac3b',
         vout: 0,
       },
@@ -47,7 +47,7 @@ describe('Taproot wallet', () => {
     // sendMax
     const txNew = w.createTransaction(
       utxos,
-      [{ address: '13HaCAB4jf7FYSZexJxoczyDDnutzZigjS' }],
+      [{ address: 'FWp7bfoFEfczt1pVQrQddqVXBN9hPvUYqs' }],
       4,
       String(w.getAddress()),
       0xffffffff,
@@ -58,19 +58,19 @@ describe('Taproot wallet', () => {
 
     assert.strictEqual(
       txNew.tx.toHex(),
-      '020000000001013bac121c5062a6a5013f0787d58838e5e55417efc513a3105300d73da0c9c44d0000000000ffffffff0178250000000000001976a91419129d53e6319baf19dba059bead166df90ab8f588ac01406087f1d26526c282af3c27d585e16dd329af1bfeff29cab58a16e715f31320e52a0b65526e512780eb3caf7bd5dc23bae119b3b23c9650da9dc56b6b2d1805e800000000',
+      '020000000001013bac121c5062a6a5013f0787d58838e5e55417efc513a3105300d73da0c9c44d0000000000ffffffff0178250000000000001976a914120ad7854152901ebeb269acb6cef20e71b3cf5988ac0140fca67d540a9005ed9d7f4d8535dfb67138c53ceca692383807d744f25f135aa1c34498543c5e520b791eea271da8ca3774f2f3b9fbfc083d8138729dd5330a7500000000',
     );
 
     // verifying:
     const tx = bitcoin.Transaction.fromHex(txNew.tx.toHex());
     assert.strictEqual(tx.ins.length, 1);
     assert.strictEqual(tx.outs.length, 1);
-    assert.strictEqual('13HaCAB4jf7FYSZexJxoczyDDnutzZigjS', bitcoin.address.fromOutputScript(tx.outs[0].script)); // to address
+    assert.strictEqual('FWp7bfoFEfczt1pVQrQddqVXBN9hPvUYqs', bitcoin.address.fromOutputScript(tx.outs[0].script)); // to address
   });
 
   it('estimates fee using taproot input size, not p2wpkh', () => {
     const w = new TaprootWallet();
-    w.setSecret('L4PKRVk1Peaar5WuH5LiKfkTygWtFfGrFeH2g2t3YVVqiwpJjMoF');
+    w.setSecret('L4PKRVk1Peaar5WuH5LiKfkTygWtFfGrFeH2g2t3YVVqiwmZdvAh');
     const address = String(w.getAddress());
     const utxos = [
       { height: 0, value: 100000, address, txid: '4dc4c9a03dd7005310a313c5ef1754e5e53888d587073f01a5a662501c12ac3b', vout: 0 },
@@ -91,7 +91,7 @@ describe('Taproot wallet', () => {
 
   it('never creates change below dust limit', () => {
     const w = new TaprootWallet();
-    w.setSecret('L4PKRVk1Peaar5WuH5LiKfkTygWtFfGrFeH2g2t3YVVqiwpJjMoF');
+    w.setSecret('L4PKRVk1Peaar5WuH5LiKfkTygWtFfGrFeH2g2t3YVVqiwmZdvAh');
     const address = String(w.getAddress());
     const utxos = [
       { height: 0, value: 100000, address, txid: '4dc4c9a03dd7005310a313c5ef1754e5e53888d587073f01a5a662501c12ac3b', vout: 0 },
@@ -103,7 +103,7 @@ describe('Taproot wallet', () => {
       for (let value = 100000 - 1200; value < 100000; value++) {
         let res;
         try {
-          res = w.coinselect(utxos, [{ address: '13HaCAB4jf7FYSZexJxoczyDDnutzZigjS', value }], feeRate);
+          res = w.coinselect(utxos, [{ address: 'FWp7bfoFEfczt1pVQrQddqVXBN9hPvUYqs', value }], feeRate);
         } catch (e) {
           assert.ok(errorMessage(e).includes('Not enough balance'), errorMessage(e));
           break;
@@ -119,7 +119,7 @@ describe('Taproot wallet', () => {
 
   it('pays requested feerate when sending to uppercase bech32 address', () => {
     const w = new TaprootWallet();
-    w.setSecret('L4PKRVk1Peaar5WuH5LiKfkTygWtFfGrFeH2g2t3YVVqiwpJjMoF');
+    w.setSecret('L4PKRVk1Peaar5WuH5LiKfkTygWtFfGrFeH2g2t3YVVqiwmZdvAh');
     const address = String(w.getAddress());
     const utxos = [
       { height: 0, value: 100000, address, txid: '4dc4c9a03dd7005310a313c5ef1754e5e53888d587073f01a5a662501c12ac3b', vout: 0 },
@@ -128,7 +128,7 @@ describe('Taproot wallet', () => {
     // sendMax
     const txNew = w.createTransaction(
       utxos,
-      [{ address: 'BC1PGRHJJW52P6A03V635F7CNL6TTVUZ9F34UJHAEFM6XQTSCD3M473SZKL92G' }],
+      [{ address: 'GRS1PGRHJJW52P6A03V635F7CNL6TTVUZ9F34UJHAEFM6XQTSCD3M473SDDQF9V' }],
       1,
       address,
       0xffffffff,
@@ -138,7 +138,7 @@ describe('Taproot wallet', () => {
     assert.ok(txNew.tx);
     assert.strictEqual(
       bitcoin.address.fromOutputScript(txNew.tx.outs[0].script),
-      'bc1pgrhjjw52p6a03v635f7cnl6ttvuz9f34ujhaefm6xqtscd3m473szkl92g',
+      'grs1pgrhjjw52p6a03v635f7cnl6ttvuz9f34ujhaefm6xqtscd3m473sddqf9v',
     );
     const vsize = txNew.tx.virtualSize();
     assert.ok(txNew.fee >= vsize, `fee ${txNew.fee} is below 1 sat/vbyte for ${vsize} vbytes`);
