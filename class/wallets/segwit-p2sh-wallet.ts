@@ -3,7 +3,6 @@ import { CoinSelectTarget } from 'coinselect';
 import { ECPairFactory } from 'ecpairgrs';
 
 import ecc from '../../blue_modules/noble_ecc';
-import { ecpairFromWIF } from '../../blue_modules/ecpair';
 import { LegacyWallet } from './legacy-wallet';
 import { CreateTransactionResult, CreateTransactionUtxo } from './types';
 import { hexToUint8Array } from '../../blue_modules/uint8array-extras';
@@ -64,7 +63,7 @@ export class SegwitP2SHWallet extends LegacyWallet {
     if (this._address) return this._address;
     let address;
     try {
-      const keyPair = ecpairFromWIF(ECPair, this.secret);
+      const keyPair = ECPair.fromWIF(this.secret);
       const pubKey = keyPair.publicKey;
       if (!keyPair.compressed) {
         console.warn('only compressed public keys are good for segwit');
@@ -104,7 +103,7 @@ export class SegwitP2SHWallet extends LegacyWallet {
     sequence = sequence || 0xffffffff; // disable RBF by default
     const psbt = new bitcoin.Psbt();
     let c = 0;
-    const keyPair = ecpairFromWIF(ECPair, this.secret);
+    const keyPair = ECPair.fromWIF(this.secret);
 
     inputs.forEach(input => {
       c++;
@@ -122,7 +121,7 @@ export class SegwitP2SHWallet extends LegacyWallet {
         sequence,
         witnessUtxo: {
           script: p2sh.output,
-          value: input.value, // GRS
+          value: BigInt(input.value),
         },
         redeemScript: p2wpkh.output,
       });
@@ -136,7 +135,7 @@ export class SegwitP2SHWallet extends LegacyWallet {
 
       const outputData = {
         address: output.address,
-        value: output.value, // GRS
+        value: BigInt(output.value),
       };
 
       psbt.addOutput(outputData);

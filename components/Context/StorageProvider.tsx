@@ -202,7 +202,7 @@ export const StorageProvider = ({ children }: { children: React.ReactNode }) => 
         return false;
       }
 
-      const externalAddresses = wallet.getAllExternalAddresses();
+      // const externalAddresses = wallet.getAllExternalAddresses();
 
       try {
         deleteWallet(wallet);
@@ -214,15 +214,15 @@ export const StorageProvider = ({ children }: { children: React.ReactNode }) => 
         return false;
       }
 
-      if (externalAddresses.length > 0) {
-        unsubscribe(externalAddresses, [], []).catch(error => {
-          console.error(`handleWalletDeletion: unsubscribe failed for wallet ${walletID}`, error);
-          presentAlert({
-            title: loc.errors.error,
-            message: loc.wallets.details_delete_wallet_error_message,
-          });
-        });
-      }
+      // if (externalAddresses.length > 0) {
+      //   unsubscribe(externalAddresses, [], []).catch(error => {
+      //     console.error(`handleWalletDeletion: unsubscribe failed for wallet ${walletID}`, error);
+      //     presentAlert({
+      //       title: loc.errors.error,
+      //       message: loc.wallets.details_delete_wallet_error_message,
+      //     });
+      //   });
+      // }
 
       return true;
     },
@@ -418,11 +418,11 @@ export const StorageProvider = ({ children }: { children: React.ReactNode }) => 
 
       await w.fetchBalance();
       // try {
-      //  await majorTomToGroundControl(w.getAllExternalAddresses(), [], []);
-      //} catch (error) {
-      //  console.warn('Failed to setup notifications:', error);
-        // Consider if user should be notified of notification setup failure
-      //}
+      //   await majorTomToGroundControl(w.getAllExternalAddresses(), [], []);
+      // } catch (error) {
+      //   console.warn('Failed to setup notifications:', error);
+      //   // Consider if user should be notified of notification setup failure
+      // }
     },
     [wallets, addWallet, saveToDisk],
   );

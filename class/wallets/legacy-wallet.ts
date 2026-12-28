@@ -6,7 +6,6 @@ import coinSelectSplit from 'coinselect/split';
 import { ECPairAPI, ECPairFactory, Signer } from 'ecpairgrs';
 
 import * as BlueElectrum from '../../blue_modules/BlueElectrum';
-import { ecpairFromWIF } from '../../blue_modules/ecpair';
 import ecc from '../../blue_modules/noble_ecc';
 import { hexToUint8Array, concatUint8Arrays } from '../../blue_modules/uint8array-extras';
 import type { HDSegwitBech32Wallet as HDSegwitBech32WalletT } from './hd-segwit-bech32-wallet';
@@ -66,7 +65,7 @@ export class LegacyWallet extends AbstractWallet {
   }
 
   async generate(): Promise<void> {
-    const buf = Buffer.from(await randomBytes(32)); // GRS
+    const buf = await randomBytes(32);
     this.secret = ECPair.makeRandom({ rng: () => buf }).toWIF();
   }
 
@@ -74,14 +73,14 @@ export class LegacyWallet extends AbstractWallet {
     if (user.length !== 32) {
       throw new Error('Entropy should be 32 bytes');
     }
-    this.secret = ECPair.fromPrivateKey(Buffer.from(user)).toWIF(); // GRS
+    this.secret = ECPair.fromPrivateKey(user).toWIF();
   }
 
   getAddress(): string | false {
     if (this._address) return this._address;
     let address;
     try {
-      const keyPair = ecpairFromWIF(ECPair, this.secret);
+      const keyPair = ECPair.fromWIF(this.secret);
       address = bitcoin.payments.p2pkh({
         pubkey: keyPair.publicKey,
       }).address;
@@ -420,7 +419,7 @@ export class LegacyWallet extends AbstractWallet {
     let isUncompressedKey = false;
     if (!this.segwitType || this.segwitType === 'p2pkh') {
       try {
-        isUncompressedKey = !ecpairFromWIF(ECPair, this.secret).compressed;
+        isUncompressedKey = !ECPair.fromWIF(this.secret).compressed;
       } catch (e) {}
     }
 
@@ -519,7 +518,7 @@ export class LegacyWallet extends AbstractWallet {
 
     if (!skipSigning) {
       // skiping signing related stuff
-      keyPair = ecpairFromWIF(ECPair, this.secret); // secret is WIF // GRS
+      keyPair = ECPair.fromWIF(this.secret); // secret is WIF
     }
 
     inputs.forEach(input => {
@@ -532,7 +531,7 @@ export class LegacyWallet extends AbstractWallet {
         index: input.vout,
         sequence,
         // non-segwit inputs now require passing the whole previous tx as Buffer
-        nonWitnessUtxo: Buffer.from(hexToUint8Array(input.txhex)), // GRS
+        nonWitnessUtxo: hexToUint8Array(input.txhex),
       });
     });
 
@@ -545,7 +544,7 @@ export class LegacyWallet extends AbstractWallet {
     sanitizedOutputs.forEach(output => {
       const outputData = {
         address: output.address,
-        value: output.value, // GRS
+        value: BigInt(output.value),
       };
 
       psbt.addOutput(outputData);
@@ -679,7 +678,7 @@ export class LegacyWallet extends AbstractWallet {
   signMessage(message: string, address: string, useSegwit = true): string {
     const wif = this._getWIFbyAddress(address);
     if (!wif) throw new Error('Invalid address');
-    const keyPair = ecpairFromWIF(ECPair, wif);
+    const keyPair = ECPair.fromWIF(wif);
     const privateKey = keyPair.privateKey;
     if (!privateKey) throw new Error('Invalid private key');
     let segwitType: 'p2wpkh' | 'p2sh(p2wpkh)';

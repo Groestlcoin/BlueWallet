@@ -1,5 +1,5 @@
 import * as bip39 from 'bip39';
-import { sha256 } from '@noble/hashes/sha256';
+import { sha256 } from 'hashes-grs/sha256';
 
 // partial (11 or 23 word) seed phrase
 export function generateChecksumWords(stringSeedPhrase: string) {

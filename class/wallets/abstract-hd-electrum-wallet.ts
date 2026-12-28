@@ -12,7 +12,6 @@ import { ECPairFactory, ECPairInterface } from 'ecpairgrs';
 import * as BlueElectrum from '../../blue_modules/BlueElectrum';
 import { ElectrumHistory } from '../../blue_modules/BlueElectrum';
 import ecc from '../../blue_modules/noble_ecc';
-import { ecpairFromWIF, tweakTaprootSigner } from '../../blue_modules/ecpair';
 import { hexToUint8Array, uint8ArrayToHex } from '../../blue_modules/uint8array-extras';
 import Lnurl from '../lnurl';
 import { randomBytes } from '../rng';
@@ -538,8 +537,8 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
       for (const vout of tx.outputs) {
         // when output goes to our address - this means we are gaining!
         if (
-            (vout.scriptPubKey.address && ownedAddressesHashmap[vout.scriptPubKey.address]) ||
-            (vout.scriptPubKey.addresses?.[0] && ownedAddressesHashmap[vout.scriptPubKey.addresses[0]])
+          (vout.scriptPubKey.address && ownedAddressesHashmap[vout.scriptPubKey.address]) ||
+          (vout.scriptPubKey.addresses?.[0] && ownedAddressesHashmap[vout.scriptPubKey.addresses[0]])
         ) {
           tx.value += new BigNumber(vout.value).multipliedBy(100000000).toNumber();
         }
@@ -1100,7 +1099,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
         // skiping signing related stuff
         const wif = input.address && this._getWifForAddress(input.address);
         if (!wif) throw new Error('Internal error: no address or WIF to sign input');
-        keypairs[c] = ecpairFromWIF(ECPair, wif);
+        keypairs[c] = ECPair.fromWIF(wif);
       }
       c++;
 
@@ -1127,14 +1126,14 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
       const script = output.script?.hex ? hexToUint8Array(output.script.hex) : undefined;
       psbt.addOutput({
         ...(typeof output.address === 'string' || !script ? { address: String(output.address) } : { script }),
-        value: output.value, // GRS
+        value: BigInt(output.value),
         bip32Derivation:
           change && path && pubkey && this.segwitType !== 'p2tr'
             ? [
                 {
-                  masterFingerprint: Buffer.from(masterFingerprintBuffer), // GRS
+                  masterFingerprint: masterFingerprintBuffer,
                   path,
-                  pubkey: Buffer.from(pubkey), // GRS
+                  pubkey,
                 },
               ]
             : [],
@@ -1142,14 +1141,14 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
           this.segwitType === 'p2tr' && pubkey && path && change
             ? [
                 {
-                  pubkey: Buffer.from(pubkey), // GRS
-                  masterFingerprint: Buffer.from(masterFingerprintBuffer), // GRS
+                  pubkey: new Uint8Array(pubkey),
+                  masterFingerprint: new Uint8Array(masterFingerprintBuffer),
                   path,
                   leafHashes: [],
                 },
               ]
             : [],
-        ...(this.segwitType === 'p2tr' && pubkey ? { tapInternalKey: Buffer.from(pubkey) } : {}), // GRS
+        ...(this.segwitType === 'p2tr' && pubkey ? { tapInternalKey: new Uint8Array(pubkey) } : {}),
       });
     });
 
@@ -1160,7 +1159,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
           assert(psbt.data.inputs[cc].tapInternalKey, 'TapInternalKey is required for taproot inputs');
           psbt.signTaprootInput(
             cc,
-            tweakTaprootSigner(ECPair, keypairs[cc], psbt.data.inputs[cc].tapInternalKey as Uint8Array), // GRS
+            keypairs[cc].tweak(bitcoin.crypto.taggedHash('TapTweak', psbt.data.inputs[cc].tapInternalKey as Uint8Array)),
           );
         } else {
           psbt.signInput(cc, keypairs[cc]);
@@ -1195,14 +1194,14 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
       sequence,
       bip32Derivation: [
         {
-          masterFingerprint: Buffer.from(masterFingerprintBuffer), // GRS
+          masterFingerprint: masterFingerprintBuffer,
           path,
-          pubkey: Buffer.from(pubkey), // GRS
+          pubkey,
         },
       ],
       witnessUtxo: {
         script: p2wpkh.output,
-        value: input.value, // GRS
+        value: BigInt(input.value),
       },
     });
 
@@ -1388,7 +1387,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
           if (!wif) {
             throw new Error('Internal error: cant get WIF by index during cosingPsbt');
           }
-          const keyPair = ecpairFromWIF(ECPair, wif);
+          const keyPair = ECPair.fromWIF(wif);
           try {
             psbt.signInput(cc, keyPair);
           } catch (e) {} // protects agains duplicate cosignings or if this output can't be signed with current wallet
@@ -1503,7 +1502,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
         new DataView(outputNumber.buffer).setUint32(0, firstInput.vout, true);
         const expectedBlinded = this.getBIP47FromSeed().getBlindedPaymentCode(
           bobBip47,
-          ecpairFromWIF(ECPair, wif).privateKey as Buffer,
+          ECPair.fromWIF(wif).privateKey as Buffer,
           uint8ArrayToHex(hexToUint8Array(firstInput.txid).reverse()) + uint8ArrayToHex(outputNumber),
         );
         const expectedScript = ('6a4c50' + expectedBlinded).toLowerCase();
@@ -1594,7 +1593,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
 
     // utxo selected. lets create op_return payload using the correct (first!) utxo and correct targets with that payload
 
-    const keyPair = ecpairFromWIF(ECPair, inputsTemp[0].wif);
+    const keyPair = ECPair.fromWIF(inputsTemp[0].wif);
     const outputNumber = new Uint8Array(4); // 00000000 in hex
     new DataView(outputNumber.buffer).setUint32(0, inputsTemp[0].vout, true); // little-endian
     const blindedPaymentCode = aliceBip47.getBlindedPaymentCode(
@@ -1746,7 +1745,7 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
     const senderBIP47_instance = bip47.fromPaymentCode(paymentCode);
     const remotePaymentNode = senderBIP47_instance.getPaymentCodeNode();
     const hdNode = bip47_instance.getPaymentWallet(remotePaymentNode, index);
-    const address = this._hdNodeToAddress(hdNode);
+    const address = this._hdNodeToAddress(hdNode as unknown as BIP32Interface);
     this._address_to_wif_cache[address] = hdNode.toWIF();
     this._addresses_by_payment_code_receive[paymentCode][index] = address;
     return address;
@@ -1763,8 +1762,8 @@ export class AbstractHDElectrumWallet extends AbstractHDWallet {
       return this._addresses_by_payment_code_send[paymentCode][index];
     }
 
-    const hdNode = this.getBIP47FromSeed().getReceiveWallet(BIP47Factory(ecc).fromPaymentCode(paymentCode).getPaymentCodeNode(), index);
-    const address = this._hdNodeToAddress(hdNode);
+    const hdNode = this.getBIP47FromSeed().getPaymentWallet(BIP47Factory(ecc).fromPaymentCode(paymentCode).getPaymentCodeNode(), index);
+    const address = this._hdNodeToAddress(hdNode as unknown as BIP32Interface);
     this._addresses_by_payment_code_send[paymentCode][index] = address;
     return address;
   }

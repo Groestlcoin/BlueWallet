@@ -2,7 +2,14 @@ import { fetch } from '../util/fetch';
 import untypedFiatUnit from './fiatUnits.json';
 
 export const FiatUnitSource = {
+  Coinbase: 'Coinbase',
   CoinGecko: 'CoinGecko',
+  Kraken: 'Kraken',
+  Yadio: 'Yadio',
+  YadioConvert: 'YadioConvert',
+  Exir: 'Exir',
+  coinpaprika: 'coinpaprika',
+  Bitstamp: 'Bitstamp',
 } as const;
 
 type RateSource = keyof typeof FiatUnitSource;
@@ -86,6 +93,12 @@ const fetchRate = async (url: string): Promise<unknown> => {
   }
   return await response.json();
 };
+
+interface CoinbaseResponse {
+  data: {
+    amount: string;
+  };
+}
 
 interface CoinGeckoResponse {
   groestlcoin: {

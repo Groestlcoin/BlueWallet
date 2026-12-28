@@ -1,7 +1,6 @@
 import { CommonActions, useNavigation, RouteProp, useIsFocused, useRoute } from '@react-navigation/native';
 import { secretInputProps, secretTextStyle } from '../../helpers/secretsOnScreen';
 import * as bitcoin from 'groestlcoinjs-lib';
-import { sha256 } from '@noble/hashes/sha256';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 import Base43 from '../../blue_modules/base43';

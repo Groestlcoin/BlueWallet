@@ -8,8 +8,8 @@
 import * as necc from '@noble/secp256k1';
 import { TinySecp256k1Interface as TinySecp256k1InterfaceBIP32 } from 'bip32grs';
 import { XOnlyPointAddTweakResult } from 'groestlcoinjs-lib/src/types';
-import { hmac } from '@noble/hashes/hmac';
-import { sha256 } from '@noble/hashes/sha2';
+import { hmac } from 'hashes-grs/hmac';
+import { sha256 } from 'hashes-grs/sha2';
 import { TinySecp256k1Interface } from 'ecpairgrs';
 
 export interface TinySecp256k1InterfaceExtended {
@@ -162,7 +162,7 @@ const ecc: TinySecp256k1InterfaceExtended & TinySecp256k1Interface & TinySecp256
   privateNegate: (d: Uint8Array): Uint8Array => tweakUtils.privateNegate(d),
 
   sign: (h: Uint8Array, d: Uint8Array, e?: Uint8Array): Uint8Array => {
-    return Buffer.from(necc.sign(h, d, { prehash: false, extraEntropy: e })); // GRS
+    return necc.sign(h, d, { prehash: false, extraEntropy: e });
   },
 
   signDER: (h: Uint8Array, d: Uint8Array, e?: Uint8Array): Uint8Array => {
@@ -170,7 +170,7 @@ const ecc: TinySecp256k1InterfaceExtended & TinySecp256k1Interface & TinySecp256
   },
 
   signSchnorr: (h: Uint8Array, d: Uint8Array, e: Uint8Array = new Uint8Array(32).fill(0x00)): Uint8Array => {
-    return Buffer.from(necc.schnorr.sign(h, d, e)); // GRS
+    return necc.schnorr.sign(h, d, e);
   },
 
   verify: (h: Uint8Array, Q: Uint8Array, signature: Uint8Array, strict?: boolean): boolean => {

@@ -5,7 +5,7 @@ import { ThemeProvider } from '@react-navigation/native';
 import SendDetails from '../../screen/send/SendDetails';
 import { BlueDefaultTheme } from '../../components/themes';
 import { HDSegwitBech32Wallet } from '../../class/wallets/hd-segwit-bech32-wallet';
-import { Psbt } from 'bitcoinjs-lib';
+import { Psbt } from 'groestlcoinjs-lib';
 import type { ScanQRCodeResult } from '../../hooks/useScanQRCode';
 import { CommonToolTipActions } from '../../typings/CommonToolTipActions';
 

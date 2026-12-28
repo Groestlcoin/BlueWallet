@@ -2,7 +2,6 @@ import * as bitcoin from 'groestlcoinjs-lib';
 import { ECPairFactory } from 'ecpairgrs';
 
 import ecc from '../../blue_modules/noble_ecc';
-import { ecpairFromWIF, tweakTaprootSigner } from '../../blue_modules/ecpair';
 
 import { SegwitBech32Wallet } from './segwit-bech32-wallet';
 import { CreateTransactionResult, CreateTransactionUtxo } from './types.ts';
@@ -36,7 +35,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
    */
   static scriptPubKeyToAddress(scriptPubKey: string): string | false {
     try {
-      const publicKey = Buffer.from(hexToUint8Array(scriptPubKey)); // GRS
+      const publicKey = hexToUint8Array(scriptPubKey);
       return bitcoin.address.fromOutputScript(publicKey, bitcoin.networks.bitcoin);
     } catch (_) {
       return false;
@@ -59,7 +58,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
     if (this._address) return this._address;
     let address;
     try {
-      const keyPair = ecpairFromWIF(ECPair, this.secret);
+      const keyPair = ECPair.fromWIF(this.secret);
       if (!keyPair.compressed) {
         console.warn('only compressed public keys are good for segwit');
         return false;
@@ -91,7 +90,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
     sequence = sequence || 0xffffffff; // default if not passed
 
     // Derive keyPair & x-only pubkey
-    const keyPair = ecpairFromWIF(ECPair, this.secret);
+    const keyPair = ECPair.fromWIF(this.secret);
     const pubkey = keyPair.publicKey; // compressed: 0x02/03 || X
     const xOnlyPub = pubkey.subarray(1, 33); // strip prefix
 
@@ -111,7 +110,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
         sequence,
         witnessUtxo: {
           script: p2tr.output!,
-          value: input.value, // GRS
+          value: BigInt(input.value),
         },
         // tell PSBT it’s a key-path Taproot spend
         tapInternalKey: xOnlyPub,
@@ -124,7 +123,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
       if (!output.address) output.address = changeAddress;
       psbt.addOutput({
         address: output.address!,
-        value: output.value, // GRS
+        value: BigInt(output.value),
       });
     });
 
@@ -132,7 +131,7 @@ export class TaprootWallet extends SegwitBech32Wallet {
     if (!skipSigning) {
       // Sign each input as a Taproot key-path spend
       inputs.forEach((_, idx) => {
-        psbt.signTaprootInput(idx, tweakTaprootSigner(ECPair, keyPair, xOnlyPub)); // GRS
+        psbt.signTaprootInput(idx, keyPair.tweak(bitcoin.crypto.taggedHash('TapTweak', xOnlyPub)));
       });
 
       // Finalize all inputs (will auto-detect Taproot)

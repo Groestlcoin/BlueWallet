@@ -1,4 +1,4 @@
-import { sha256 } from '@noble/hashes/sha256';
+import { sha256 } from 'hashes-grs/sha256';
 import { bech32 } from 'bech32';
 import * as bitcoin from 'groestlcoinjs-lib';
 import bolt11 from 'bolt11grs';

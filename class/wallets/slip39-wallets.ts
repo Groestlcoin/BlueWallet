@@ -1,4 +1,4 @@
-import { sha256 } from '@noble/hashes/sha256';
+import { sha256 } from 'hashes-grs/sha256';
 import slip39 from 'slip39';
 import { WORD_LIST } from 'slip39/src/slip39_helper';
 
@@ -16,7 +16,7 @@ const SLIP39Mixin = {
   _getSeed(this: unknown): Uint8Array {
     const self = this as TWalletThis;
     const master = slip39.recoverSecret(self.secret, self.passphrase);
-    return Buffer.from(master); //GRS
+    return Uint8Array.from(master);
   },
 
   validateMnemonic(this: unknown) {

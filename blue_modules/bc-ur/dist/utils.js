@@ -1,5 +1,5 @@
 "use strict";
-import { sha256 as _sha256 } from '@noble/hashes/sha256';
+import { sha256 as _sha256 } from 'hashes-grs/sha256';
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.compose3 = exports.sha256Hash = void 0;
 var bitcoinjs_lib_1 = require("groestlcoinjs-lib");

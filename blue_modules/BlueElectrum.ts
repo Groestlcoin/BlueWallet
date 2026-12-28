@@ -3,7 +3,7 @@ import * as bitcoin from 'groestlcoinjs-lib';
 import DefaultPreference from 'react-native-default-preference';
 import RNFS from 'react-native-fs';
 import Realm from 'realm';
-import { sha256 as _sha256 } from '@noble/hashes/sha256';
+import { sha256 as _sha256 } from 'hashes-grs/sha256';
 
 import type { LegacyWallet as LegacyWalletT } from '../class/wallets/legacy-wallet';
 import type { SegwitBech32Wallet as SegwitBech32WalletT } from '../class/wallets/segwit-bech32-wallet';

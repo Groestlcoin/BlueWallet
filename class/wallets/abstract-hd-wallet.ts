@@ -297,7 +297,6 @@ export class AbstractHDWallet extends LegacyWallet {
     throw new Error('Not implemented');
   }
 
-  // GRS check if this needs to be (node: 17 | 1)
   _getNodePubkeyByIndex(node: 0 | 1, index: number): Uint8Array {
     throw new Error('Not implemented');
   }

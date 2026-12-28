@@ -1,5 +1,5 @@
 import BigNumber from 'bignumber.js';
-import { sha256 } from '@noble/hashes/sha256';
+import { sha256 } from 'hashes-grs/sha256';
 import {
   ArkadeSwaps,
   BoltzSubmarineSwap,

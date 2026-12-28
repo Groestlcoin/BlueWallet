@@ -1,5 +1,5 @@
 import b58 from 'bs58grscheck';
-import { sha256 } from '@noble/hashes/sha256';
+import { sha256 } from 'hashes-grs/sha256';
 import wif from 'wifgrs';
 
 import { BitcoinUnit, Chain } from '../../models/bitcoinUnits';

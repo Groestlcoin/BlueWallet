@@ -102,7 +102,7 @@ export class HDTaprootWallet extends AbstractHDElectrumWallet {
     }
 
     const p2tr = bitcoin.payments.p2tr({
-      internalPubkey: Buffer.from(pubkey), // GRS
+      internalPubkey: pubkey,
     });
     if (!p2tr.output) throw new Error('Could not build p2tr.output');
 
@@ -112,19 +112,19 @@ export class HDTaprootWallet extends AbstractHDElectrumWallet {
       sequence,
       witnessUtxo: {
         script: p2tr.output!,
-        value: input.value, // GRS
+        value: BigInt(input.value),
       },
       tapBip32Derivation: [
         {
-          pubkey: Buffer.from(pubkey), // GRS
-          masterFingerprint: Buffer.from(masterFingerprintBuffer), // GRS
+          pubkey: new Uint8Array(pubkey),
+          masterFingerprint: new Uint8Array(masterFingerprintBuffer),
           path,
           leafHashes: [],
         },
       ],
 
       // tell PSBT it’s a key-path Taproot spend
-      tapInternalKey: Buffer.from(pubkey), // GRS
+      tapInternalKey: pubkey,
     });
 
     return psbt;

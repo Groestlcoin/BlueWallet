@@ -4,7 +4,7 @@ import * as bitcoin from 'groestlcoinjs-lib';
 import { Psbt, Transaction } from 'groestlcoinjs-lib';
 import b58 from 'bs58grscheck';
 import { CoinSelectOutput, CoinSelectReturnInput, CoinSelectTarget } from 'coinselect';
-import { sha256 } from '@noble/hashes/sha256';
+import { sha256 } from 'hashes-grs/sha256';
 import { ECPairFactory } from 'ecpairgrs';
 import * as mn from 'electrum-mnemonic';
 
@@ -849,7 +849,7 @@ export class MultisigHDWallet extends AbstractHDElectrumWallet {
         bip32Derivation,
         witnessUtxo: {
           script: p2wsh.output,
-          value: input.value, // GRS
+          value: BigInt(input.value),
         },
         witnessScript,
         // hw wallets now require passing the whole previous tx as Buffer, as if it was non-segwit input, to mitigate
@@ -876,7 +876,7 @@ export class MultisigHDWallet extends AbstractHDElectrumWallet {
         bip32Derivation,
         witnessUtxo: {
           script: p2shP2wsh.output,
-          value: input.value, // GRS
+          value: BigInt(input.value),
         },
         witnessScript,
         redeemScript,
@@ -1044,7 +1044,7 @@ export class MultisigHDWallet extends AbstractHDElectrumWallet {
 
       let outputData: Parameters<typeof psbt.addOutput>[0] = {
         address,
-        value: output.value, // GRS
+        value: BigInt(output.value),
       };
 
       if (change) {

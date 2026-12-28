@@ -1,8 +1,8 @@
 import { bech32 } from 'bech32';
 import { BIP32Interface } from 'bip32grs';
 import bolt11 from 'bolt11grs';
-import { sha256 } from '@noble/hashes/sha256';
-import { hmac } from '@noble/hashes/hmac';
+import { sha256 } from 'hashes-grs/sha256';
+import { hmac } from 'hashes-grs/hmac';
 import { cbc } from '@noble/ciphers/aes';
 import ecc from '../blue_modules/noble_ecc';
 import { parse } from 'url'; // eslint-disable-line n/no-deprecated-api

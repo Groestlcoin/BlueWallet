@@ -12,7 +12,7 @@ import * as fs from '../../blue_modules/fs';
 import ecc from '../../blue_modules/noble_ecc';
 import { hexToUint8Array, uint8ArrayToHex } from '../../blue_modules/uint8array-extras';
 import BlueText from '../../components/BlueText';
-// import { HDAezeedWallet } from '../../class/wallets/hd-aezeed-wallet'; // GRS
+import { HDAezeedWallet } from '../../class/wallets/hd-aezeed-wallet';
 import { HDSegwitP2SHWallet } from '../../class/wallets/hd-segwit-p2sh-wallet';
 import { LegacyWallet } from '../../class/wallets/legacy-wallet';
 import { SegwitP2SHWallet } from '../../class/wallets/segwit-p2sh-wallet';
@@ -114,7 +114,6 @@ export default class SelfTest extends Component {
 
       //
 
-      /* Disabled
       if (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') {
         // Offline Ark smoke check: derive identity + namespace from a fixed
         // mnemonic. No init() / SDK / network — those calls hang Detox on CI.
@@ -134,20 +133,17 @@ export default class SelfTest extends Component {
       } else {
         // skipping RN-specific test
       }
-      */
 
-      /*
       if (typeof navigator !== 'undefined' && navigator.product === 'ReactNative') {
         const aezeed = new HDAezeedWallet();
         aezeed.setSecret(
           'abstract rhythm weird food attract treat mosquito sight royal actor surround ride strike remove guilt catch filter summer mushroom protect poverty cruel chaos pattern',
         );
         assertStrictEqual(await aezeed.validateMnemonicAsync(), true, 'Aezeed failed');
-        assertStrictEqual(aezeed._getExternalAddressByIndex(0), 'grs1qdjj7lhj9lnjye7xq3dzv3r4z0cta294xe0m2lj', 'Aezeed failed');
+        assertStrictEqual(aezeed._getExternalAddressByIndex(0), 'grs1qatx7x969d0t5qudd6yw7vr4q2rs5eesxyx5mnc', 'Aezeed failed');
       } else {
         // skipping RN-specific test
       }
-      */
 
       let l: LegacyWallet | SegwitP2SHWallet = new LegacyWallet();
       l.setSecret('L1NwUPQZKwGuPMS9R36rjezZpxKFYLmugFvDQBZCwYFukJ3pzWdb');
@@ -234,6 +230,28 @@ export default class SelfTest extends Component {
 
       //
 
+      const txNewTaproot = taprootWallet.createTransaction(
+        [
+          {
+            value: 10000,
+            address: 'grs1pm6lqlel3qxefsx0v39nshtghasvvp6ghn3e5hd5q280j5m9h7csqvdaulc',
+            txid: '4dc4c9a03dd7005310a313c5ef1754e5e53888d587073f01a5a662501c12ac3b',
+            vout: 0,
+          },
+        ],
+        [{ address: 'FWp7bfoFEfczt1pVQrQddqVXBN9hPvUYqs' }],
+        1,
+        String(taprootWallet.getAddress()),
+        0xffffffff,
+        false,
+        0,
+      );
+      if (!txNewTaproot.tx) {
+        throw new Error('failed to create Taproot tx');
+      }
+
+      //
+
       const data2encrypt = 'really long data string';
       const crypted = encryption.encrypt(data2encrypt, 'password');
       const decrypted = encryption.decrypt(crypted, 'password');
@@ -252,7 +270,7 @@ export default class SelfTest extends Component {
       const child = root.derivePath(path);
       const address = bitcoin.payments.p2sh({
         redeem: bitcoin.payments.p2wpkh({
-          pubkey: Buffer.from(child.publicKey),
+          pubkey: child.publicKey,
           network: bitcoin.networks.bitcoin,
         }),
         network: bitcoin.networks.bitcoin,
@@ -303,7 +321,7 @@ export default class SelfTest extends Component {
           () => (callbackWasCalled = true),
         );
         assertStrictEqual(
-          wif.encode(0x80, Buffer.from(decryptedKey.privateKey), decryptedKey.compressed), // GRS
+          wif.encode(0x80, Buffer.from(decryptedKey.privateKey), decryptedKey.compressed),
           'KxqRtpd9vFju297ACPKHrGkgXuberTveZPXbRDiQ3MXZycTMtut3',
           'bip38 failed',
         );

@@ -1,7 +1,7 @@
 import assert from 'assert';
 import * as bitcoin from 'groestlcoinjs-lib';
 import ElectrumClient from 'electrum-client';
-import { sha256 as _sha256 } from '@noble/hashes/sha256';
+import { sha256 as _sha256 } from 'hashes-grs/sha256';
 
 const net = require('net');
 const tls = require('tls');

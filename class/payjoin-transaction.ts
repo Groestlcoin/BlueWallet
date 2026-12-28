@@ -3,7 +3,6 @@ import { ECPairFactory } from 'ecpairgrs';
 
 import triggerHapticFeedback, { HapticFeedbackTypes } from '../blue_modules/hapticFeedback';
 import ecc from '../blue_modules/noble_ecc';
-import { ecpairFromWIF } from '../blue_modules/ecpair';
 import { areUint8ArraysEqual } from '../blue_modules/uint8array-extras';
 import {
   getVirtualSize,
@@ -105,7 +104,7 @@ export default class PayjoinTransaction implements IPayjoinClientWallet {
       const address = bitcoin.address.fromOutputScript(input.witnessUtxo.script);
       const wif = this._wallet._getWifForAddress(address);
       assert(wif, 'Internal error: no WIF to sign input');
-      unfinalized.signInput(index, ecpairFromWIF(ECPair, wif));
+      unfinalized.signInput(index, ECPair.fromWIF(wif));
     }
     return unfinalized;
   }
@@ -133,7 +132,7 @@ export default class PayjoinTransaction implements IPayjoinClientWallet {
       const address = bitcoin.address.fromOutputScript(input.witnessUtxo.script);
       const wif = this._wallet._getWifForAddress(address);
       assert(wif, 'Internal error: no WIF to sign input');
-      payjoinPsbt.signInput(index, ecpairFromWIF(ECPair, wif)).finalizeInput(index);
+      payjoinPsbt.signInput(index, ECPair.fromWIF(wif)).finalizeInput(index);
     }
     this._signedProposal = payjoinPsbt;
     return payjoinPsbt;
