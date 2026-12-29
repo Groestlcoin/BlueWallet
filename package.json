@@ -141,7 +141,7 @@
     "bip39": "3.1.2",
     "groestlcoinjs-lib": "7.0.5",
     "groestlcoinjs-message": "2.2.0",
-    "bolt11grs": "https://github.com/Groestlcoin/bolt11grs#1.4.2",
+    "bolt11grs": "1.4.2",
     "buffer": "6.0.3",
     "coinselect": "github:BlueWallet/coinselect#0040134",
     "crypto-browserify": "3.12.1",
